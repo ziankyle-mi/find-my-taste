@@ -8,7 +8,11 @@ Click the wordmark and enter your four-digit code. Open Templates, Skills, Sound
 
 Templates require a preview image (JPEG, PNG or WebP up to 8 MB and 24 megapixels). Click the screenshot for a larger view. Skills and Typography require a short explanation per file. Type under Typography → Fonts to compare the ten bundled families with the same text.
 
-The repository includes two website templates. Run `python templates/gallery.py` to export the current gallery without the private entry. Serve `templates/white-canvas/` for the interactive White Canvas demo. Its six objects are visual samples. Files added to that demo last for the session.
+Templates → Website includes eleven offline sites. Download a ZIP, extract it, then open `index.html`. Each README explains how to customize the site. Monolith, Corso and Kōbō use fictional studios and example email addresses. White Canvas keeps added files for the session. Run `python templates/gallery.py` to export the gallery alone without its private entry.
+
+Press play in Sound FX or Animations to preview one item at a time. Downloads are 48 kHz WAVs and standalone CSS files. Seven sounds are edits of CC0 recordings and three are custom mixes of CC0 samples. See [audio credits](vault/sfx/credits.txt). Seven animations adapt [Open Props](https://github.com/argyleink/open-props/blob/main/src/props.animations.css) with its MIT notice in each CSS file. Three are original. Short motion previews play three times at a slower pace. The downloaded files retain their original timing. Reduced motion disables playback of motion previews.
+
+Inspiration contains the supplied portfolio screenshot and five linked references with downloadable notes. The links need internet access.
 
 ## Run locally
 
@@ -32,7 +36,7 @@ Set the PIN once on a fresh checkout. On later runs, use only the last command. 
 
 Keep the preview private. The PIN is stored in a local file outside the public directory. Five incorrect attempts trigger a cooldown. Sessions expire after 30 minutes or when the server restarts. Use stronger authentication and HTTPS before exposing a private collection to the internet.
 
-New checkouts start with an empty library. Uploads and the SQLite index live together in `.private`. Git excludes this directory. Back it up separately before moving or resetting the workspace.
+New checkouts include the bundled assets listed in `vault/library.py`. The server rebuilds the site ZIPs in temporary storage when it starts. Bundled files are part of the repository and require sign-in through the app. Uploads and the SQLite index live together in `.private`. Git excludes this directory. Back it up separately before moving or resetting the workspace.
 
 ## Checks
 

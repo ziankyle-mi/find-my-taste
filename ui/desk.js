@@ -18,6 +18,7 @@ const category = get('category')
 const query = get('query')
 let collection = ''
 let filter = ''
+let skillFolder = false
 let items = []
 let returnButton = get('home')
 let deskScroll = 0
@@ -76,6 +77,12 @@ const pairings = [
   ['Barlow Condensed','Space Grotesk','AFTERTASTE','Episode 04 · The cutting room'],
   ['Bodoni Moda','Archivo','Still Noon','Print series · No. 12']
 ]
+const typeNotes = [
+  ['Liberty Street · GTA IV', 'Pairings', 'Barlow Condensed', 'IBM Plex Mono', 'Find My Taste', 'The quick brown fox jumps over the lazy dog · 0123456789', 'Condensed street-sign grotesque with tight tracking and mono for metadata.'],
+  ['Swiss Dispatch', 'Pairings', 'Archivo', 'IBM Plex Mono', 'Find My Taste', 'The quick brown fox jumps over the lazy dog · 0123456789', 'Heavy neo-grotesque for stark portfolios, wikis, and clean HUD headings.'],
+  ['Quiet Archive', 'Pairings', 'Instrument Serif', 'IBM Plex Mono', 'Find My Taste', 'The quick brown fox jumps over the lazy dog · 0123456789', 'Editorial serif for essays, letters, and galleries, anchored by mono captions.'],
+  ['GTA IV — Street & HUD', 'Specimens', 'Barlow Condensed', 'IBM Plex Mono', 'Find My Taste', 'The quick brown fox jumps over the lazy dog · 0123456789', 'Display: Barlow Condensed / Archivo (700–780, -0.025em). Meta: IBM Plex Mono (400, tabular-nums, +0.04em). Skip novelty fonts like Pricedown.']
+]
 tester.oninput = () => {
   for(const preview of document.querySelectorAll('#files [data-sample]')){
     preview.textContent = tester.value.trim() || preview.dataset.sample
@@ -117,25 +124,30 @@ function typeCollection(paired){
   return block
 }
 
-const suite = {
-  Architect:'Chooses which skills to run and in what order.',
-  Context:'Finds out who the project serves and how they’ll use it.',
-  Modes:'Adapts the work for a personal, school or client project.',
-  Design:'Sets the visual direction, contrast and use of space.',
-  Typography:'Picks fonts and adjusts their size, spacing and rhythm.',
-  Humanizer:'Rewrites labels and explanations in your voice.',
-  Icons:'Selects a consistent icon set and checks readability.',
-  'Generative Image':'Directs photography, illustrations and other visual assets.',
-  Tactile:'Makes controls feel responsive to touch and clicks.',
-  'Micro Interactions':'Refines small moments like hovering, saving and opening a folder.',
-  'Fluid Performance':'Checks resizing, layout shifts and animation performance.',
-  Polish:'Reviews the finished layout on a phone and desktop.',
-  Ship:'Checks the final files and prepares the project for release.',
-  Video:'Plans the shots, pacing and export settings for a video.',
-  SFX:'Creates effects and times them to a scene or interaction.',
-  Grill:'Asks focused questions when a decision is holding up the work.',
-  'The Journey':'Explores a sparse, late-night look for personal projects.'
-}
+const skills = [
+  ['Impeccable', 'Open source', 'Design rules and review commands that keep UI output off generic AI defaults.', 'https://github.com/pbakaus/impeccable'],
+  ['Antialgorithm', 'Open source', 'Calls out the safe first idea and steers creative choices away from it.', 'https://github.com/mankidev/antialgorithm'],
+  ['Taste Skill', 'Open source', 'Frontend art-direction rules and real-browser checks for sharper pages.', 'https://github.com/Leonxlnx/taste-skill'],
+  ['Caveman', 'Open source', 'Cuts filler out of agent replies so fewer tokens get burned.', 'https://github.com/JuliusBrussee/caveman'],
+  ['Ponytail', 'Open source', 'Pushes for the smallest code change that actually solves the job.', 'https://github.com/DietrichGebert/ponytail'],
+  ['ziankyle-architect', 'Zian Kyle', 'Picks which skills to run and orders the build from start to ship.', ''],
+  ['ziankyle-context', 'Zian Kyle', 'Locks down what kind of product you’re making before design starts.', ''],
+  ['ziankyle-modes', 'Zian Kyle', 'Adjusts formality for personal, school, or client work.', ''],
+  ['ziankyle-design', 'Zian Kyle', 'Sets the palette, space, and quiet restraint without copying old layouts.', ''],
+  ['ziankyle-typography', 'Zian Kyle', 'Matches font pairing, scale, and tracking to the subject.', ''],
+  ['ziankyle-humanizer', 'Zian Kyle', 'Rewrites UI copy and READMEs in a plain, direct voice with no fluff.', ''],
+  ['ziankyle-icons', 'Zian Kyle', 'Picks one matching SVG icon set, or draws a clean fallback mark.', ''],
+  ['ziankyle-generative-image', 'Zian Kyle', 'Directs photos, art, and mockups so they match the site’s ground and tone.', ''],
+  ['ziankyle-tactile', 'Zian Kyle', 'Tunes hover, press, drag, and touch targets so controls feel immediate.', ''],
+  ['ziankyle-micro-interactions', 'Zian Kyle', 'Keeps state shifts, underlines, and confirmations quick and damped.', ''],
+  ['ziankyle-fluid-performance', 'Zian Kyle', 'Cuts layout shifts, heavy bundles, and sluggish transitions.', ''],
+  ['ziankyle-polish', 'Zian Kyle', 'Checks the live desktop and phone renders and tightens what drifted.', ''],
+  ['ziankyle-ship', 'Zian Kyle', 'Writes the README, wires favicon and meta tags, and runs final checks.', ''],
+  ['ziankyle-video', 'Zian Kyle', 'Guides visual lookframes, pacing, and frame-by-frame review for video.', ''],
+  ['ziankyle-sfx', 'Zian Kyle', 'Layers real CC0 recordings and Foley instead of thin synth blips.', ''],
+  ['ziankyle-grill', 'Zian Kyle', 'Asks short, sharp questions until ambiguous decisions are settled.', ''],
+  ['ziankyle-the-journey', 'Zian Kyle', 'Standalone late-night aesthetic inspired by GTA IV’s ambient radio mood.', '']
+]
 function element(tag,text){
   const node = document.createElement(tag)
   node.textContent = text
@@ -143,8 +155,63 @@ function element(tag,text){
 }
 const lightbox = get('preview')
 let covers = []
+let motionItems = []
+let previewKind = 'image'
+let motionSlow = true
 let current = 0
+
+function playStageMotion(entry){
+  const { item, title } = entry
+  const stage = get('motion-stage')
+  const note = get('motion-note')
+  const loop = item.category.endsWith('/Loops')
+  const img = new Image()
+  img.alt = ''
+  img.src = '/thumbs/' + (loop ? 'cantilever' : 'last-light') + '.webp'
+  stage.classList.toggle('passes', !loop && motionSlow)
+  stage.replaceChildren(img)
+
+  const paceBtn = get('motion-pace')
+  paceBtn.hidden = loop
+  paceBtn.setAttribute('aria-pressed', String(motionSlow))
+  paceBtn.textContent = motionSlow ? 'Slow ×3' : 'Original'
+
+  if (reducedMotion.matches) {
+    note.textContent = 'Reduce Motion is on. Preview paused.'
+    return
+  }
+  img.className = 'at-' + item.id
+  note.textContent = item.description + ' · ' + (loop ? 'Looping' : motionSlow ? 'Slow preview · 3 passes' : 'Original timing')
+  img.onanimationend = () => {
+    note.textContent = item.description + ' · Done — press Replay or Space'
+  }
+  if (!img.getAnimations().length) {
+    note.textContent = 'Preview unavailable. Refresh the Vault.'
+  }
+}
+
+function inspectMotion(index){
+  stopPreview()
+  previewKind = 'motion'
+  current = (index + motionItems.length) % motionItems.length
+  const entry = motionItems[current]
+  get('full').hidden = true
+  get('motion-preview').hidden = false
+  get('motion-controls').hidden = false
+  get('position').textContent = (current + 1) + ' / ' + motionItems.length
+  get('paging').hidden = motionItems.length < 2
+  get('preview-title').textContent = entry.title
+  get('preview-download').href = '/api/files/' + entry.item.id
+  get('preview-download').download = entry.item.name
+  if(!lightbox.open) lightbox.showModal()
+  playStageMotion(entry)
+}
+
 function inspect(index){
+  previewKind = 'image'
+  get('full').hidden = false
+  get('motion-preview').hidden = true
+  get('motion-controls').hidden = true
   current = (index + covers.length) % covers.length
   const button = covers[current]
   get('position').textContent = (current+1)+' / '+covers.length
@@ -152,38 +219,152 @@ function inspect(index){
   const img = button.querySelector('img')
   const link = button.parentElement.querySelector('a')
   get('full').src = img.src
+  get('full').className = img.className
   get('full').alt = img.alt
   get('preview-title').textContent = img.alt
   get('preview-download').href = link.href
   get('preview-download').download = link.download
   if(!lightbox.open) lightbox.showModal()
 }
-get('previous-template').onclick = ()=>inspect(current-1)
-get('next-template').onclick = ()=>inspect(current+1)
+function stepPreview(delta){
+  if (previewKind === 'motion') inspectMotion(current + delta)
+  else inspect(current + delta)
+}
+get('previous-template').onclick = ()=>stepPreview(-1)
+get('next-template').onclick = ()=>stepPreview(1)
+get('motion-replay').onclick = ()=>{
+  if (previewKind === 'motion' && motionItems[current]) playStageMotion(motionItems[current])
+}
+get('motion-pace').onclick = ()=>{
+  motionSlow = !motionSlow
+  if (previewKind === 'motion' && motionItems[current]) playStageMotion(motionItems[current])
+}
 lightbox.onkeydown = e=>{
-  if(e.key==='ArrowLeft')inspect(current-1)
-  if(e.key==='ArrowRight')inspect(current+1)
+  if(e.key==='ArrowLeft') stepPreview(-1)
+  if(e.key==='ArrowRight') stepPreview(1)
+  if(e.key===' ' && previewKind==='motion' && !e.target.closest('button, a')) {
+    e.preventDefault()
+    if (motionItems[current]) playStageMotion(motionItems[current])
+  }
 }
 get('dismiss').onclick = ()=>lightbox.close()
 lightbox.onclose = ()=>{
   covers = []
+  motionItems = []
+  get('full').hidden = false
+  get('motion-preview').hidden = true
+  get('motion-controls').hidden = true
+  get('motion-stage').replaceChildren()
   get('full').removeAttribute('src')
   get('preview-download').removeAttribute('href')
 }
 lightbox.onclick = e=>{if(e.target===lightbox)lightbox.close()}
 
+// Only trusted built-ins supply a waveform or a motion stylesheet.
+let stopPreview = () => {}
+let context
+function demo(item, title, info) {
+  const button = element('button','')
+  button.className = 'demo'
+  const stage = element('span','')
+  stage.setAttribute('aria-hidden','true')
+  button.append(stage)
+  const detail = info.textContent
+  const show = (playing, note = '') => {
+    button.setAttribute('aria-label',(playing ? 'Stop ' : 'Play ')+title)
+    button.classList.toggle('playing',playing)
+    info.textContent = note || detail
+  }
+  show(false)
+  if (item.sound) {
+    stage.className = 'waveform'
+    for (const height of item.peaks) {
+      const bar = element('i','')
+      bar.style.height = height+'%'
+      stage.append(bar)
+    }
+  } else {
+    stage.className = 'sample-frame'
+    const print = new Image()
+    print.alt = ''
+    print.src = '/thumbs/'+(item.category.endsWith('/Loops') ? 'cantilever' : 'last-light')+'.webp'
+    stage.append(print)
+  }
+
+  button.onclick = async () => {
+    const wasPlaying = button.classList.contains('playing')
+    stopPreview()
+    if (wasPlaying) return
+    let source
+    const stop = note => {
+      if (stopPreview !== stop) return
+      stopPreview = () => {}
+      if (source) {
+        source.onended = null
+        source.stop()
+        source.disconnect()
+      }
+      if (item.motion) stage.firstChild.className = ''
+      show(false,note)
+    }
+    stopPreview = stop
+    if (item.motion) {
+      if (reducedMotion.matches) return stop('Reduce Motion is on. Preview paused.')
+      const sample = stage.firstChild.cloneNode()
+      sample.className = 'at-'+item.id
+      stage.replaceChildren(sample)
+      const loop = item.category.endsWith('/Loops')
+      stage.classList.toggle('passes', !loop)
+      show(true,loop ? 'Looping · Tap to stop' : 'Slow preview · 3 passes')
+      sample.onanimationend = () => stop()
+      if (!sample.getAnimations().length) stop('Preview unavailable. Refresh the Vault.')
+      return
+    }
+
+    show(true,'Loading audio…')
+    try {
+      context ??= new AudioContext()
+      await context.resume()
+      const response = await fetch('/api/files/'+item.id+'/preview')
+      if (response.status === 401) {
+        location.replace('/')
+        return
+      }
+      if (!response.ok) throw Error()
+      const buffer = await context.decodeAudioData(await response.arrayBuffer())
+      if (stopPreview !== stop) return
+      source = context.createBufferSource()
+      source.buffer = buffer
+      source.connect(context.destination)
+      source.onended = () => stop('Played · '+detail)
+      show(true,'Playing · '+item.duration+' s')
+      source.start()
+    } catch {
+      stop('Could not play audio. Try the download.')
+    }
+  }
+  return button
+}
+reducedMotion.addEventListener('change', () => stopPreview())
+
 function render() {
+  stopPreview()
   const list = get('files')
   list.replaceChildren()
   const term = query.value.trim().toLowerCase()
   list.classList.toggle('templates',collection==='Templates' || !collection && filter==='Templates')
+  const showSkills = collection==='Skills' || (!collection && (!filter || filter==='Skills'))
+  const searching = Boolean(term)
+  const inSuiteFolder = collection==='Skills' && skillFolder
+  const suiteZip = item => item.name==='Ziankyle Design — 17 skills.zip' && item.category.split('/')[0]==='Skills'
   for(const item of items) {
     const parts = item.category.split('/')
+    if(inSuiteFolder && !suiteZip(item)) continue
+    if(collection==='Skills' && !skillFolder && !searching && suiteZip(item)) continue
     if(collection && parts[0]!==collection) continue
     if(filter && !parts.includes(filter)) continue
-    const isSuite = item.name==='Ziankyle Design — 17 skills.zip' && parts[0]==='Skills'
-    const words=[item.name,item.description,...parts.map(label)]
-    if(isSuite) words.push(...Object.keys(suite))
+    const isSuite = suiteZip(item)
+    const words=[item.name,item.title,item.sound,item.motion,item.description,...parts.map(label)]
     if(!words.join(' ').toLowerCase().includes(term)) continue
     const size = item.size<1048576 ? Math.ceil(item.size/1024)+' KB' : (item.size/1048576).toFixed(1)+' MB'
     const link = element('a',item.name)
@@ -195,18 +376,49 @@ function render() {
       continue
     }
     const row = document.createElement('article')
-    const title = item.name.replace(/\.(zip|md)$/i,'')
+    const title = item.title || (item.motion ? item.id.replaceAll('-', ' ') : item.name.replace(/\.(zip|md|wav)$/i,''))
     const about = document.createElement('div')
     about.append(element('h3',title))
     if(item.description)about.append(element('p',item.description))
+    if(item.sound || item.motion){
+      row.className = 'playable'
+      const info = item.sound ? item.sound+' · WAV · '+item.duration+' s' : item.motion+' · CSS · Click to preview'
+      const detail = element('small', info)
+      const play = demo(item, title, detail)
+      if(item.motion){
+        play.setAttribute('aria-label', 'Preview ' + title)
+        play.onclick = () => {
+          const all = [...list.querySelectorAll('.playable[data-motion-id]')]
+          motionItems = all.map(node => ({
+            item: items.find(entry => entry.id === node.dataset.motionId),
+            title: node.querySelector('h3').textContent
+          }))
+          inspectMotion(all.indexOf(row))
+        }
+        row.dataset.motionId = item.id
+      }
+      row.append(play)
+      about.append(detail)
+      about.onclick = () => play.click()
+    }
+    if(item.url){
+      const source = element('a','Open reference ↗')
+      source.href = item.url
+      source.target = '_blank'
+      source.rel = 'noopener noreferrer'
+      about.append(source)
+    }
     if(item.preview){
       const cover = document.createElement('button')
+      cover.className = 'cover'
       const image = new Image()
+      if(item.id==='portfolio-menu') image.className = 'phone-shot'
       image.src = link.href+'/preview'
       image.alt = title
       cover.setAttribute('aria-label','Preview '+title)
       cover.onclick = ()=>{
-        covers = [...list.querySelectorAll('article button')]
+        stopPreview()
+        covers = [...list.querySelectorAll('.cover')]
         inspect(covers.indexOf(cover))
       }
       cover.append(image)
@@ -214,12 +426,7 @@ function render() {
     }
     row.append(about)
     if(isSuite){
-      const details = document.createElement('details')
-      details.append(element('summary','See all 17 skills'))
-      const group=document.createElement('dl')
-      for(const [name,note] of Object.entries(suite))group.append(element('dt',name),element('dd',note))
-      details.append(group)
-      about.append(details)
+      about.append(element('small','Private bundle · all 17 skills listed below'))
     }
     if (item.category==='Typography/Fonts' && Object.hasOwn(fonts,title)) {
       row.className = 'font'
@@ -239,26 +446,106 @@ function render() {
     row.append(link)
     list.append(row)
   }
+  if(showSkills){
+    const privateSkills = skills.filter(([, group]) => group === 'Zian Kyle')
+    const openSkills = skills.filter(([, group]) => group === 'Open source')
+    const renderSkillRow = ([name, group, note, url]) => {
+      const row = document.createElement('article')
+      row.className = 'skill-row'
+      const about = document.createElement('div')
+      about.append(element('h3', name), element('p', note))
+      about.append(element('small', group === 'Open source' ? 'Open source' : 'Private · Zian Kyle'))
+      row.append(about)
+      const status = document.createElement('div')
+      status.className = 'skill-status'
+      if(url){
+        const repo = element('a', 'GitHub ↗')
+        repo.href = url
+        repo.target = '_blank'
+        repo.rel = 'noopener noreferrer'
+        repo.setAttribute('aria-label', 'Open ' + name + ' on GitHub')
+        status.append(repo)
+      } else {
+        const soon = element('span', 'Coming soon')
+        soon.className = 'coming-soon'
+        status.append(soon)
+      }
+      row.append(status)
+      list.append(row)
+    }
+    const matches = ([name, group, note, url]) =>
+      [name, group, note, url ? 'github open source' : 'private coming soon'].join(' ').toLowerCase().includes(term)
+
+    if(inSuiteFolder){
+      for(const skill of privateSkills.filter(matches)) renderSkillRow(skill)
+    } else if(searching){
+      for(const skill of skills.filter(matches)) renderSkillRow(skill)
+    } else {
+      const folderRow = document.createElement('button')
+      folderRow.type = 'button'
+      folderRow.className = 'skill-folder'
+      const about = document.createElement('div')
+      about.append(
+        element('h3', 'Zian Kyle Design'),
+        element('p', 'Personal design, typography, copy, motion, and shipping workflow.'),
+        element('small', privateSkills.length + ' skills · Private · Coming soon')
+      )
+      const open = element('span', 'Open →')
+      open.className = 'skill-open'
+      folderRow.append(about, open)
+      folderRow.onclick = () => browse('Skills', '', true)
+      list.append(folderRow)
+      for(const skill of openSkills) renderSkillRow(skill)
+    }
+  }
+  const showTypeNotes = collection==='Typography' || (!collection && (!filter || filter==='Typography'))
+  if(showTypeNotes){
+    for(const [title, group, displayFace, metaFace, example, metaLine, note] of typeNotes){
+      if(collection==='Typography' && filter && filter!==group) continue
+      const words = [title, group, displayFace, metaFace, example, metaLine, note, 'gta 4 typography street']
+      if(!words.join(' ').toLowerCase().includes(term)) continue
+      const row = document.createElement('article')
+      row.className = 'type-note'
+      const about = document.createElement('div')
+      about.append(element('h3', title), element('p', note))
+      about.append(element('small', group + ' · ' + displayFace + ' + ' + metaFace))
+      const preview = document.createElement('div')
+      preview.className = 'type-preview'
+      const head = sample(displayFace, example)
+      if(displayFace === 'Barlow Condensed' || displayFace === 'Archivo'){
+        head.className = 'street-head'
+      }
+      const sub = element('span', metaLine)
+      sub.className = 'street-meta'
+      setFace(sub, metaFace)
+      preview.append(head, sub)
+      row.append(about, preview)
+      list.append(row)
+    }
+  }
   tester.hidden = !list.querySelector('[data-sample]')
   statusLine.textContent = list.childElementCount ? '' : term ? 'No matching files.' : 'No files here yet.'
   get('first-file').hidden = Boolean(list.childElementCount || term)
 }
 
-function browse(key,subtype='') {
+function browse(key,subtype='',inSuite=false) {
   if (!get('desk').hidden) deskScroll = window.scrollY
   const source = document.querySelector('.folder[data-folder="'+key+'"]')
   get('library').style.setProperty('--tone', source ? getComputedStyle(source).getPropertyValue('--tone') : '#fff0df')
   get('desk').hidden = true
   get('library').hidden = false
-  get('title').textContent = label(key) || 'All files'
   collection = key
   filter = subtype
+  skillFolder = key === 'Skills' && inSuite
+  get('title').textContent = skillFolder ? 'Zian Kyle Design' : (label(key) || 'All files')
+  const back = get('back')
+  back.lastChild.textContent = skillFolder ? 'Skills' : 'Folders'
   query.value = ''
-  query.placeholder = key ? 'Search '+label(key) : 'Search your library'
+  query.placeholder = skillFolder ? 'Search Zian Kyle Design' : key ? 'Search '+label(key) : 'Search your library'
   const tabs = get('filters')
   tabs.replaceChildren()
   const options = key ? categories[key] : Object.keys(categories)
-  tabs.hidden = options.length===0
+  tabs.hidden = skillFolder || options.length===0
   for(const type of ['', ...options]){
     const button = document.createElement('button')
     button.textContent = label(type) || 'All'
@@ -282,6 +569,7 @@ function browse(key,subtype='') {
 }
 
 function home() {
+  stopPreview()
   if (!get('desk').hidden) return
   changeView(()=>{
     get('desk').hidden = false
@@ -306,7 +594,7 @@ for(const folder of document.querySelectorAll('.folder')){
     changeView(()=>browse(folder.dataset.folder))
   }
 }
-get('back').onclick = home
+get('back').onclick = () => skillFolder ? browse('Skills') : home()
 get('home').onclick = () => {deskScroll=0;markFolder(get('home'));home()}
 get('search').onclick = () => {markFolder(get('search')); browse('')}
 query.oninput = render
@@ -391,8 +679,19 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/' && !e.target.matches('input')){e.preventDefault(); get('search').click()}
 })
 window.onpageshow = async () => {
-  try {items=await api('files');render()}
+  try {
+    items=await api('files')
+    for(const item of items){
+      if(!item.motion || document.getElementById('style-'+item.id)) continue
+      const style = document.createElement('link')
+      style.id = 'style-'+item.id
+      style.rel = 'stylesheet'
+      style.href = '/stash/motion/'+item.id+'.css'
+      document.head.append(style)
+    }
+    render()
+  }
   catch {browse('');statusLine.textContent='Could not load files. Refresh to try again.'}
 }
-window.onpagehide = () => {items=[];get('files').replaceChildren();query.value=''}
+window.onpagehide = () => {stopPreview();items=[];get('files').replaceChildren();query.value=''}
 drawWave()

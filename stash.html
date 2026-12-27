@@ -89,11 +89,19 @@
   <dialog id="preview" aria-labelledby="preview-title">
     <div><h2 id="preview-title" aria-live="polite"></h2><button id="dismiss" aria-label="Close preview" autofocus>×</button></div>
     <img id="full" alt="">
-    <div>
+    <figure id="motion-preview" hidden>
+      <span id="motion-stage" class="motion-stage" aria-hidden="true"></span>
+      <figcaption id="motion-note" role="status"></figcaption>
+    </figure>
+    <div class="preview-bar">
       <div id="paging">
-        <button id="previous-template" aria-label="Previous template">←</button>
+        <button id="previous-template" aria-label="Previous item">←</button>
         <small id="position"></small>
-        <button id="next-template" aria-label="Next template">→</button>
+        <button id="next-template" aria-label="Next item">→</button>
+      </div>
+      <div id="motion-controls" hidden>
+        <button id="motion-replay" type="button">Replay</button>
+        <button id="motion-pace" type="button" aria-pressed="true">Slow ×3</button>
       </div>
       <a id="preview-download" download>Download</a>
     </div>

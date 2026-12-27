@@ -1,0 +1,11 @@
+/* Lift a folder from a stack by its lower edge. Apply class="at-folder-lift" to a block or image. */
+@media (prefers-reduced-motion: no-preference) {
+  .at-folder-lift {
+    transform-origin: bottom;
+    animation: at-folder-lift 230ms cubic-bezier(.22,1,.36,1) both;
+  }
+}
+@keyframes at-folder-lift {
+  from { transform: perspective(650px) rotateX(-22deg) translateY(12%); opacity: .35 }
+  to { transform: perspective(650px) rotateX(0); opacity: 1 }
+}

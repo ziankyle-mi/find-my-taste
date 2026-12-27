@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Window Seat — Postcards</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="cards.js"></script>
+</head>
+<body>
+<header><h1>Window Seat</h1><span id="position"></span></header>
+<main>
+  <div class="stack">
+    <img alt=""><img alt="">
+    <button id="card" aria-label="Turn postcard over">
+      <img id="photo" alt="">
+      <span id="letter" hidden></span>
+    </button>
+  </div>
+</main>
+<footer>
+  <button id="prev">← Back</button>
+  <div><h2 aria-live="polite"></h2><button id="flip">Read the back</button></div>
+  <button id="next">Next →</button>
+</footer>
+</body>
+</html>

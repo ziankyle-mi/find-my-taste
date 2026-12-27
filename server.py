@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
+from vault import library
 
 ROOT = Path(__file__).resolve().parent
 PRIVATE = Path(os.getenv("STASH_PATH", ROOT / ".private"))
@@ -31,6 +32,7 @@ def initialize():
 
 
 initialize()
+bundled = library.assets()
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 sessions: dict[str, float] = {}
 attempts: list[float] = []
@@ -102,11 +104,20 @@ def catalog():
         db.row_factory = sqlite3.Row
         rows = db.execute("""SELECT files.*, description, mime AS preview FROM files
                              LEFT JOIN details USING(id) ORDER BY files.rowid DESC""")
-        return [dict(r) for r in rows]
+        uploads = [dict(r) for r in rows]
+    names = {(item['category'], item['name'].casefold()) for item in uploads}
+    return uploads + [item for _, item in bundled.values()
+                      if (item['category'], item['name'].casefold()) not in names]
 
 
 @app.get("/api/files/{uid}/preview")
 def show_preview(uid: str):
+    if uid in library.SITES:
+        return FileResponse(library.TEMPLATES/'previews'/f'{uid}.webp')
+    if uid in bundled:
+        path, item = bundled[uid]
+        if item.get('sound') or item.get('preview'):
+            return FileResponse(path)
     with closing(sqlite3.connect(DB)) as db:
         row = db.execute("SELECT preview, mime FROM details WHERE id=?", (uid,)).fetchone()
     if not row or not row[0]:
@@ -182,6 +193,9 @@ async def save_file(chunks, category, name, description, preview=None, mime=None
 
 @app.get("/api/files/{uid}")
 def download(uid: str):
+    if uid in bundled:
+        path, item = bundled[uid]
+        return FileResponse(path, media_type='application/octet-stream', filename=item['name'])
     with closing(sqlite3.connect(DB)) as db:
         row = db.execute("SELECT name FROM files WHERE id=?", (uid,)).fetchone()
     if not row or not (PRIVATE / uid).is_file():

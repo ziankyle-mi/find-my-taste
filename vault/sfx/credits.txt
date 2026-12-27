@@ -1,0 +1,45 @@
+Aftertaste • 48 kHz mono WAV
+
+All source material CC0 1.0 • https://creativecommons.org/publicdomain/zero/1.0/
+Use one preview at a time. Trigger on intentional actions only. For repeated
+scrubs leave 80 ms between ticks and vary playback speed by up to 2%.
+Loop Rain on glass under quiet scenes. Start at 25% gain and provide mute.
+
+Kenney — Casino Audio • https://kenney.nl/assets/casino-audio
+card-slide-3, card-fan-1, card-place-2, chip-lay-1
+Kenney — Interface Sounds • https://kenney.nl/assets/interface-sounds
+tick_001, glass_003
+Kenney — UI Audio • https://kenney.nl/assets/ui-audio
+switch12, mouseclick1
+Kenney — Impact Sounds • https://kenney.nl/assets/impact-sounds
+impactWood_light_001, impactMetal_light_001, impactSoft_medium_001
+OGG copies from https://github.com/Mcamento8/open-game-sfx-index/tree/34bbe8b525b5ceff3804915ea745532af11f6055/audio
+alxl — Rain on Window Loop • https://opengameart.org/content/rain-on-window-loop
+WAV copy from https://github.com/ricardo/overlay-motion/blob/a4f42bb19183699025e03fee39ff7fb40927a105/public/sfx/library/oga-rain-window.wav
+
+One-shots folded to mono, resampled, 70 Hz high-pass, low-pass as below.
+Trim to 2.5 ms before and 39.6 ms after 2.5% threshold (9.5% for Print slide).
+Use 1 ms attack and up to 15 ms end fades. Short room reflections filtered
+150–5100 Hz at 9, 16, 31 ms (5.6%, 3.6%, 2.2%). DC removed, peak set at 4x.
+Layers below list speed, low-pass Hz, start ms and relative amplitude.
+
+Single-source edits
+Dial tooth  -14 dBTP   tick_001 .79 7400 0 1
+Switch down -10 dBTP   switch12 .82 7300 0 1
+Print slide  -9 dBTP   card-slide-3 .94 8700 0 1
+Fan out     -10 dBTP   card-fan-1 1.08 8500 0 1
+Wood stop   -11 dBTP   impactWood_light_001 .82 3700 0 1
+Glass mark  -12 dBTP   glass_003 .76 6200 0 1
+Rain on glass -8 dBTP  rain.wav mono, 65–15500 Hz, equal-power 1.5 s
+                       overlap at loop seam, rotated to adjacent matching samples.
+
+Original composite cues
+Vault latch  -9 dBTP   mouseclick1 .75 6100 0 .65
+                       impactMetal_light_001 .48 2300 54 .28
+                       impactSoft_medium_001 .79 1250 58 1
+File tucked  -9 dBTP   card-place-2 .92 6900 0 .82
+                       impactSoft_medium_001 .83 1300 122 .92
+                       chip-lay-1 .85 5100 129 .26
+Copy proof  -10 dBTP   chip-lay-1 .79 3800 0 .92
+                       glass_003 .86 5300 61 .65
+                       tick_001 1.03 6800 65 .32

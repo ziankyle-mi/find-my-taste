@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon Copy — Type poster</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="poster.js"></script>
+</head>
+<body>
+<header>
+  <h1>Carbon Copy</h1>
+  <button id="invert" aria-pressed="false">Invert</button>
+</header>
+<main>
+  <canvas width="1800" height="1200" aria-label="Type poster"></canvas>
+</main>
+<footer>
+  <label>Text <input id="word" value="ECHO" maxlength="16" autocomplete="off"></label>
+  <label>Copies <input id="copies" type="range" min="2" max="32" value="15"><output for="copies">15</output></label>
+  <button id="save">Save PNG ↓</button>
+</footer>
+</body>
+</html>

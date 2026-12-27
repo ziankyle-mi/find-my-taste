@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kōbō — Architecture &amp; Spatial Design</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header>
+  <span class="coord">Kyoto · 35°00′N</span>
+  <nav aria-label="Primary">
+    <button type="button" data-action="works" aria-current="page">Works</button>
+    <button type="button" data-action="index">Index</button>
+    <button type="button" data-action="studio">Studio</button>
+    <button type="button" data-action="contact">Contact</button>
+  </nav>
+</header>
+
+<main id="works">
+  <section class="intro" aria-label="Studio introduction">
+    <div class="wordmark">
+      <h1>Kōbō</h1>
+      <p>Quiet spaces built from concrete, cedar, and daylight.</p>
+    </div>
+    <div class="anchor">
+      <span>Selected 01 — 03</span>
+      <button type="button" data-action="index">Explore archive ↓</button>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="Selected works">
+    <figure class="plate tall">
+      <button type="button" data-plate="0" aria-label="Inspect 01 Concrete House">
+        <img src="concrete-house.webp" alt="Board-formed concrete staircase cut by afternoon sunlight">
+      </button>
+      <figcaption>01 · Concrete House</figcaption>
+    </figure>
+
+    <div class="stack">
+      <figure class="plate">
+        <button type="button" data-plate="1" aria-label="Inspect 02 Cedar Pavilion">
+          <img src="cedar-pavilion.webp" alt="Minimalist cedar pavilion overlooking a quiet pond courtyard">
+        </button>
+      </figure>
+      <figure class="plate">
+        <button type="button" data-plate="2" aria-label="Inspect 03 Hardware Study">
+          <img src="hardware-study.webp" alt="Hand-rubbed bronze door pulls mounted on charred cedar">
+        </button>
+        <figcaption>02 · Cedar Pavilion / 03 · Hardware Study</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<dialog id="plate-view" aria-labelledby="plate-title">
+  <div class="bar">
+    <span id="plate-index">01 / 03</span>
+    <button type="button" class="close" aria-label="Close preview">Close ×</button>
+  </div>
+  <figure class="full">
+    <img id="plate-img" alt="">
+    <figcaption>
+      <strong id="plate-title"></strong>
+      <span id="plate-meta"></span>
+      <p id="plate-note"></p>
+    </figcaption>
+  </figure>
+  <div class="pager">
+    <button type="button" id="plate-prev">← Previous</button>
+    <button type="button" id="plate-next">Next →</button>
+  </div>
+</dialog>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="bar">
+    <h2 id="sheet-title"></h2>
+    <button type="button" class="close" aria-label="Close panel">Close ×</button>
+  </div>
+  <div id="sheet-body"></div>
+</dialog>
+</body>
+</html>

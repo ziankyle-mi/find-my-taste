@@ -1,11 +1,18 @@
+import io
+import os
 import tempfile
 import unittest
+import wave
+from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from fastapi.testclient import TestClient
 
-import server
+with tempfile.TemporaryDirectory() as start, patch.dict(os.environ, STASH_PATH=start):
+    Path(start, 'access-code.txt').write_text('0042')
+    import server
 
 
 class LibraryTests(unittest.TestCase):
@@ -43,7 +50,8 @@ class LibraryTests(unittest.TestCase):
             self.assertEqual(saved.status_code, 200)
             path = '/api/files/' + saved.json()['id']
             self.assertEqual(c.get(path).content, b'file')
-        self.assertEqual(len(c.get('/api/files').json()), len(groups))
+        uploads = [r for r in c.get('/api/files').json() if r['id'] not in server.bundled]
+        self.assertCountEqual([r['category'] for r in uploads], groups)
         c.post('/api/lock')
         self.assertEqual(c.get(path).status_code, 401)
 
@@ -57,7 +65,44 @@ class LibraryTests(unittest.TestCase):
             self.assertEqual(c.post('/api/files',params=params,content=b'file').status_code,400)
         invalid=c.post('/api/files',params=params,files={'asset':('x',b'x'),'preview':('x.png',b'bad')})
         self.assertEqual(invalid.status_code,400)
-        self.assertEqual(c.get('/api/files').json(),[])
+        self.assertEqual({r['id'] for r in c.get('/api/files').json()}, set(server.bundled))
+
+    def test_builtin_assets(self):
+        c = self.client
+        for path in ('/api/files/kiln', '/api/files/vault-latch/preview', '/stash/motion/float.css'):
+            self.assertEqual(c.get(path).status_code, 401)
+        c.post('/api/unlock', json={'pin':'0042'})
+        items = c.get('/api/files').json()
+        self.assertEqual(Counter(i['category'].split('/')[0] for i in items),
+                         {'Templates':11, 'SFX':10, 'Animations':10, 'Inspiration':6})
+        self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
+        self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
+        for item in items:
+            url = '/api/files/' + item['id']
+            data = c.get(url)
+            self.assertEqual(data.status_code, 200)
+            self.assertEqual(len(data.content), item['size'])
+            if item.get('preview') == 'image/png':
+                self.assertEqual(c.get(url+'/preview').content, data.content)
+            elif item.get('preview'):
+                self.assertEqual(c.get(url+'/preview').headers['content-type'], 'image/webp')
+                with ZipFile(io.BytesIO(data.content)) as site:
+                    self.assertIn('README.md', site.namelist())
+                    self.assertNotIn(b'/stash', site.read('index.html'))
+                    for name in site.namelist():
+                        if name.endswith(('.html', '.js', '.css')):
+                            self.assertNotIn(b'../../', site.read(name))
+            elif item.get('sound'):
+                self.assertEqual(c.get(url+'/preview').content, data.content)
+                with wave.open(io.BytesIO(data.content)) as audio:
+                    self.assertEqual(audio.getframerate(), 48000)
+                    self.assertGreater(audio.getnframes(), 0)
+            elif item.get('motion'):
+                self.assertIn('prefers-reduced-motion', data.text)
+                self.assertIn('@keyframes at-'+item['id'], data.text)
+            else:
+                self.assertTrue(item['url'].startswith('https://'))
+                self.assertIn(item['url'], data.text)
 
     def test_cooldown(self):
         for _ in range(5):

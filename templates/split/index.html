@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split — Lap timer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="timer.js"></script>
+</head>
+<body>
+<header>
+  <h1>Split</h1>
+  <span id="state" role="status">Ready</span>
+  <button id="history" aria-haspopup="dialog">Laps (<span id="count">0</span>)</button>
+</header>
+<main>
+  <div id="clock" role="timer" aria-label="Elapsed time"><span id="time">00:00</span><span id="fraction">.00</span></div>
+  <div class="strip" aria-hidden="true"></div>
+  <div class="controls">
+    <button id="reset" disabled>Reset</button>
+    <button id="start">Start</button>
+    <button id="lap" disabled>Lap</button>
+  </div>
+</main>
+<dialog aria-labelledby="title">
+  <header><h2 id="title">Laps</h2><button id="close">Close</button></header>
+  <p id="empty">Start the timer and press Lap to record a split.</p>
+  <table hidden><thead><tr><th>Lap</th><th>Duration</th><th>Total</th></tr></thead><tbody></tbody></table>
+</dialog>
+</body>
+</html>

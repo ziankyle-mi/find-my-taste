@@ -5,23 +5,27 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 here = Path(__file__).parent
 site = here.parent / 'site'
-html = (site/'index.html').read_text().split('  <dialog id="access"')[0] + '</body>\n</html>\n'
-html = html.replace('<button class="brand" aria-haspopup="dialog">', '<a class="brand" href="./index.html">').replace('</button>', '</a>', 1)
-css = (site/'gallery.css').read_text().split('#access{')[0]
-js = (site/'gallery.js').read_text()
-js = js[:js.index('const access =')] + js[js.index('let startPoint'):]
-for token in ('/api/', '/stash', 'access-code', 'id="pin"'):
-    assert token not in html + css + js
-with ZipFile(here/'Find My Taste.zip', 'w', ZIP_DEFLATED) as out:
-    for name, content in [('index.html', html), ('gallery.css', css), ('gallery.js', js)]:
-        out.writestr(name, content)
-    for name in ['favicon.svg', 'tabler.txt', 'fonts/inter.woff2', 'fonts/inter.txt', 'fonts/serif.woff2', 'fonts/instrumentserif.txt']:
-        out.write(site/name, name)
-    for slug in re.findall(r"""^\s*\[['"]([a-z0-9-]+)['"],""", js, re.MULTILINE):
-        for folder in ['art', 'phone', 'thumbs']:
-            name = f'{folder}/{slug}.webp'
+
+
+def export(target):
+    html = (site/'index.html').read_text().split('  <dialog id="access"')[0] + '</body>\n</html>\n'
+    html = re.sub(r'  <link rel="preload".*?\n', '', html)
+    html = html.replace('<button class="brand" aria-haspopup="dialog">', '<a class="brand" href="./index.html">').replace('</button>', '</a>', 1)
+    css = (site/'gallery.css').read_text().split('#access{')[0]
+    js = (site/'gallery.js').read_text()
+    js = js[:js.index('const access =')] + js[js.index('let startPoint'):]
+    for token in ('/api/', '/stash', 'access-code', 'id="pin"'):
+        assert token not in html + css + js
+    with ZipFile(target, 'w', ZIP_DEFLATED) as out:
+        for name, content in [('index.html', html), ('gallery.css', css), ('gallery.js', js)]:
+            out.writestr(name, content)
+        for name in ['favicon.svg', 'tabler.txt', 'fonts/inter.woff2', 'fonts/inter.txt', 'fonts/serif.woff2', 'fonts/instrumentserif.txt']:
             out.write(site/name, name)
-    out.writestr('README.md', '''# Find My Taste
+        for slug in re.findall(r"""^\s*\[['"]([a-z0-9-]+)['"],""", js, re.MULTILINE):
+            for folder in ['art', 'phone', 'thumbs']:
+                name = f'{folder}/{slug}.webp'
+                out.write(site/name, name)
+        out.writestr('README.md', '''# Find My Taste
 
 Extract all files and open index.html. You can also publish this directory on a static web host.
 
@@ -31,3 +35,7 @@ Use the arrow keys or swipe across the artwork. Desktop and Phone switch both pr
 
 Keep font licenses and tabler.txt with copies of the template.
 ''')
+
+
+if __name__ == '__main__':
+    export(here/'Find My Taste.zip')

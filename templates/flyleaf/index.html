@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flyleaf — Pocket reader</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="reader.js"></script>
+</head>
+<body>
+<img class="plate" src="cover.jpg" alt="" aria-hidden="true">
+<div class="drop-frame" aria-hidden="true"><span>Drop a .txt file to read</span></div>
+<header>
+  <h1>Flyleaf</h1>
+  <div class="actions">
+    <button id="sample" hidden>Sample letter</button>
+    <button id="open">Open .txt</button>
+  </div>
+  <input id="file" type="file" accept=".txt,text/plain" hidden>
+</header>
+<main>
+  <div class="rail" aria-hidden="true"><span id="progress"></span></div>
+  <p id="passage" aria-live="polite"></p>
+  <div class="controls">
+    <button id="play" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="play-label">Read slowly</span></button>
+    <div class="pace" role="group" aria-label="Reading pace">
+      <button type="button" data-wpm="145" aria-pressed="true">145</button>
+      <button type="button" data-wpm="220" aria-pressed="false">220</button>
+      <button type="button" data-wpm="300" aria-pressed="false">300</button>
+      <span class="unit" aria-hidden="true">wpm</span>
+    </div>
+    <span id="remaining" aria-live="off"></span>
+  </div>
+</main>
+<footer>
+  <span id="book">Letter to a neighbor</span>
+  <nav aria-label="Reading position">
+    <button id="prev" type="button" aria-label="Previous passage">←</button>
+    <output id="counter" aria-live="polite">01 / 04</output>
+    <button id="next" type="button" aria-label="Next passage">→</button>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monolith — Raw Space</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="monolith.js"></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <img id="plate" src="../../site/art/landing.webp" alt="">
+</div>
+
+<aside class="ruler" aria-label="Elevation scale">
+  <div class="ticks" aria-hidden="true"></div>
+  <span id="needle" class="needle" aria-hidden="true"></span>
+  <button type="button" data-level="0" style="--pos:24%">+24m</button>
+  <button type="button" data-level="1" style="--pos:60%">+12m</button>
+  <button type="button" data-level="2" style="--pos:96%">+00m</button>
+</aside>
+
+<header>
+  <button type="button" class="brand" id="reset">MONOLITH</button>
+  <button type="button" class="index-btn" id="open-index">INDEX ↗</button>
+</header>
+
+<main>
+  <h1 id="title" aria-live="polite">RAW SPACE</h1>
+  <button type="button" class="enter" id="enter">Enter</button>
+</main>
+
+<dialog id="dossier" aria-labelledby="dossier-title">
+  <div class="bar">
+    <span id="dossier-elev">+16m</span>
+    <button type="button" class="close">Close ×</button>
+  </div>
+  <div class="dossier-body">
+    <h2 id="dossier-title">RAW SPACE</h2>
+    <p id="dossier-note"></p>
+    <dl id="dossier-specs"></dl>
+  </div>
+  <div class="bar foot">
+    <button type="button" id="prev-level">← Prev</button>
+    <span id="dossier-count">01 / 03</span>
+    <button type="button" id="next-level">Next →</button>
+  </div>
+</dialog>
+
+<dialog id="index-sheet" aria-labelledby="index-title">
+  <div class="bar">
+    <h2 id="index-title">INDEX</h2>
+    <button type="button" class="close">Close ×</button>
+  </div>
+  <div id="index-list" class="index-list"></div>
+  <div class="studio-foot">
+    <span>Monolith Spatial Practice · Zürich</span>
+    <a href="mailto:studio@monolith.example">studio@monolith.example</a>
+  </div>
+</dialog>
+</body>
+</html>

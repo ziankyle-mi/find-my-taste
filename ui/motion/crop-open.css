@@ -1,0 +1,10 @@
+/* Open a portrait crop into a landscape print. Apply class="at-crop-open" to a block or image. */
+@media (prefers-reduced-motion: no-preference) {
+  .at-crop-open {
+    animation: at-crop-open 260ms cubic-bezier(.22,1,.36,1) both;
+  }
+}
+@keyframes at-crop-open {
+  from { clip-path: inset(0 35% 0 35%) }
+  to { clip-path: inset(0) }
+}

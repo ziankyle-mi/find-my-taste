@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Channel — Listening room</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="radio.js"></script>
+</head>
+<body>
+<header><h1>Open Channel</h1><button id="pick">Load audio</button></header>
+<input type="file" accept="audio/*" hidden>
+<main>
+  <div class="scope"><canvas width="960" height="200" aria-hidden="true"></canvas></div>
+  <h2>Rain on glass</h2>
+  <p id="status" role="status">Field recording by alxl</p>
+</main>
+<footer>
+  <button id="loop" aria-pressed="true">Loop on</button>
+  <button id="power">Listen</button>
+  <label>Volume <input type="range" min="0" max="100" value="35"></label>
+</footer>
+<audio loop preload="auto" src="../../vault/sfx/Rain on glass.wav"></audio>
+</body>
+</html>

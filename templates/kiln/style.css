@@ -1,0 +1,22 @@
+@font-face{font-family:Black;src:url(../../ui/fonts/archivoblack.woff2);font-display:swap}
+@font-face{font-family:Grotesk;src:url(../../ui/fonts/spacegrotesk.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#122181;background:#ffedce;font:clamp(18px,1.75vw,32px) Grotesk,sans-serif}
+main{display:grid;grid-template-columns:1fr min(61vw,91svh);grid-template-rows:auto 1fr auto;gap:1rem 5vw;min-height:100svh;padding:4.5svh 4vw}
+h1{font:normal 12vw/.95 Black,sans-serif;letter-spacing:-.04em;margin:0 0 0 -.055em}
+p{margin:0}
+#tiles{grid-area:1/2/4/3;display:grid;align-self:center;grid-template-columns:repeat(4,1fr);gap:2px}
+button{background:transparent;color:inherit;border:0;padding:0;display:block;font:inherit;cursor:pointer}
+canvas{display:block;width:100%;aspect-ratio:1}
+section button{border-top:1px solid;width:100%;text-align:left;min-height:44px;padding:.55em 0}
+#save,section button:hover,::selection{color:#ffedce;background:#122181;padding-left:.6em}
+#save:hover{background:#a02a15}
+button:focus-visible{outline:3px solid currentColor;outline-offset:2px;z-index:1}
+#save:focus-visible{outline-color:#122181}
+#tiles button:focus-visible{outline:4px solid white;outline-offset:-5px}
+@media(max-aspect-ratio:1/1){
+  main{display:flex;flex-direction:column;justify-content:space-between;padding:4vh 5vw}
+  h1{font-size:20vw}
+  #tiles{width:min(90vw,54svh)}
+  section{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+}
