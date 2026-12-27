@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TEMPLATES = ROOT / 'templates'
 SITES = {
+    'eclipse': ('Eclipse', 'Slow down in a dusk reading room with switchable twilight scenes.', 'manrope spacegrotesk', 'aphelion last-light'),
     'monolith': ('Monolith', 'Step through brutalist spatial studies along a live elevation scale.', 'barlowcondensed archivo ibmplexmono', 'landing cantilever still-point'),
     'corso': ('Corso', 'Browse a Swiss poster exhibition where tangent circles open the archive.', 'barlowcondensed ibmplexmono', 'still-noon redline cantilever landing offset last-watch'),
     'kobo': ('Kōbō', 'Explore an architecture studio portfolio set in concrete, cedar, and daylight.', 'instrumentserif ibmplexmono', ''),
@@ -36,6 +37,17 @@ SOUNDS = {
     'Rain on glass': 'A seamless window rain loop for a quiet reading view.',
 }
 MOTION = {
+    'typewriter-loop': ('Glitch & Text', 'Type, pause, backspace, and cycle phrases with a blinking caret.'),
+    'ascii-decode': ('Glitch & Text', 'Scramble ASCII glyphs before locking left-to-right into plain text.'),
+    'glitch-slice': ('Glitch & Text', 'Tear a heading horizontally with dual cyan and crimson clip-path slices.'),
+    'rgb-split': ('Glitch & Text', 'Snap red and cyan chromatic channels apart across titles or HUD labels.'),
+    'vhs-tracking': ('Glitch & Text', 'Jolt a frame sideways with a stepped VHS tracking tear and hue shift.'),
+    'terminal-type': ('Glitch & Text', 'Type a single monospace line in crisp steps with a blinking block caret.'),
+    'crt-turn-on': ('Transitions', 'Expand a screen from a bright horizontal cathode beam into full view.'),
+    'shutter-slit': ('Transitions', 'Cut open an image along a sharp diagonal shutter aperture.'),
+    'signal-corrupt': ('Loops', 'Interrupt a calm image with sudden two-frame hacked-signal bursts.'),
+    'matrix-flicker': ('Loops', 'Flicker phosphor terminal text with uneven voltage dips.'),
+    'kinetic-snap': ('Motion presets', 'Whip a heading or bar into place with a sharp brutalist skew snap.'),
     'folder-lift': ('Motion presets', 'Lift a folder from the stack by its lower edge.'),
     'crop-open': ('Transitions', 'Expand a narrow crop into the full print.'),
     'print-land': ('Motion presets', 'Set a loose print flat on the canvas.'),
@@ -110,7 +122,18 @@ def assets():
         path = HERE/'sfx'/(title+'.wav')
         add(slug, path, 'SFX', note, sound=origin, **waveform(path))
     for slug, (group, note) in MOTION.items():
-        origin = 'Original' if slug in ('folder-lift', 'crop-open', 'print-land') else 'Open Props'
+        if slug in ('folder-lift', 'crop-open', 'print-land'):
+            origin = 'Original'
+        elif slug == 'typewriter-loop':
+            origin = 'MIT · Typed.css'
+        elif slug in ('glitch-slice', 'shutter-slit'):
+            origin = 'MIT · Codrops'
+        elif slug in ('ascii-decode', 'terminal-type', 'matrix-flicker'):
+            origin = 'MIT · Terminal'
+        elif slug in ('rgb-split', 'vhs-tracking', 'crt-turn-on', 'signal-corrupt', 'kinetic-snap'):
+            origin = 'MIT · Community'
+        else:
+            origin = 'Open Props'
         add(slug, ROOT/'ui/motion'/(slug+'.css'), 'Animations/'+group, note, motion=origin)
     add('portfolio-menu', HERE/'inspiration/Portfolio menu.png', 'Inspiration/Images',
         'A keyboard-driven portfolio. Study how the selected line changes weight against the portrait.',

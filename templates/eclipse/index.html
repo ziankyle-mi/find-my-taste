@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclipse — Slow down. Explore more.</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="eclipse.js"></script>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <img id="scene-art" class="scene-art is-arch" src="arch.webp" alt="">
+</div>
+
+<header>
+  <button type="button" class="logo" id="home-btn" aria-label="Eclipse — Home">
+    <svg viewBox="0 0 28 28" aria-hidden="true">
+      <circle cx="14" cy="14" r="10.5" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.35"/>
+      <path d="M16.8 3.9a10.5 10.5 0 1 0 7.3 14.3A8.3 8.3 0 0 1 16.8 3.9Z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <nav aria-label="Primary">
+    <button type="button" data-action="home" aria-current="page">Home</button>
+    <button type="button" data-action="library">Library</button>
+    <button type="button" data-action="about">About</button>
+    <button type="button" data-action="contact">Contact</button>
+  </nav>
+
+  <div class="top-right">
+    <button type="button" class="icon-btn" data-action="search" aria-label="Search library">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m15.8 15.8 5.2 5.2"/></svg>
+    </button>
+    <button type="button" class="pill-outline" data-action="library">Explore</button>
+  </div>
+</header>
+
+<main>
+  <p class="lead" id="scene-lead">— a quiet corner for curious minds</p>
+  <h1 id="scene-title">slow down.<br>explore more.</h1>
+  <p class="sub" id="scene-sub">discover ideas, stories, and more<br>in a calmer space.</p>
+  <button type="button" class="cta" id="start-btn">get started <span aria-hidden="true">→</span></button>
+</main>
+
+<footer>
+  <button type="button" class="scroll-cue" id="scroll-next">
+    <svg viewBox="0 0 18 26" aria-hidden="true">
+      <rect x="1.2" y="1.2" width="15.6" height="23.6" rx="7.8"/>
+      <line x1="9" y1="6.5" x2="9" y2="11.5"/>
+    </svg>
+    <span>scroll to explore</span>
+  </button>
+
+  <div class="switcher">
+    <div class="thumbs" role="group" aria-label="Choose twilight scene">
+      <button type="button" data-scene="0" aria-current="true" aria-label="Dusk Arch">
+        <img src="arch-thumb.webp" alt="">
+      </button>
+      <button type="button" data-scene="1" aria-current="false" aria-label="Aphelion">
+        <img src="../../site/art/aphelion.webp" alt="">
+      </button>
+      <button type="button" data-scene="2" aria-current="false" aria-label="Last Light">
+        <img src="../../site/art/last-light.webp" alt="">
+      </button>
+    </div>
+
+    <div class="arrows">
+      <button type="button" id="prev-scene" aria-label="Previous scene">←</button>
+      <button type="button" id="next-scene" aria-label="Next scene">→</button>
+    </div>
+  </div>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-bar">
+    <h2 id="sheet-title"></h2>
+    <button type="button" class="sheet-close" aria-label="Close">×</button>
+  </div>
+  <input id="sheet-search" type="search" placeholder="Search notes and stories…" aria-label="Search notes and stories" hidden>
+  <div id="sheet-body"></div>
+</dialog>
+</body>
+</html>

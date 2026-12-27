@@ -1,0 +1,29 @@
+/* Cathode-ray tube power-on expanding from a single phosphor beam.
+   Inspired by MIT open-source CRT television boot CSS techniques.
+   Apply class="at-crt-turn-on" to a screen, image, or modal panel. */
+@media (prefers-reduced-motion: no-preference) {
+  .at-crt-turn-on {
+    animation: at-crt-turn-on 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes at-crt-turn-on {
+  0% {
+    transform: scale(0.08, 0.006);
+    filter: brightness(5) contrast(2);
+    opacity: 0.85;
+  }
+  38% {
+    transform: scale(1.06, 0.012);
+    filter: brightness(3.2) contrast(1.5);
+    opacity: 1;
+  }
+  72% {
+    transform: scale(0.98, 1.04);
+    filter: brightness(1.35) contrast(1.1);
+  }
+  100% {
+    transform: scale(1, 1);
+    filter: none;
+    opacity: 1;
+  }
+}

@@ -74,7 +74,7 @@ class LibraryTests(unittest.TestCase):
         c.post('/api/unlock', json={'pin':'0042'})
         items = c.get('/api/files').json()
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items),
-                         {'Templates':11, 'SFX':10, 'Animations':10, 'Inspiration':6})
+                         {'Templates':12, 'SFX':10, 'Animations':21, 'Inspiration':6})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:

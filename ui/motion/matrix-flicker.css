@@ -1,0 +1,18 @@
+/* Phosphor terminal signal flicker with subtle scanline brightness drift.
+   Inspired by MIT open-source CRT monitor and terminal UI snippets.
+   Apply class="at-matrix-flicker" to monospace HUD text or status blocks. */
+@media (prefers-reduced-motion: no-preference) {
+  .at-matrix-flicker {
+    color: #9bf6b0;
+    text-shadow: 0 0 12px #56cf9a55;
+    animation: at-matrix-flicker 3.1s infinite linear;
+  }
+}
+@keyframes at-matrix-flicker {
+  0%, 19%, 22%, 62%, 65%, 94%, 100% { opacity: 1; filter: brightness(1); }
+  20% { opacity: 0.52; filter: brightness(1.4); }
+  21% { opacity: 0.88; }
+  63% { opacity: 0.35; transform: translateX(1px); }
+  64% { opacity: 0.96; transform: none; }
+  95% { opacity: 0.6; filter: brightness(1.3); }
+}

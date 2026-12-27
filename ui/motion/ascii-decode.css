@@ -1,0 +1,38 @@
+/* ASCII character scramble and left-to-right terminal decode.
+   Inspired by MIT open-source terminaltexteffects & scrambling-ascii-art patterns.
+   Apply class="at-ascii-decode" to a monospace element. For live character cycling:
+   const glyphs = "!@#$/\\|[]{}01";
+   const target = el.dataset.text || el.textContent;
+   let step = 0;
+   const id = setInterval(() => {
+     el.textContent = target.split("").map((c, i) =>
+       c === " " || i < step ? c : glyphs[Math.floor(Math.random() * glyphs.length)]
+     ).join("");
+     if ((step += 0.5) >= target.length) { el.textContent = target; clearInterval(id); }
+   }, 35); */
+@media (prefers-reduced-motion: no-preference) {
+  .at-ascii-decode {
+    position: relative;
+    display: inline-block;
+    animation: at-ascii-decode 900ms steps(16, end) both;
+  }
+  .at-ascii-decode::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 0.14em;
+    vertical-align: -0.1em;
+    background: currentColor;
+    animation: at-ascii-cursor 700ms steps(2, end) infinite;
+  }
+}
+@keyframes at-ascii-decode {
+  0% { opacity: 0.25; filter: contrast(1.4); letter-spacing: 0.12em; }
+  45% { opacity: 0.9; letter-spacing: 0.05em; }
+  100% { opacity: 1; filter: none; letter-spacing: 0.02em; }
+}
+@keyframes at-ascii-cursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}

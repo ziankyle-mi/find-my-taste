@@ -1,0 +1,39 @@
+/* Typewriter type, hold, and backspace loop with blinking vertical caret.
+   Inspired by MIT open-source typed.css (Brandon McConnell) and typewriterjs patterns.
+   Apply class="at-typewriter-loop" to a single-line monospace span.
+   For cycling multiple phrases, add class="at-typewriter-loop is-js" and run:
+   const phrases = ["design quietly.", "cut the noise.", "ship clean code."];
+   let p = 0, i = 0, del = false;
+   (function tick() {
+     const word = phrases[p];
+     el.textContent = word.slice(0, del ? --i : ++i);
+     let wait = del ? 38 : 72;
+     if (!del && i === word.length) { del = true; wait = 1300; }
+     else if (del && i === 0) { del = false; p = (p + 1) % phrases.length; wait = 280; }
+     setTimeout(tick, wait);
+   })(); */
+@media (prefers-reduced-motion: no-preference) {
+  .at-typewriter-loop {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    padding-right: 0.12em;
+    border-right: 0.08em solid currentColor;
+    animation:
+      at-typewriter-loop 4.2s steps(18, end) infinite,
+      at-typewriter-caret 760ms steps(2, end) infinite;
+  }
+  .at-typewriter-loop.is-js {
+    overflow: visible;
+    animation: at-typewriter-caret 760ms steps(2, end) infinite;
+  }
+}
+@keyframes at-typewriter-loop {
+  0%, 8% { clip-path: inset(0 100% 0 0); }
+  42%, 64% { clip-path: inset(0 0 0 0); }
+  92%, 100% { clip-path: inset(0 100% 0 0); }
+}
+@keyframes at-typewriter-caret {
+  0%, 49% { border-right-color: currentColor; }
+  50%, 100% { border-right-color: transparent; }
+}

@@ -1,0 +1,29 @@
+/* Chromatic RGB channel separation snap for titles and HUD badges.
+   Inspired by MIT open-source VFX-JS and RGB aberration CSS techniques.
+   Apply class="at-rgb-split" to a heading, label, or icon. */
+@media (prefers-reduced-motion: no-preference) {
+  .at-rgb-split {
+    animation: at-rgb-split 1.8s infinite steps(2, end);
+  }
+}
+@keyframes at-rgb-split {
+  0%, 72%, 100% {
+    text-shadow: 0 0 0 transparent, 0 0 0 transparent;
+    transform: none;
+  }
+  74% {
+    text-shadow: -5px 0 #00e5ff, 5px 0 #ff2a55;
+    transform: translateX(1px);
+  }
+  78% {
+    text-shadow: 6px -1px #00e5ff, -6px 1px #ff2a55;
+    transform: translateX(-2px) skewX(-3deg);
+  }
+  82% {
+    text-shadow: -3px 1px #00e5ff, 3px -1px #ff2a55;
+    transform: none;
+  }
+  86% {
+    text-shadow: 2px 0 #00e5ff, -2px 0 #ff2a55;
+  }
+}

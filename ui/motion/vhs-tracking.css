@@ -1,0 +1,42 @@
+/* Stepped VHS horizontal tracking tear with contrast jolt.
+   Inspired by MIT open-source retro VHS / CRT CSS snippets.
+   Apply class="at-vhs-tracking" to an image or framed block. */
+@media (prefers-reduced-motion: no-preference) {
+  .at-vhs-tracking {
+    animation: at-vhs-tracking 2.6s infinite steps(1, end);
+  }
+}
+@keyframes at-vhs-tracking {
+  0%, 66%, 100% {
+    transform: none;
+    filter: none;
+    clip-path: inset(0);
+  }
+  68% {
+    transform: translateX(-3%) skewX(8deg);
+    filter: contrast(1.45) saturate(1.5) hue-rotate(-14deg);
+    clip-path: inset(0 0 8% 0);
+  }
+  70% {
+    transform: translateX(4%) skewX(-10deg) scaleY(1.03);
+    filter: contrast(1.7) brightness(1.18);
+    clip-path: inset(12% 0 0 0);
+  }
+  72% {
+    transform: translateX(-1.5%) skewX(2deg);
+    filter: contrast(1.25) saturate(0.6);
+    clip-path: inset(0);
+  }
+  75% {
+    transform: none;
+    filter: none;
+  }
+  88% {
+    transform: translateX(2%) skewX(-4deg);
+    filter: contrast(1.35) hue-rotate(18deg);
+  }
+  90% {
+    transform: none;
+    filter: none;
+  }
+}

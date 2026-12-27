@@ -1,0 +1,35 @@
+/* Quiet resting image interrupted by sharp hacked-signal corruption bursts.
+   Inspired by MIT open-source CSSGlitchEffect & digital tear techniques.
+   Apply class="at-signal-corrupt" to a media frame or hero still. */
+@media (prefers-reduced-motion: no-preference) {
+  .at-signal-corrupt {
+    animation: at-signal-corrupt 3.2s infinite steps(1, end);
+  }
+}
+@keyframes at-signal-corrupt {
+  0%, 76%, 100% {
+    clip-path: inset(0);
+    transform: none;
+    filter: none;
+  }
+  78% {
+    clip-path: inset(18% 0 24% 0);
+    transform: translateX(-4%);
+    filter: invert(1) contrast(1.8);
+  }
+  80% {
+    clip-path: inset(56% 0 8% 0);
+    transform: translateX(5%) scaleX(1.04);
+    filter: grayscale(1) contrast(2.2);
+  }
+  82% {
+    clip-path: inset(0 0 38% 0);
+    transform: translateX(-2%);
+    filter: hue-rotate(150deg) saturate(2);
+  }
+  84% {
+    clip-path: inset(0);
+    transform: none;
+    filter: none;
+  }
+}

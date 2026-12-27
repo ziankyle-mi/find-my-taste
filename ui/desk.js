@@ -3,7 +3,7 @@ const categories = {
   Templates: ['Website', 'Video', 'Design'],
   Skills: [],
   SFX: [],
-  Animations: ['Transitions', 'Loops', 'Motion presets'],
+  Animations: ['Glitch & Text', 'Transitions', 'Loops', 'Motion presets'],
   Inspiration: ['Websites', 'Images', 'Video'],
   Typography: ['Fonts', 'Pairings', 'Specimens'],
   Other: []
@@ -159,20 +159,131 @@ let motionItems = []
 let previewKind = 'image'
 let motionSlow = true
 let current = 0
+let motionTimer = null
+let motionTimerKind = null
+
+const textMotions = {
+  'typewriter-loop': 'design quietly.',
+  'ascii-decode': 'SIGNAL // 04',
+  'glitch-slice': 'OVERRIDE_09',
+  'rgb-split': 'CHROMATIC',
+  'terminal-type': '$ unlock --vault',
+  'matrix-flicker': 'NODE 04 · LIVE'
+}
+const motionThumbs = {
+  'typewriter-loop': 'night-before-the-exam',
+  'ascii-decode': 'cantilever',
+  'glitch-slice': 'redline',
+  'rgb-split': 'aphelion',
+  'vhs-tracking': 'last-light',
+  'terminal-type': 'landing',
+  'crt-turn-on': 'blue-room',
+  'shutter-slit': 'offset',
+  'signal-corrupt': 'capillary',
+  'matrix-flicker': 'understory',
+  'kinetic-snap': 'still-noon',
+  'folder-lift': 'artists-luncheon',
+  'crop-open': 'sea-line',
+  'print-land': 'summer-evening',
+  'slide-in-up': 'first-snow',
+  'slide-in-left': 'last-watch',
+  'fade-in': 'still-point',
+  'scale-down': 'undertow',
+  'float': 'aphelion',
+  'blink': 'redline',
+  'pulse': 'last-light'
+}
+const typewriterPhrases = ['design quietly.', 'cut the noise.', 'ship clean code.', 'find your taste.']
+const loopingMotions = new Set(['typewriter-loop', 'glitch-slice', 'rgb-split', 'vhs-tracking', 'matrix-flicker', 'signal-corrupt'])
+const fullBleedMotions = new Set(['vhs-tracking', 'crt-turn-on', 'signal-corrupt', 'shutter-slit', 'crop-open'])
+const scanlineMotions = new Set(['crt-turn-on', 'vhs-tracking', 'matrix-flicker', 'ascii-decode'])
+
+function clearMotionTimer(){
+  if(motionTimer !== null){
+    if(motionTimerKind === 'interval') clearInterval(motionTimer)
+    else clearTimeout(motionTimer)
+    motionTimer = null
+    motionTimerKind = null
+  }
+}
+
+function runAsciiDecode(node, target){
+  clearMotionTimer()
+  const glyphs = '!@#$/\\|[]{}01'
+  let step = 0
+  motionTimerKind = 'interval'
+  motionTimer = setInterval(() => {
+    node.textContent = target.split('').map((ch, i) =>
+      ch === ' ' || i < step ? ch : glyphs[Math.floor(Math.random() * glyphs.length)]
+    ).join('')
+    step += 0.45
+    if (step >= target.length) {
+      node.textContent = target
+      clearMotionTimer()
+    }
+  }, 36)
+}
+
+function runTypewriterLoop(node, phrases){
+  clearMotionTimer()
+  let p = 0
+  let i = 0
+  let deleting = false
+  node.textContent = ''
+  const step = () => {
+    const word = phrases[p]
+    i += deleting ? -1 : 1
+    node.textContent = word.slice(0, i)
+    let wait = deleting ? 36 : 64 + Math.floor(Math.random() * 26)
+    if (!deleting && i >= word.length) {
+      deleting = true
+      wait = 1350
+    } else if (deleting && i <= 0) {
+      deleting = false
+      p = (p + 1) % phrases.length
+      wait = 320
+    }
+    motionTimerKind = 'timeout'
+    motionTimer = setTimeout(step, wait)
+  }
+  motionTimerKind = 'timeout'
+  motionTimer = setTimeout(step, 240)
+}
 
 function playStageMotion(entry){
-  const { item, title } = entry
+  clearMotionTimer()
+  const { item } = entry
   const stage = get('motion-stage')
   const note = get('motion-note')
-  const loop = item.category.endsWith('/Loops')
-  const img = new Image()
-  img.alt = ''
-  img.src = '/thumbs/' + (loop ? 'cantilever' : 'last-light') + '.webp'
-  stage.classList.toggle('passes', !loop && motionSlow)
-  stage.replaceChildren(img)
+  const loop = item.category.endsWith('/Loops') || loopingMotions.has(item.id)
+  const sampleText = textMotions[item.id]
+  const thumbSrc = '/thumbs/' + (motionThumbs[item.id] || 'last-light') + '.webp'
+  let subject
+  const children = []
+  if (sampleText) {
+    const bg = new Image()
+    bg.alt = ''
+    bg.src = thumbSrc
+    bg.className = 'stage-bg'
+    subject = element('span', sampleText)
+    subject.dataset.text = sampleText
+    subject.className = 'motion-text'
+    children.push(bg, subject)
+  } else {
+    subject = new Image()
+    subject.alt = ''
+    subject.src = thumbSrc
+    children.push(subject)
+  }
+  stage.classList.toggle('passes', !loop && motionSlow && item.id !== 'ascii-decode' && item.id !== 'terminal-type')
+  stage.classList.toggle('scanlines', scanlineMotions.has(item.id))
+  stage.classList.toggle('has-backdrop', Boolean(sampleText))
+  stage.classList.toggle('full-bleed', fullBleedMotions.has(item.id))
+  stage.replaceChildren(...children)
 
   const paceBtn = get('motion-pace')
-  paceBtn.hidden = loop
+  const hidePace = loop || item.id === 'ascii-decode' || item.id === 'terminal-type'
+  paceBtn.hidden = hidePace
   paceBtn.setAttribute('aria-pressed', String(motionSlow))
   paceBtn.textContent = motionSlow ? 'Slow ×3' : 'Original'
 
@@ -180,12 +291,17 @@ function playStageMotion(entry){
     note.textContent = 'Reduce Motion is on. Preview paused.'
     return
   }
-  img.className = 'at-' + item.id
-  note.textContent = item.description + ' · ' + (loop ? 'Looping' : motionSlow ? 'Slow preview · 3 passes' : 'Original timing')
-  img.onanimationend = () => {
+  subject.classList.add('at-' + item.id)
+  if (item.id === 'ascii-decode') runAsciiDecode(subject, sampleText)
+  if (item.id === 'typewriter-loop') {
+    subject.classList.add('is-js')
+    runTypewriterLoop(subject, typewriterPhrases)
+  }
+  note.textContent = item.description + ' · ' + (loop ? 'Looping' : hidePace ? 'Live sequence' : motionSlow ? 'Slow preview · 3 passes' : 'Original timing')
+  subject.onanimationend = () => {
     note.textContent = item.description + ' · Done — press Replay or Space'
   }
-  if (!img.getAnimations().length) {
+  if (!subject.getAnimations().length) {
     note.textContent = 'Preview unavailable. Refresh the Vault.'
   }
 }
@@ -249,11 +365,13 @@ lightbox.onkeydown = e=>{
 }
 get('dismiss').onclick = ()=>lightbox.close()
 lightbox.onclose = ()=>{
+  clearMotionTimer()
   covers = []
   motionItems = []
   get('full').hidden = false
   get('motion-preview').hidden = true
   get('motion-controls').hidden = true
+  get('motion-stage').className = 'motion-stage'
   get('motion-stage').replaceChildren()
   get('full').removeAttribute('src')
   get('preview-download').removeAttribute('href')
@@ -287,8 +405,19 @@ function demo(item, title, info) {
     stage.className = 'sample-frame'
     const print = new Image()
     print.alt = ''
-    print.src = '/thumbs/'+(item.category.endsWith('/Loops') ? 'cantilever' : 'last-light')+'.webp'
+    print.loading = 'lazy'
+    print.src = '/thumbs/' + (motionThumbs[item.id] || 'last-light') + '.webp'
     stage.append(print)
+    if (scanlineMotions.has(item.id)) stage.classList.add('scanlines')
+    if (textMotions[item.id]) {
+      stage.classList.add('has-text', 'fx-' + item.id)
+      const tag = element('span', textMotions[item.id])
+      tag.className = 'sample-code'
+      stage.append(tag)
+    }
+    const badge = element('i', '')
+    badge.className = 'sample-play'
+    stage.append(badge)
   }
 
   button.onclick = async () => {
@@ -386,6 +515,7 @@ function render() {
       const detail = element('small', info)
       const play = demo(item, title, detail)
       if(item.motion){
+        row.classList.add('motion-row')
         play.setAttribute('aria-label', 'Preview ' + title)
         play.onclick = () => {
           const all = [...list.querySelectorAll('.playable[data-motion-id]')]
