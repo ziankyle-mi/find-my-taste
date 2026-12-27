@@ -1,22 +1,35 @@
 # Find My Taste
 
-Browse eighteen wallpapers in desktop and phone formats. Four historical paintings link to their Wikimedia Commons source records. Last Watch is AI-generated. Use the arrows, thumbnails, swipe gestures or All works. Downloads use the displayed format. The phone images are portrait crops except for Last Light, which has its own composition.
+A quiet wallpaper gallery up front, and a PIN-locked vault called Aftertaste behind the wordmark. Built with FastAPI, SQLite, and vanilla HTML, CSS, and JS. No frontend build step.
 
-## Aftertaste
+## Public gallery
 
-Click the wordmark and enter your four-digit code. Open Templates, Skills, Sound FX, Animations, Inspiration or Typography. Press / to search all files. Use Add file to choose a destination, then upload one or more files up to 512 MB each. Zip folders first. The lock signs out.
+Browse 18 wallpapers in desktop and phone formats with keyboard arrows, thumbnails, swipe gestures, or the All works index. Downloads match the format on screen. Phone wallpapers are portrait crops except Last Light, which uses its own composition. Four historical paintings link to their Wikimedia Commons records; Last Watch is AI-generated.
 
-Templates require a preview image (JPEG, PNG or WebP up to 8 MB and 24 megapixels). Click the screenshot for a larger view. Skills and Typography require a short explanation per file. Open any of the five bundled fonts under Typography to inspect live specimens, test custom text, or download the WOFF2 file.
+To export the public gallery on its own without the private entry, run:
 
-Templates → Website includes twelve offline sites. Download a ZIP, extract it, then open `index.html`. Each README explains how to customize the site. Eclipse, Monolith, Corso and Kōbō use fictional studios and example email addresses. White Canvas keeps added files for the session. Run `python templates/gallery.py` to export the gallery alone without its private entry.
+```sh
+python templates/gallery.py
+```
 
-Press play in Sound FX or open any item in Animations to preview it. Downloads are 48 kHz WAVs and standalone CSS files. Seven sounds are edits of CC0 recordings and three are custom mixes of CC0 samples. See [audio credits](vault/sfx/credits.txt). Animations include eleven MIT open-source typing, glitch, ASCII/terminal, CRT, and kinetic effects alongside seven [Open Props](https://github.com/argyleink/open-props/blob/main/src/props.animations.css) motions and three originals. Short motion previews play three times at a slower pace with a toggle for original timing. Reduced motion disables playback of motion previews.
+## Aftertaste vault
 
-Inspiration contains the supplied portfolio screenshot and five linked references with downloadable notes. The links need internet access.
+Click the Find My Taste wordmark and enter your four-digit PIN. Press `/` to search across everything, use Add file to upload files up to 512 MB each (zip folders first), and hit the lock icon to sign out.
+
+| Folder | What is in there |
+| --- | --- |
+| Templates | 12 offline sites (Eclipse, Monolith, Corso, Kōbō, Flyleaf, Kiln, Window Seat, Split, Carbon Copy, Open Channel, White Canvas, and Find My Taste). Download a ZIP, unzip, and open `index.html`. |
+| Skills | A clickable Zian Kyle Design folder listing 17 private workflow skills (marked coming soon), plus 10 open-source agent skills linking straight to GitHub. |
+| Sound FX | 10 playable 48 kHz WAVs: 7 edited CC0 recordings and 3 custom mixes. See [vault/sfx/credits.txt](vault/sfx/credits.txt). |
+| Animations | 21 standalone CSS animations with full-bleed previews and a full-screen stage: 11 MIT typing, glitch, ASCII, CRT, and kinetic effects, 7 [Open Props](https://github.com/argyleink/open-props/blob/main/src/props.animations.css) motions, and 3 originals. Respects reduced motion. |
+| Inspiration | One saved portfolio reference screenshot and 5 linked web references with downloadable notes. |
+| Typography | 5 self-hosted WOFF2 fonts (Inter, Instrument Serif, Barlow Condensed, Archivo, and IBM Plex Mono). Click any font to inspect it full-screen, type live sample text, toggle uppercase, or download the file. |
+
+Eclipse, Monolith, Corso, and Kōbō use fictional studios and placeholder emails. White Canvas keeps dropped files in memory for the current session only.
 
 ## Run locally
 
-Use Python 3.12. The site has no frontend build step.
+Requires Python 3.12.
 
 ```sh
 python -m venv .venv
@@ -24,19 +37,13 @@ python -m venv .venv
 mkdir -p -m 700 .private
 ```
 
-On a fresh checkout, save a four-digit PIN in `.private/access-code.txt`. Then start the server.
+On a fresh checkout, save a four-digit PIN inside `.private/access-code.txt`, then start the server with one worker:
 
 ```sh
 .venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 3000
 ```
 
-Set the PIN once on a fresh checkout. On later runs, use only the last command. Run one worker. Visit http://127.0.0.1:3000/ on the host.
-
-## Storage and limits
-
-Keep the preview private. The PIN is stored in a local file outside the public directory. Five incorrect attempts trigger a cooldown. Sessions expire after 30 minutes or when the server restarts. Use stronger authentication and HTTPS before exposing a private collection to the internet.
-
-New checkouts include the bundled assets listed in `vault/library.py`. The server rebuilds the site ZIPs in temporary storage when it starts. Bundled files are part of the repository and require sign-in through the app. Uploads and the SQLite index live together in `.private`. Git excludes this directory. Back it up separately before moving or resetting the workspace.
+Open `http://127.0.0.1:3000/`. After the first setup, only the `uvicorn` command is needed.
 
 ## Checks
 
@@ -47,4 +54,10 @@ node --check ui/desk.js
 .venv/bin/python -m unittest discover -s tests
 ```
 
-Font and icon licenses are under `site/fonts`, `site/tabler.txt`, `ui/fonts` and `templates/white-canvas/inter.txt`.
+## Storage and licenses
+
+Bundled assets live in `vault/library.py`, and template ZIPs rebuild in temporary storage each time the server starts. Your own uploads and the SQLite catalog stay in `.private/`, which git ignores. Back it up before wiping or moving the workspace.
+
+Five wrong PIN attempts trigger a cooldown, and sessions expire after 30 minutes or on server restart. Keep this local, or put proper auth and HTTPS in front of it before hosting it publicly.
+
+Font and icon licenses are in `site/fonts`, `site/tabler.txt`, `ui/fonts`, and `templates/white-canvas/inter.txt`.
