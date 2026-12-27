@@ -93,6 +93,15 @@
       <span id="motion-stage" class="motion-stage" aria-hidden="true"></span>
       <figcaption id="motion-note" role="status"></figcaption>
     </figure>
+    <figure id="type-preview" hidden>
+      <section id="type-stage" class="type-stage" aria-label="Font specimen">
+        <span id="type-meta" class="type-stage-meta"></span>
+        <input id="type-live" class="type-stage-display" type="text" value="Find My Taste" maxlength="64" aria-label="Edit specimen text">
+        <p id="type-sub" class="type-stage-sub"></p>
+        <p id="type-glyphs" class="type-stage-glyphs"></p>
+      </section>
+      <figcaption id="type-note" role="status"></figcaption>
+    </figure>
     <div class="preview-bar">
       <div id="paging">
         <button id="previous-template" aria-label="Previous item">←</button>
@@ -102,6 +111,10 @@
       <div id="motion-controls" hidden>
         <button id="motion-replay" type="button">Replay</button>
         <button id="motion-pace" type="button" aria-pressed="true">Slow ×3</button>
+      </div>
+      <div id="type-controls" hidden>
+        <button id="type-case" type="button" aria-pressed="false">Uppercase</button>
+        <button id="type-reset" type="button" hidden>Reset text</button>
       </div>
       <a id="preview-download" download>Download</a>
     </div>

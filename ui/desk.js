@@ -5,7 +5,7 @@ const categories = {
   SFX: [],
   Animations: ['Glitch & Text', 'Transitions', 'Loops', 'Motion presets'],
   Inspiration: ['Websites', 'Images', 'Video'],
-  Typography: ['Fonts', 'Pairings', 'Specimens'],
+  Typography: [],
   Other: []
 }
 const label = key => key === 'SFX' ? 'Sound FX' : key
@@ -57,71 +57,80 @@ async function api(url, options={}) {
   return res.json()
 }
 
-const fonts = {
-  "Instrument Serif": 400,
-  "Inter": 710,
-  "Archivo Black": 400,
-  "IBM Plex Mono": 400,
-  "Newsreader": 450,
-  "Barlow Condensed": 700,
-  "Bodoni Moda": 470,
-  "Manrope": 640,
-  "Space Grotesk": 560,
-  "Archivo": 780
-}
+const curatedFonts = [
+  {
+    id: 'inter',
+    name: 'Inter',
+    weight: 710,
+    tag: 'SANS · 710',
+    tracking: '-0.03em',
+    file: '/fonts/inter.woff2',
+    filename: 'inter.woff2',
+    size: '48 KB',
+    note: 'Default neo-grotesque for clean UI, dashboards, galleries, and readable body copy.'
+  },
+  {
+    id: 'instrument-serif',
+    name: 'Instrument Serif',
+    weight: 400,
+    tag: 'SERIF · 400',
+    tracking: '-0.02em',
+    file: '/stash/fonts/instrumentserif.woff2',
+    filename: 'instrumentserif.woff2',
+    size: '22 KB',
+    note: 'Quiet editorial serif for essays, architecture portfolios, and reading rooms.'
+  },
+  {
+    id: 'barlow-condensed',
+    name: 'Barlow Condensed',
+    weight: 700,
+    tag: 'CONDENSED · 700',
+    tracking: '-0.025em',
+    file: '/stash/fonts/barlowcondensed.woff2',
+    filename: 'barlowcondensed.woff2',
+    size: '23 KB',
+    note: 'Tall condensed grotesque for brutalist posters, exhibition titles, and bold banners.'
+  },
+  {
+    id: 'archivo',
+    name: 'Archivo',
+    weight: 780,
+    tag: 'SWISS · 780',
+    tracking: '-0.03em',
+    file: '/stash/fonts/archivo.woff2',
+    filename: 'archivo.woff2',
+    size: '103 KB',
+    note: 'Heavy Swiss neo-grotesque for stark headlines, spatial layouts, and tight grids.'
+  },
+  {
+    id: 'ibm-plex-mono',
+    name: 'IBM Plex Mono',
+    weight: 400,
+    tag: 'MONO · 400',
+    tracking: '0.01em',
+    file: '/stash/fonts/ibmplexmono.woff2',
+    filename: 'ibmplexmono.woff2',
+    size: '16 KB',
+    note: 'Crisp monospace for captions, coordinates, terminal states, and tabular numbers.'
+  }
+]
+const fonts = Object.fromEntries(curatedFonts.map(f => [f.name, f.weight]))
 const tester = get('tester')
-const pairings = [
-  ['Instrument Serif','Inter','Find My Taste','Find My Taste'],
-  ['Archivo Black','IBM Plex Mono','Find My Taste','Find My Taste'],
-  ['Newsreader','Manrope','Find My Taste','Find My Taste'],
-  ['Barlow Condensed','Space Grotesk','Find My Taste','Find My Taste'],
-  ['Bodoni Moda','Archivo','Find My Taste','Find My Taste']
-]
-const typeNotes = [
-  ['Condensed Street', 'Pairings', 'Barlow Condensed', 'IBM Plex Mono', 'Find My Taste', 'Find My Taste', 'Condensed grotesque with tight tracking and mono underneath.'],
-  ['Swiss Dispatch', 'Pairings', 'Archivo', 'IBM Plex Mono', 'Find My Taste', 'Find My Taste', 'Heavy neo-grotesque for stark portfolios, wikis, and clean headings.'],
-  ['Quiet Archive', 'Pairings', 'Instrument Serif', 'IBM Plex Mono', 'Find My Taste', 'Find My Taste', 'Editorial serif for essays, letters, and galleries, anchored by mono captions.'],
-  ['Condensed & Mono', 'Specimens', 'Barlow Condensed', 'IBM Plex Mono', 'Find My Taste', 'Find My Taste', 'Display: Barlow Condensed / Archivo (700–780, -0.025em). Meta: IBM Plex Mono (400, tabular-nums, +0.04em).']
-]
 tester.oninput = () => {
+  const value = tester.value.trim() || 'Find My Taste'
   for(const preview of document.querySelectorAll('#files [data-sample]')){
-    preview.textContent = tester.value.trim() || preview.dataset.sample
+    preview.textContent = value
   }
 }
 function setFace(node,family){
   node.style.fontFamily = '"'+family+'", sans-serif'
-  node.style.fontWeight = fonts[family]
+  node.style.fontWeight = fonts[family] || 400
 }
 function sample(family,example='Find My Taste'){
   const text = element('span',tester.value.trim() || example)
   text.dataset.sample = example
   setFace(text,family)
   return text
-}
-function typeCollection(paired){
-  const block = document.createElement('div')
-  block.className = 'type-collection'
-  const select = document.createElement('select')
-  select.setAttribute('aria-label',paired?'Choose a font pairing':'Choose a type book font')
-  const choices = paired ? pairings : Object.keys(fonts).map(name=>[
-    name,name,'Find My Taste','Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz · 0123456789'
-  ])
-  for(const [name,secondary] of choices){
-    select.add(new Option(paired ? name+' + '+secondary : name))
-  }
-  const headline = sample(choices[0][0],choices[0][2])
-  const caption = document.createElement('div')
-  block.append(select,headline,caption)
-  select.onchange = ()=>{
-    const [name,secondary,example,line] = choices[select.selectedIndex]
-    headline.dataset.sample = example
-    headline.textContent = tester.value.trim() || example
-    setFace(headline,name)
-    caption.textContent = line
-    setFace(caption,secondary)
-  }
-  select.onchange()
-  return block
 }
 
 const skills = [
@@ -161,8 +170,10 @@ function element(tag,text){
 const lightbox = get('preview')
 let covers = []
 let motionItems = []
+let fontItems = []
 let previewKind = 'image'
 let motionSlow = true
+let typeUpper = false
 let current = 0
 let motionTimer = null
 let motionTimerKind = null
@@ -317,6 +328,8 @@ function inspectMotion(index){
   current = (index + motionItems.length) % motionItems.length
   const entry = motionItems[current]
   get('full').hidden = true
+  get('type-preview').hidden = true
+  get('type-controls').hidden = true
   get('motion-preview').hidden = false
   get('motion-controls').hidden = false
   get('position').textContent = (current + 1) + ' / ' + motionItems.length
@@ -328,11 +341,57 @@ function inspectMotion(index){
   playStageMotion(entry)
 }
 
+function updateTypeStage(font){
+  const stage = get('type-stage')
+  const live = get('type-live')
+  const sub = get('type-sub')
+  const glyphs = get('type-glyphs')
+  const text = live.value.trim() || 'Find My Taste'
+  stage.classList.toggle('is-upper', typeUpper)
+  setFace(live, font.name)
+  setFace(sub, font.name)
+  setFace(glyphs, font.name)
+  live.style.letterSpacing = font.tracking
+  sub.style.letterSpacing = font.tracking
+  get('type-meta').textContent = font.tag + ' · TRACKING ' + font.tracking + ' · ' + font.size + ' WOFF2'
+  sub.textContent = text
+  glyphs.textContent = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789'
+  get('type-note').textContent = font.note + ' · Click the headline to type your own sample'
+  const caseBtn = get('type-case')
+  caseBtn.setAttribute('aria-pressed', String(typeUpper))
+  caseBtn.textContent = typeUpper ? 'Normal case' : 'Uppercase'
+  get('type-reset').hidden = live.value === 'Find My Taste'
+}
+
+function inspectFont(index){
+  stopPreview()
+  clearMotionTimer()
+  previewKind = 'font'
+  current = (index + fontItems.length) % fontItems.length
+  const font = fontItems[current]
+  get('full').hidden = true
+  get('motion-preview').hidden = true
+  get('motion-controls').hidden = true
+  get('type-preview').hidden = false
+  get('type-controls').hidden = false
+  get('position').textContent = (current + 1) + ' / ' + fontItems.length
+  get('paging').hidden = fontItems.length < 2
+  get('preview-title').textContent = font.name
+  get('preview-download').href = font.file
+  get('preview-download').download = font.filename
+  const live = get('type-live')
+  if (!lightbox.open) live.value = tester.value.trim() || 'Find My Taste'
+  updateTypeStage(font)
+  if(!lightbox.open) lightbox.showModal()
+}
+
 function inspect(index){
   previewKind = 'image'
   get('full').hidden = false
   get('motion-preview').hidden = true
   get('motion-controls').hidden = true
+  get('type-preview').hidden = true
+  get('type-controls').hidden = true
   current = (index + covers.length) % covers.length
   const button = covers[current]
   get('position').textContent = (current+1)+' / '+covers.length
@@ -349,6 +408,7 @@ function inspect(index){
 }
 function stepPreview(delta){
   if (previewKind === 'motion') inspectMotion(current + delta)
+  else if (previewKind === 'font') inspectFont(current + delta)
   else inspect(current + delta)
 }
 get('previous-template').onclick = ()=>stepPreview(-1)
@@ -360,7 +420,19 @@ get('motion-pace').onclick = ()=>{
   motionSlow = !motionSlow
   if (previewKind === 'motion' && motionItems[current]) playStageMotion(motionItems[current])
 }
+get('type-live').oninput = ()=>{
+  if (previewKind === 'font' && fontItems[current]) updateTypeStage(fontItems[current])
+}
+get('type-case').onclick = ()=>{
+  typeUpper = !typeUpper
+  if (previewKind === 'font' && fontItems[current]) updateTypeStage(fontItems[current])
+}
+get('type-reset').onclick = ()=>{
+  get('type-live').value = 'Find My Taste'
+  if (previewKind === 'font' && fontItems[current]) updateTypeStage(fontItems[current])
+}
 lightbox.onkeydown = e=>{
+  if(e.target.matches('input')) return
   if(e.key==='ArrowLeft') stepPreview(-1)
   if(e.key==='ArrowRight') stepPreview(1)
   if(e.key===' ' && previewKind==='motion' && !e.target.closest('button, a')) {
@@ -373,9 +445,13 @@ lightbox.onclose = ()=>{
   clearMotionTimer()
   covers = []
   motionItems = []
+  fontItems = []
+  typeUpper = false
   get('full').hidden = false
   get('motion-preview').hidden = true
   get('motion-controls').hidden = true
+  get('type-preview').hidden = true
+  get('type-controls').hidden = true
   get('motion-stage').className = 'motion-stage'
   get('motion-stage').replaceChildren()
   get('full').removeAttribute('src')
@@ -567,15 +643,6 @@ function render() {
       row.className = 'font'
       row.append(sample(title))
     }
-    const paired = item.category==='Typography/Pairings' && title==='Five type pairings'
-    const book = item.category==='Typography/Specimens' && title==='Aftertaste type book'
-    if(paired || book){
-      const note = about.querySelector('p') || about.appendChild(document.createElement('p'))
-      note.textContent = paired
-        ? 'Choose a pairing to see the headline and caption together.'
-        : 'Choose a font to compare its letters and numbers. The download includes all ten families.'
-      row.append(typeCollection(paired))
-    }
     link.textContent = 'Download · '+size
     link.setAttribute('aria-label','Download '+item.name)
     row.append(link)
@@ -633,28 +700,52 @@ function render() {
       for(const skill of openSkills) renderSkillRow(skill)
     }
   }
-  const showTypeNotes = collection==='Typography' || (!collection && (!filter || filter==='Typography'))
-  if(showTypeNotes){
-    for(const [title, group, displayFace, metaFace, example, metaLine, note] of typeNotes){
-      if(collection==='Typography' && filter && filter!==group) continue
-      const words = [title, group, displayFace, metaFace, example, metaLine, note, 'typography']
-      if(!words.join(' ').toLowerCase().includes(term)) continue
+  const showFonts = collection==='Typography' || (!collection && (!filter || filter==='Typography'))
+  if(showFonts){
+    const visibleFonts = curatedFonts.filter(font =>
+      [font.name, font.tag, font.note, 'typography font woff2 find my taste'].join(' ').toLowerCase().includes(term)
+    )
+    for(const [idx, font] of visibleFonts.entries()){
       const row = document.createElement('article')
-      row.className = 'type-note'
+      row.className = 'playable type-row'
+      row.dataset.fontId = font.id
+      const previewBtn = document.createElement('button')
+      previewBtn.type = 'button'
+      previewBtn.className = 'demo'
+      previewBtn.setAttribute('aria-label', 'Preview ' + font.name)
+      const tile = document.createElement('span')
+      tile.className = 'type-tile'
+      tile.setAttribute('aria-hidden', 'true')
+      const badgeTag = element('span', font.tag)
+      badgeTag.className = 'type-tile-tag'
+      const spec = sample(font.name, 'Find My Taste')
+      spec.className = 'type-tile-sample'
+      spec.style.letterSpacing = font.tracking
+      const alpha = element('span', 'Aa Bb Cc · 0123456789')
+      alpha.className = 'type-tile-alpha'
+      setFace(alpha, font.name)
+      const cue = element('i', '')
+      cue.className = 'type-tile-open'
+      tile.append(badgeTag, spec, alpha, cue)
+      previewBtn.append(tile)
+
       const about = document.createElement('div')
-      about.append(element('h3', title), element('p', note))
-      about.append(element('small', group + ' · ' + displayFace + ' + ' + metaFace))
-      const preview = document.createElement('div')
-      preview.className = 'type-preview'
-      const head = sample(displayFace, example)
-      if(displayFace === 'Barlow Condensed' || displayFace === 'Archivo'){
-        head.className = 'street-head'
+      about.append(element('h3', font.name), element('p', font.note))
+      about.append(element('small', font.tag + ' · WOFF2 · Click to preview'))
+
+      const openFont = () => {
+        fontItems = visibleFonts
+        inspectFont(idx)
       }
-      const sub = element('span', metaLine)
-      sub.className = 'street-meta'
-      setFace(sub, metaFace)
-      preview.append(head, sub)
-      row.append(about, preview)
+      previewBtn.onclick = openFont
+      about.onclick = openFont
+
+      const dl = element('a', 'Download · ' + font.size)
+      dl.href = font.file
+      dl.download = font.filename
+      dl.setAttribute('aria-label', 'Download ' + font.filename)
+
+      row.append(previewBtn, about, dl)
       list.append(row)
     }
   }

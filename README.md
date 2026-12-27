@@ -6,7 +6,7 @@ Browse eighteen wallpapers in desktop and phone formats. Four historical paintin
 
 Click the wordmark and enter your four-digit code. Open Templates, Skills, Sound FX, Animations, Inspiration or Typography. Press / to search all files. Use Add file to choose a destination, then upload one or more files up to 512 MB each. Zip folders first. The lock signs out.
 
-Templates require a preview image (JPEG, PNG or WebP up to 8 MB and 24 megapixels). Click the screenshot for a larger view. Skills and Typography require a short explanation per file. Type under Typography → Fonts to compare the ten bundled families with the same text.
+Templates require a preview image (JPEG, PNG or WebP up to 8 MB and 24 megapixels). Click the screenshot for a larger view. Skills and Typography require a short explanation per file. Open any of the five bundled fonts under Typography to inspect live specimens, test custom text, or download the WOFF2 file.
 
 Templates → Website includes twelve offline sites. Download a ZIP, extract it, then open `index.html`. Each README explains how to customize the site. Eclipse, Monolith, Corso and Kōbō use fictional studios and example email addresses. White Canvas keeps added files for the session. Run `python templates/gallery.py` to export the gallery alone without its private entry.
 
