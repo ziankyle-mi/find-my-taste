@@ -71,17 +71,17 @@ const fonts = {
 }
 const tester = get('tester')
 const pairings = [
-  ['Instrument Serif','Inter','Last Light','A short film · 12 minutes'],
-  ['Archivo Black','IBM Plex Mono','REDLINE','Edition 01 / Heavy cotton'],
-  ['Newsreader','Manrope','First Snow','A winter in the mountains of Japan'],
-  ['Barlow Condensed','Space Grotesk','AFTERTASTE','Episode 04 · The cutting room'],
-  ['Bodoni Moda','Archivo','Still Noon','Print series · No. 12']
+  ['Instrument Serif','Inter','Find My Taste','Find My Taste'],
+  ['Archivo Black','IBM Plex Mono','Find My Taste','Find My Taste'],
+  ['Newsreader','Manrope','Find My Taste','Find My Taste'],
+  ['Barlow Condensed','Space Grotesk','Find My Taste','Find My Taste'],
+  ['Bodoni Moda','Archivo','Find My Taste','Find My Taste']
 ]
 const typeNotes = [
-  ['Liberty Street · GTA IV', 'Pairings', 'Barlow Condensed', 'IBM Plex Mono', 'Find My Taste', 'The quick brown fox jumps over the lazy dog · 0123456789', 'Condensed street-sign grotesque with tight tracking and mono for metadata.'],
-  ['Swiss Dispatch', 'Pairings', 'Archivo', 'IBM Plex Mono', 'Find My Taste', 'The quick brown fox jumps over the lazy dog · 0123456789', 'Heavy neo-grotesque for stark portfolios, wikis, and clean HUD headings.'],
-  ['Quiet Archive', 'Pairings', 'Instrument Serif', 'IBM Plex Mono', 'Find My Taste', 'The quick brown fox jumps over the lazy dog · 0123456789', 'Editorial serif for essays, letters, and galleries, anchored by mono captions.'],
-  ['GTA IV — Street & HUD', 'Specimens', 'Barlow Condensed', 'IBM Plex Mono', 'Find My Taste', 'The quick brown fox jumps over the lazy dog · 0123456789', 'Display: Barlow Condensed / Archivo (700–780, -0.025em). Meta: IBM Plex Mono (400, tabular-nums, +0.04em). Skip novelty fonts like Pricedown.']
+  ['Condensed Street', 'Pairings', 'Barlow Condensed', 'IBM Plex Mono', 'Find My Taste', 'Find My Taste', 'Condensed grotesque with tight tracking and mono underneath.'],
+  ['Swiss Dispatch', 'Pairings', 'Archivo', 'IBM Plex Mono', 'Find My Taste', 'Find My Taste', 'Heavy neo-grotesque for stark portfolios, wikis, and clean headings.'],
+  ['Quiet Archive', 'Pairings', 'Instrument Serif', 'IBM Plex Mono', 'Find My Taste', 'Find My Taste', 'Editorial serif for essays, letters, and galleries, anchored by mono captions.'],
+  ['Condensed & Mono', 'Specimens', 'Barlow Condensed', 'IBM Plex Mono', 'Find My Taste', 'Find My Taste', 'Display: Barlow Condensed / Archivo (700–780, -0.025em). Meta: IBM Plex Mono (400, tabular-nums, +0.04em).']
 ]
 tester.oninput = () => {
   for(const preview of document.querySelectorAll('#files [data-sample]')){
@@ -637,7 +637,7 @@ function render() {
   if(showTypeNotes){
     for(const [title, group, displayFace, metaFace, example, metaLine, note] of typeNotes){
       if(collection==='Typography' && filter && filter!==group) continue
-      const words = [title, group, displayFace, metaFace, example, metaLine, note, 'gta 4 typography street']
+      const words = [title, group, displayFace, metaFace, example, metaLine, note, 'typography']
       if(!words.join(' ').toLowerCase().includes(term)) continue
       const row = document.createElement('article')
       row.className = 'type-note'
