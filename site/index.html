@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>Find My Taste — Wallpaper collection</title>
+  <meta name="description" content="Browse and download wallpapers for desktop and phone from Zian Kyle’s collection.">
+  <meta property="og:title" content="Find My Taste">
+  <meta property="og:description" content="Original wallpapers and paintings from the public domain, curated by Zian Kyle.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="fonts/serif.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <main>
+    <div id="stage">
+      <img id="art" src="art/last-light.webp" alt="Power lines above a city at sunset" fetchpriority="high">
+    </div>
+    <header>
+      <button class="brand" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 80 40"><path d="M1 38h78M40 38 3 28m37 10L8 18m32 20L15 9m25 29L27 2m13 36V0m0 38L53 2M40 38 65 9M40 38l32-20M40 38l37-10"/></svg>
+        Find My Taste
+      </button>
+      <div class="formats" role="group" aria-label="Wallpaper format">
+        <button id="desktop" aria-pressed="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Desktop</span>
+        </button>
+        <button id="phone" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11.5 18.6h1"/></svg>
+          <span>Phone</span>
+        </button>
+      </div>
+      <button id="open" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></svg>
+        All works
+      </button>
+    </header>
+    <footer>
+      <div class="credit" aria-live="polite" aria-atomic="true">
+        <h1>Last Light</h1>
+        <a id="byline" target="_blank" rel="noopener noreferrer">by Zian Kyle</a>
+      </div>
+      <nav aria-label="Browse wallpapers">
+        <button id="prev" aria-label="Previous wallpaper">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <div id="strip"></div>
+        <button id="next" aria-label="Next wallpaper">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </nav>
+      <a id="download" download href="art/last-light.webp">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M7 10l5 5 5-5M12 15V2"/></svg>
+        <span>Download</span>
+      </a>
+    </footer>
+  </main>
+  <dialog aria-labelledby="gallery-heading">
+    <div class="dialog-top">
+      <h2 id="gallery-heading">All works</h2>
+      <button id="close" autofocus aria-label="Close gallery">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div id="collection"></div>
+  </dialog>
+  <dialog id="access" aria-label="Enter access code">
+    <button id="cancel" aria-label="Cancel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <div class="pin">
+      <input id="pin" aria-label="Four-digit access code" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" autofocus>
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <p role="alert"></p>
+  </dialog>
+</body>
+</html>

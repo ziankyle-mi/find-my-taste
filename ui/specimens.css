@@ -1,0 +1,28 @@
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrumentserif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url(fonts/archivoblack.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibmplexmono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:450;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlowcondensed.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodonimoda.woff2) format("woff2");font-weight:470;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:640;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/spacegrotesk.woff2) format("woff2");font-weight:560;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:780;font-display:swap}
+
+#tester{margin:0 0 18px;border-bottom:1px solid #827e7a;padding:12px 0;color:var(--tone)}
+#tester::placeholder{color:#bab4af}
+#files [data-sample]{
+  display:block;grid-column:1/-1;font-size:clamp(32px,5.2vw,90px);line-height:1.2;
+  letter-spacing:-.025em;overflow-wrap:anywhere;min-width:0
+}
+.type-collection{grid-column:1/-1;min-width:0}
+.type-collection select{
+  width:auto;max-width:100%;padding:0 6px 0 0;border:0;border-bottom:1px solid #827e7a;
+  color:var(--tone);background:#050505;font-size:clamp(15px,1.16vw,22px);margin-bottom:12px
+}
+.type-collection div{
+  margin-top:6px;font-size:clamp(16px,1.35vw,28px);line-height:1.5;color:#ded7cf;
+  max-width:64ch;overflow-wrap:anywhere;font-variant-numeric:normal
+}
+@media(min-width:781px){
+  #files article:has([data-sample]) a{grid-area:1/2}
+}

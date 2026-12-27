@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070707">
+  <title>Aftertaste</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/stash/desk.css">
+  <link rel="stylesheet" href="/stash/specimens.css">
+  <script defer src="/stash/desk.js"></script>
+</head>
+<body>
+  <svg class="definitions" aria-hidden="true">
+    <defs>
+      <clipPath id="folder" clipPathUnits="objectBoundingBox">
+        <path d="M0 1V.295Q0 .18 .032 .18H.535C.578 .18 .556 0 .60 0H.94C.978 0 .96 .15 .985 .18Q1 .2 1 .295V1Z"/>
+      </clipPath>
+      <clipPath id="first" clipPathUnits="objectBoundingBox">
+        <path d="M0 1V.285Q0 .204 .013 .18C.032 .15 .015 0 .055 0H.245C.288 0 .27 .18 .313 .18H.97Q1 .18 1 .29V1Z"/>
+      </clipPath>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+      <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <button id="home">Aftertaste<span aria-hidden="true"></span></button>
+    <button id="search" aria-label="Search"><svg aria-hidden="true"><use href="#lens"/></svg><span>Search</span></button>
+    <button id="add" aria-label="Add file"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg><span>Add file</span></button>
+    <button id="lock" aria-label="Lock and exit" title="Lock and exit"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="1.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg></button>
+  </header>
+  <section id="desk" aria-label="Folders">
+    <div class="prints" aria-hidden="true">
+      <img src="/thumbs/undertow.webp" alt=""><img src="/thumbs/last-light.webp" alt=""><img src="/thumbs/landing.webp" alt="">
+    </div>
+    <button class="folder" data-folder="Templates">
+      <span>Templates</span>
+      <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <button class="folder" data-folder="Skills">
+      <span>Skills</span>
+      <svg class="cube" viewBox="0 0 240 180" aria-hidden="true">
+        <path d="M5 60h150v115H5zM5 60l80-55h150v115l-80 55m0-115 80-55"/>
+        <path stroke-dasharray="7 6" d="M85 5v115L5 175m80-55h150"/>
+      </svg>
+      <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <button class="folder" data-folder="SFX">
+      <span>Sound FX</span>
+      <canvas id="wave" width="1400" height="320" aria-hidden="true"></canvas>
+      <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <button class="folder" data-folder="Animations">
+      <span>Animations</span>
+      <svg class="motion" viewBox="0 0 200 100" aria-hidden="true">
+        <circle cx="46" cy="50" r="42"/><circle cx="56" cy="50" r="42"/><circle cx="72" cy="50" r="42"/><circle cx="95" cy="50" r="42"/><circle cx="125" cy="50" r="42"/><circle cx="156" cy="50" r="42" fill="currentColor"/>
+      </svg>
+      <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <button class="folder" data-folder="Inspiration">
+      <span>Inspiration</span>
+      <i class="samples" aria-hidden="true">
+        <img src="/thumbs/sea-line.webp" alt="">
+        <img src="/thumbs/redline.webp" alt="">
+        <img src="/thumbs/offset.webp" alt="">
+      </i>
+      <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <button class="folder" data-folder="Typography">
+      <span>Typography</span>
+      <i class="specimen" aria-hidden="true">Aa</i>
+      <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+  </section>
+  <section id="library" hidden>
+    <button id="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Folders</button>
+    <h1><span id="title"></span></h1>
+    <label class="query"><svg aria-hidden="true"><use href="#lens"/></svg><input type="search" id="query" placeholder="Search your library" aria-label="Search files"></label>
+    <div id="filters" role="group" aria-label="Filter by type"></div>
+    <input id="tester" aria-label="Try the fonts with your own text" placeholder="Type to try the fonts" maxlength="96" hidden>
+    <div class="empty">
+      <p id="status" role="status"></p>
+      <button id="first-file" hidden>Add file</button>
+    </div>
+    <div id="files"></div>
+  </section>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div><h2 id="preview-title" aria-live="polite"></h2><button id="dismiss" aria-label="Close preview" autofocus>×</button></div>
+    <img id="full" alt="">
+    <div>
+      <div id="paging">
+        <button id="previous-template" aria-label="Previous template">←</button>
+        <small id="position"></small>
+        <button id="next-template" aria-label="Next template">→</button>
+      </div>
+      <a id="preview-download" download>Download</a>
+    </div>
+  </dialog>
+  <dialog id="import" aria-labelledby="add-title">
+    <form>
+      <div><h2 id="add-title">Add files</h2><button id="cancel" type="button" aria-label="Cancel"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+      <label>Save to<select id="category"></select></label>
+      <label>Choose files<input type="file" multiple required id="pick"></label>
+      <div id="details"></div>
+      <small>Up to 512 MB per file. Zip folders before uploading.</small>
+      <p role="status"></p>
+      <button id="save">Save files</button>
+    </form>
+  </dialog>
+</body>
+</html>

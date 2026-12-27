@@ -1,0 +1,26 @@
+# Keep workspace skills and the local Python environment out of published source.
+/.agents/
+/.agent/
+/.claude/
+/.gemini/
+/.venv/
+/.private/
+/mockups/
+/AGENTS.md
+/PRODUCT.md
+/TODO.md
+/PLAN.md
+/EXECUTE_PROMPT.md
+/templates/*.zip
+node_modules/
+dist/
+build/
+.DS_Store
+*.apk
+*.db
+*.db-*
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+__pycache__/
+.env*
