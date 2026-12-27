@@ -344,19 +344,12 @@ function inspectMotion(index){
 function updateTypeStage(font){
   const stage = get('type-stage')
   const live = get('type-live')
-  const sub = get('type-sub')
   const glyphs = get('type-glyphs')
-  const text = live.value.trim() || 'Find My Taste'
   stage.classList.toggle('is-upper', typeUpper)
   setFace(live, font.name)
-  setFace(sub, font.name)
   setFace(glyphs, font.name)
   live.style.letterSpacing = font.tracking
-  sub.style.letterSpacing = font.tracking
-  get('type-meta').textContent = font.tag + ' · TRACKING ' + font.tracking + ' · ' + font.size + ' WOFF2'
-  sub.textContent = text
   glyphs.textContent = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789'
-  get('type-note').textContent = font.note + ' · Click the headline to type your own sample'
   const caseBtn = get('type-case')
   caseBtn.setAttribute('aria-pressed', String(typeUpper))
   caseBtn.textContent = typeUpper ? 'Normal case' : 'Uppercase'
@@ -707,45 +700,29 @@ function render() {
     )
     for(const [idx, font] of visibleFonts.entries()){
       const row = document.createElement('article')
-      row.className = 'playable type-row'
+      row.className = 'type-row'
       row.dataset.fontId = font.id
-      const previewBtn = document.createElement('button')
-      previewBtn.type = 'button'
-      previewBtn.className = 'demo'
-      previewBtn.setAttribute('aria-label', 'Preview ' + font.name)
-      const tile = document.createElement('span')
-      tile.className = 'type-tile'
-      tile.setAttribute('aria-hidden', 'true')
-      const badgeTag = element('span', font.tag)
-      badgeTag.className = 'type-tile-tag'
-      const spec = sample(font.name, 'Find My Taste')
-      spec.className = 'type-tile-sample'
-      spec.style.letterSpacing = font.tracking
-      const alpha = element('span', 'Aa Bb Cc · 0123456789')
-      alpha.className = 'type-tile-alpha'
-      setFace(alpha, font.name)
-      const cue = element('i', '')
-      cue.className = 'type-tile-open'
-      tile.append(badgeTag, spec, alpha, cue)
-      previewBtn.append(tile)
-
-      const about = document.createElement('div')
-      about.append(element('h3', font.name), element('p', font.note))
-      about.append(element('small', font.tag + ' · WOFF2 · Click to preview'))
-
-      const openFont = () => {
-        fontItems = visibleFonts
-        inspectFont(idx)
-      }
-      previewBtn.onclick = openFont
-      about.onclick = openFont
-
+      const heading = element('h3', font.name)
       const dl = element('a', 'Download · ' + font.size)
       dl.href = font.file
       dl.download = font.filename
       dl.setAttribute('aria-label', 'Download ' + font.filename)
 
-      row.append(previewBtn, about, dl)
+      const previewBtn = document.createElement('button')
+      previewBtn.type = 'button'
+      previewBtn.className = 'type-preview-btn'
+      previewBtn.setAttribute('aria-label', 'Preview ' + font.name)
+      const spec = sample(font.name, 'Find My Taste')
+      spec.style.letterSpacing = font.tracking
+      previewBtn.append(spec)
+      const openFont = () => {
+        fontItems = visibleFonts
+        inspectFont(idx)
+      }
+      heading.onclick = openFont
+      previewBtn.onclick = openFont
+
+      row.append(heading, dl, previewBtn)
       list.append(row)
     }
   }
