@@ -1,0 +1,24 @@
+<style>
+  .deck { position:relative; width:176px; height:118px; border:0; background:none; padding:0; cursor:pointer }
+  .deck i { position:absolute; inset:0; border:1px solid #17161233; border-radius:4px; display:flex; align-items:flex-end; padding:10px 12px; font:600 12px/1 ui-monospace,monospace; font-style:normal; box-shadow:0 6px 16px rgba(0,0,0,.1) }
+  @media (prefers-reduced-motion:no-preference) {
+    .deck i { transition:transform .26s cubic-bezier(.22,1,.36,1) }
+  }
+</style>
+<button class="deck" type="button" aria-label="Cycle swatch cards">
+  <i style="background:#171612;color:#f5f3ed">#171612</i>
+  <i style="background:#d42020;color:#fff">#D42020</i>
+  <i style="background:#f4c41c;color:#171612">#F4C41C</i>
+</button>
+<script>
+  const deck = document.currentScript.previousElementSibling
+  const cards = [...deck.children]
+  let front = 0
+  const layout = () => cards.forEach((c, i) => {
+    const pos = (i - front + cards.length) % cards.length
+    c.style.zIndex = cards.length - pos
+    c.style.transform = `translate(${pos * 10 - 10}px, ${pos * -6 + 6}px) rotate(${pos * 3 - 3}deg)`
+  })
+  deck.onclick = () => { front = (front + 1) % cards.length; layout() }
+  layout()
+</script>

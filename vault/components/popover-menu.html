@@ -1,0 +1,32 @@
+<style>
+  .pop { position:relative; display:inline-block; font:500 13px/1.2 system-ui,sans-serif }
+  .pop>button { min-height:40px; padding:0 14px; border:1px solid #171612; background:#f5f2ea; color:#171612; font:560 13px/1 system-ui,sans-serif; cursor:pointer }
+  .pop menu { position:absolute; left:0; top:calc(100% + 6px); margin:0; padding:4px; list-style:none; min-width:150px; border:1px solid #171612; background:#f5f2ea; display:grid; gap:2px; box-shadow:0 8px 20px rgba(0,0,0,.14) }
+  .pop menu[hidden] { display:none }
+  .pop menu button { width:100%; border:0; background:none; padding:7px 10px; text-align:left; font:inherit; color:#171612; cursor:pointer }
+  .pop menu button:hover { background:#171612; color:#f5f2ea }
+</style>
+<div class="pop">
+  <button type="button" aria-expanded="false">Actions ▾</button>
+  <menu hidden>
+    <li><button type="button">Duplicate</button></li>
+    <li><button type="button">Copy SVG</button></li>
+    <li><button type="button">Archive</button></li>
+  </menu>
+</div>
+<script>
+  const pop = document.currentScript.previousElementSibling
+  const trigger = pop.firstElementChild, menu = pop.querySelector('menu')
+  trigger.onclick = () => {
+    const open = menu.hidden
+    menu.hidden = !open
+    trigger.setAttribute('aria-expanded', String(open))
+  }
+  menu.onclick = e => {
+    const b = e.target.closest('button')
+    if (!b) return
+    trigger.textContent = b.textContent + ' ▾'
+    menu.hidden = true
+    trigger.setAttribute('aria-expanded', 'false')
+  }
+</script>

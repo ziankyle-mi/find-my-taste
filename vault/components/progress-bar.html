@@ -1,0 +1,25 @@
+<style>
+  .prog { width:min(88vw,250px); display:grid; gap:10px; font:500 12px/1 ui-monospace,monospace; color:#171612 }
+  .prog header { display:flex; justify-content:space-between; align-items:center; font-variant-numeric:tabular-nums }
+  .prog button { border:0; background:none; padding:0; font:inherit; color:inherit; text-decoration:underline; text-underline-offset:4px; cursor:pointer }
+  .prog .bar { height:4px; background:#17161224; overflow:hidden }
+  .prog .bar i { display:block; height:100%; width:64%; background:#171612 }
+  @media (prefers-reduced-motion:no-preference) { .prog .bar i { transition:width .35s cubic-bezier(.22,1,.36,1) } }
+</style>
+<div class="prog">
+  <header><button type="button">Run</button><output>64%</output></header>
+  <div class="bar"><i style="width:64%"></i></div>
+</div>
+<script>
+  const root = document.currentScript.previousElementSibling
+  const btn = root.querySelector('button'), out = root.querySelector('output'), bar = root.querySelector('.bar i')
+  let pct = 64, t
+  btn.onclick = () => {
+    clearInterval(t); pct = 0
+    t = setInterval(() => {
+      pct = Math.min(100, pct + 18)
+      bar.style.width = pct + '%'; out.textContent = pct + '%'
+      if (pct >= 100) clearInterval(t)
+    }, 180)
+  }
+</script>

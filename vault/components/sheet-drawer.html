@@ -1,0 +1,28 @@
+<style>
+  .sheet-wrap { position:relative; width:100%; height:100%; display:grid; place-items:center; overflow:hidden; font:500 13px/1.4 system-ui,sans-serif }
+  .sheet-open { min-height:42px; padding:0 16px; border:1px solid #171612; background:transparent; color:#171612; font:560 13px/1 system-ui,sans-serif; cursor:pointer }
+  .sheet-backdrop { position:fixed; inset:0; background:rgba(15,14,12,.38); opacity:0; pointer-events:none }
+  .sheet-panel { position:fixed; left:0; right:0; bottom:0; background:#171612; color:#f5f3ed; padding:16px 20px 18px; transform:translateY(100%); display:flex; justify-content:space-between; align-items:center; gap:12px }
+  .sheet-panel button { border:1px solid #f5f3ed55; background:none; color:inherit; padding:6px 12px; font:inherit; cursor:pointer }
+  .sheet-wrap.open .sheet-backdrop { opacity:1; pointer-events:auto }
+  .sheet-wrap.open .sheet-panel { transform:translateY(0) }
+  @media (prefers-reduced-motion:no-preference) {
+    .sheet-backdrop { transition:opacity .18s ease }
+    .sheet-panel { transition:transform .24s cubic-bezier(.22,1,.36,1) }
+  }
+</style>
+<div class="sheet-wrap">
+  <button class="sheet-open" type="button">Open drawer</button>
+  <div class="sheet-backdrop"></div>
+  <aside class="sheet-panel" role="dialog" aria-label="Quick sheet">
+    <span>Export ready · 18 KB</span>
+    <button type="button">Done</button>
+  </aside>
+</div>
+<script>
+  const wrap = document.currentScript.previousElementSibling
+  const close = () => wrap.classList.remove('open')
+  wrap.querySelector('.sheet-open').onclick = () => wrap.classList.add('open')
+  wrap.querySelector('.sheet-backdrop').onclick = close
+  wrap.querySelector('.sheet-panel button').onclick = close
+</script>

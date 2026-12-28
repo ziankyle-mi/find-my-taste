@@ -1,0 +1,39 @@
+<style>
+  .cmdk { width:min(90vw,280px); border:1px solid #171612; background:#f7f5ee; font:500 13px/1.3 system-ui,sans-serif; color:#171612 }
+  .cmdk input { width:100%; box-sizing:border-box; border:0; border-bottom:1px solid #17161233; padding:10px 12px; background:transparent; font:inherit; color:inherit; outline:none }
+  .cmdk ul { list-style:none; margin:0; padding:4px; display:grid; gap:2px }
+  .cmdk button { width:100%; display:flex; justify-content:space-between; align-items:center; border:0; background:transparent; padding:7px 8px; font:inherit; color:inherit; cursor:pointer; text-align:left }
+  .cmdk button:is(:hover,:focus-visible,[aria-selected=true]) { background:#171612; color:#f7f5ee; outline:none }
+  .cmdk kbd { font:500 11px/1 ui-monospace,monospace; opacity:.65 }
+  .cmdk .empty { padding:10px 8px; opacity:.55; display:none }
+</style>
+<div class="cmdk" role="combobox" aria-expanded="true">
+  <input type="search" placeholder="Jump to command…" aria-label="Filter commands">
+  <ul role="listbox">
+    <li><button type="button" aria-selected="true">Open Vault<kbd>⌘K</kbd></button></li>
+    <li><button type="button">Copy CSS Tokens<kbd>⌘C</kbd></button></li>
+    <li><button type="button">Export Archive<kbd>⌘E</kbd></button></li>
+  </ul>
+  <div class="empty">No matching command</div>
+</div>
+<script>
+  const box = document.currentScript.previousElementSibling
+  const input = box.querySelector('input')
+  const items = [...box.querySelectorAll('li')]
+  const empty = box.querySelector('.empty')
+  const pick = btn => {
+    for (const b of box.querySelectorAll('button')) b.setAttribute('aria-selected', String(b === btn))
+  }
+  input.oninput = () => {
+    const q = input.value.trim().toLowerCase()
+    let shown = 0
+    for (const li of items) {
+      const ok = li.textContent.toLowerCase().includes(q)
+      li.hidden = !ok
+      if (ok && !shown) pick(li.firstElementChild)
+      if (ok) shown++
+    }
+    empty.style.display = shown ? 'none' : 'block'
+  }
+  box.onclick = e => { const b = e.target.closest('button'); if (b) pick(b) }
+</script>

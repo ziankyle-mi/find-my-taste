@@ -1,0 +1,32 @@
+<style>
+  .dual { width:min(88vw,250px); display:grid; gap:12px; font:500 12px/1 ui-monospace,monospace; color:#171612 }
+  .dual header { display:flex; justify-content:space-between; font-variant-numeric:tabular-nums }
+  .dual .track { position:relative; height:24px; display:flex; align-items:center }
+  .dual .rail { position:absolute; left:0; right:0; height:2px; background:#17161233 }
+  .dual .fill { position:absolute; height:3px; background:#171612 }
+  .dual input { position:absolute; width:100%; margin:0; pointer-events:none; -webkit-appearance:none; appearance:none; background:none }
+  .dual input::-webkit-slider-thumb { pointer-events:auto; -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#171612; border:2px solid #eae7df; cursor:pointer }
+</style>
+<div class="dual" role="group" aria-label="Range bounds">
+  <header><span>RANGE</span><output>20 – 80</output></header>
+  <div class="track">
+    <span class="rail"></span><span class="fill"></span>
+    <input type="range" min="0" max="100" value="20" aria-label="Minimum">
+    <input type="range" min="0" max="100" value="80" aria-label="Maximum">
+  </div>
+</div>
+<script>
+  const root = document.currentScript.previousElementSibling
+  const [a, b] = root.querySelectorAll('input')
+  const fill = root.querySelector('.fill')
+  const out = root.querySelector('output')
+  const sync = () => {
+    const lo = Math.min(+a.value, +b.value)
+    const hi = Math.max(+a.value, +b.value)
+    fill.style.left = lo + '%'
+    fill.style.width = (hi - lo) + '%'
+    out.textContent = lo + ' – ' + hi
+  }
+  a.oninput = b.oninput = sync
+  sync()
+</script>

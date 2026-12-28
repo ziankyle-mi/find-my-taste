@@ -1,0 +1,28 @@
+<style>
+  .tags { width:min(90vw,270px); display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:8px; border:1px solid #17161244; background:#f5f2ea; font:500 12.5px/1 system-ui,sans-serif }
+  .tags:focus-within { border-color:#171612 }
+  .tags span { display:inline-flex; align-items:center; gap:5px; padding:5px 8px; background:#171612; color:#f5f2ea }
+  .tags span button { border:0; background:none; color:inherit; padding:0; cursor:pointer; font:inherit; opacity:.75 }
+  .tags input { flex:1; min-width:72px; border:0; background:none; padding:4px; font:inherit; color:#171612; outline:none }
+</style>
+<div class="tags">
+  <span>swiss<button type="button" aria-label="Remove swiss">×</button></span>
+  <span>mono<button type="button" aria-label="Remove mono">×</button></span>
+  <input type="text" placeholder="Add tag…" aria-label="Add tag">
+</div>
+<script>
+  const box = document.currentScript.previousElementSibling
+  const input = box.querySelector('input')
+  box.onclick = e => { const b = e.target.closest('button'); if (b) b.parentElement.remove() }
+  input.onkeydown = e => {
+    if (e.key === 'Enter' && input.value.trim()) {
+      e.preventDefault()
+      const chip = document.createElement('span')
+      chip.textContent = input.value.trim()
+      const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = '×'
+      chip.append(rm); box.insertBefore(chip, input); input.value = ''
+    } else if (e.key === 'Backspace' && !input.value && input.previousElementSibling) {
+      input.previousElementSibling.remove()
+    }
+  }
+</script>

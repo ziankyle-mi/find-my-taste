@@ -1,0 +1,20 @@
+<style>
+  .mag-zone { width:220px; height:110px; display:grid; place-items:center }
+  .mag-btn { min-height:44px; padding:0 22px; border:1px solid #171612; border-radius:999px; background:#171612; color:#f5f3ed; font:560 14px/1 system-ui,sans-serif; cursor:pointer }
+  @media (prefers-reduced-motion:no-preference) { .mag-btn { transition:transform .18s cubic-bezier(.22,1,.36,1) } }
+</style>
+<div class="mag-zone">
+  <button class="mag-btn" type="button">Explore archive</button>
+</div>
+<script>
+  const zone = document.currentScript.previousElementSibling
+  const btn = zone.firstElementChild
+  zone.onpointermove = e => {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return
+    const r = zone.getBoundingClientRect()
+    const dx = (e.clientX - r.left - r.width / 2) * .22
+    const dy = (e.clientY - r.top - r.height / 2) * .22
+    btn.style.transform = `translate(${dx}px,${dy}px)`
+  }
+  zone.onpointerleave = () => { btn.style.transform = '' }
+</script>

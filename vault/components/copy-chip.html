@@ -1,0 +1,24 @@
+<style>
+  .copy-chip { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:136px; min-height:44px; padding:0 16px; border:1px solid #171612; background:#f5f2ea; color:#171612; font:560 13px/1 system-ui,sans-serif; cursor:pointer }
+  .copy-chip:hover { background:#171612; color:#f5f2ea }
+  .copy-chip svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+  .copy-chip .done { display:none }
+  .copy-chip.copied { background:#171612; color:#f5f2ea }
+  .copy-chip.copied .idle { display:none }
+  .copy-chip.copied .done { display:inline }
+</style>
+<button class="copy-chip" type="button" aria-live="polite">
+  <svg class="idle" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+  <svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+  <span>Copy token</span>
+</button>
+<script>
+  const btn = document.currentScript.previousElementSibling
+  const label = btn.querySelector('span')
+  let reset
+  btn.onclick = () => {
+    clearTimeout(reset)
+    btn.classList.add('copied'); label.textContent = 'Copied'
+    reset = setTimeout(() => { btn.classList.remove('copied'); label.textContent = 'Copy token' }, 1500)
+  }
+</script>

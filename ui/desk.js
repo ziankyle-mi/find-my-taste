@@ -4,7 +4,8 @@ const categories = {
   Skills: [],
   SFX: ['Clicks & Taps', 'Toggles & Sliders', 'Panels & Motion', 'Feedback & Alerts', 'Ambience'],
   Animations: ['Glitch & Text', 'Transitions', 'Loops', 'Motion presets'],
-  Components: ['Logos', 'SVG icons', 'Navigation', 'Type effects', 'Galleries', 'Sliders', 'Loading', 'Buttons', 'Cursors'],
+  Components: ['Logos', 'SVG icons', 'Navigation', 'Type effects', 'Galleries', 'Sliders', 'Loading', 'Buttons', 'Cursors', 'Inputs', 'Overlays'],
+  Palettes: [],
   Typography: [],
   Other: []
 }
@@ -310,6 +311,7 @@ let covers = []
 let motionItems = []
 let fontItems = []
 let skillItems = []
+let paletteItems = []
 let previewKind = 'image'
 let motionSlow = true
 let typeUpper = false
@@ -317,6 +319,7 @@ let current = 0
 let motionTimer = null
 let motionTimerKind = null
 let skillCopyTimer = null
+let paletteCopyTimer = null
 
 const textMotions = {
   'typewriter-loop': 'design quietly.',
@@ -474,6 +477,8 @@ function inspectMotion(index){
   get('type-controls').hidden = true
   get('skill-preview').hidden = true
   get('skill-controls').hidden = true
+  get('palette-preview').hidden = true
+  get('palette-controls').hidden = true
   get('motion-preview').hidden = false
   get('motion-controls').hidden = false
   get('position').textContent = (current + 1) + ' / ' + motionItems.length
@@ -518,6 +523,8 @@ function inspectFont(index){
   get('motion-controls').hidden = true
   get('skill-preview').hidden = true
   get('skill-controls').hidden = true
+  get('palette-preview').hidden = true
+  get('palette-controls').hidden = true
   get('type-preview').hidden = false
   get('type-controls').hidden = false
   get('position').textContent = (current + 1) + ' / ' + fontItems.length
@@ -545,6 +552,8 @@ function inspectSkill(index){
   get('motion-controls').hidden = true
   get('type-preview').hidden = true
   get('type-controls').hidden = true
+  get('palette-preview').hidden = true
+  get('palette-controls').hidden = true
   get('skill-preview').hidden = false
   get('skill-controls').hidden = false
   get('position').textContent = (current + 1) + ' / ' + skillItems.length
@@ -602,8 +611,94 @@ function openSkillPreview(list, index){
   inspectSkill(index)
 }
 
+function inspectPalette(index){
+  stopPreview()
+  clearMotionTimer()
+  clearTimeout(skillCopyTimer)
+  clearTimeout(paletteCopyTimer)
+  lightbox.classList.add('is-skill')
+  previewKind = 'palette'
+  current = (index + paletteItems.length) % paletteItems.length
+  const palette = paletteItems[current]
+  get('full').hidden = true
+  get('motion-preview').hidden = true
+  get('motion-controls').hidden = true
+  get('type-preview').hidden = true
+  get('type-controls').hidden = true
+  get('skill-preview').hidden = true
+  get('skill-controls').hidden = true
+  get('palette-preview').hidden = false
+  get('palette-controls').hidden = false
+  get('position').textContent = (current + 1) + ' / ' + paletteItems.length
+  get('paging').hidden = paletteItems.length < 2
+  get('preview-title').textContent = 'Aftertaste · Palettes'
+  get('palette-name').textContent = palette.name
+  get('palette-summary').textContent = palette.note
+  get('palette-badge').textContent = palette.group + ' · ' + palette.origin
+
+  const [ground, surface, ink, muted, accent] = palette.swatches
+  const spec = get('palette-specimen')
+  spec.style.background = ground.hex
+  spec.style.borderColor = surface.hex
+  spec.style.color = ink.hex
+  get('palette-spec-kicker').textContent = palette.group.toUpperCase()
+  get('palette-spec-kicker').style.color = accent.hex
+  get('palette-spec-body').style.color = muted.hex
+  const cta = get('palette-spec-cta')
+  cta.style.background = accent.hex
+  cta.style.color = contrastRatio(accent.hex, '#101010') >= contrastRatio(accent.hex, '#ffffff') ? '#101010' : '#ffffff'
+
+  const inkRatio = contrastRatio(ink.hex, ground.hex)
+  const accRatio = contrastRatio(accent.hex, ground.hex)
+  const grade = r => r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'AA Large'
+  get('palette-contrast').textContent = `Ink / Ground ${inkRatio.toFixed(1)}:1 (${grade(inkRatio)}) · Accent ${accRatio.toFixed(1)}:1`
+
+  const swatchBox = get('palette-swatches')
+  swatchBox.replaceChildren()
+  for (const s of palette.swatches) {
+    const btn = element('button', '')
+    btn.className = 'swatch-item'
+    btn.type = 'button'
+    btn.setAttribute('aria-label', 'Copy ' + s.name + ' ' + s.hex)
+    const block = element('i', '')
+    block.className = 'swatch-chip'
+    block.style.background = s.hex
+    const meta = element('span', '')
+    meta.className = 'swatch-meta'
+    meta.append(element('b', s.role), element('em', s.name))
+    const code = element('span', s.hex)
+    code.className = 'swatch-hex'
+    btn.append(block, meta, code)
+    let timer
+    btn.onclick = async () => {
+      clearTimeout(timer)
+      try {
+        await navigator.clipboard.writeText(s.hex)
+        code.textContent = 'Copied'
+        timer = setTimeout(() => { code.textContent = s.hex }, 1500)
+      } catch { /* ignore */ }
+    }
+    swatchBox.append(btn)
+  }
+
+  get('palette-code').textContent = paletteCss(palette)
+  get('palette-copy-css').textContent = 'Copy CSS'
+  get('palette-copy-hex').textContent = 'Copy hex list'
+  const dl = get('preview-download')
+  dl.hidden = true
+  for (const attr of ['href', 'target', 'rel', 'aria-label', 'download']) dl.removeAttribute(attr)
+  get('palette-preview').scrollTop = 0
+  if (!lightbox.open) lightbox.showModal()
+}
+
+function openPalettePreview(list, index){
+  paletteItems = list
+  inspectPalette(index)
+}
+
 function inspect(index){
   clearTimeout(skillCopyTimer)
+  clearTimeout(paletteCopyTimer)
   lightbox.classList.remove('is-skill')
   previewKind = 'image'
   get('full').hidden = false
@@ -613,6 +708,8 @@ function inspect(index){
   get('type-controls').hidden = true
   get('skill-preview').hidden = true
   get('skill-controls').hidden = true
+  get('palette-preview').hidden = true
+  get('palette-controls').hidden = true
   current = (index + covers.length) % covers.length
   const button = covers[current]
   get('position').textContent = (current+1)+' / '+covers.length
@@ -636,6 +733,7 @@ function stepPreview(delta){
   if (previewKind === 'motion') inspectMotion(current + delta)
   else if (previewKind === 'font') inspectFont(current + delta)
   else if (previewKind === 'skill') inspectSkill(current + delta)
+  else if (previewKind === 'palette') inspectPalette(current + delta)
   else inspect(current + delta)
 }
 get('previous-template').onclick = ()=>stepPreview(-1)
@@ -676,6 +774,30 @@ get('skill-copy').onclick = async ()=>{
   }
   skillCopyTimer = setTimeout(()=>{ btn.textContent = 'Copy prompt' }, 2200)
 }
+get('palette-copy-css').onclick = async ()=>{
+  if (previewKind !== 'palette' || !paletteItems[current]) return
+  const btn = get('palette-copy-css')
+  clearTimeout(paletteCopyTimer)
+  try {
+    await navigator.clipboard.writeText(paletteCss(paletteItems[current]))
+    btn.textContent = 'Copied CSS'
+  } catch {
+    btn.textContent = 'Copy failed'
+  }
+  paletteCopyTimer = setTimeout(()=>{ btn.textContent = 'Copy CSS' }, 2000)
+}
+get('palette-copy-hex').onclick = async ()=>{
+  if (previewKind !== 'palette' || !paletteItems[current]) return
+  const btn = get('palette-copy-hex')
+  clearTimeout(paletteCopyTimer)
+  try {
+    await navigator.clipboard.writeText(paletteItems[current].swatches.map(s => s.hex).join(', '))
+    btn.textContent = 'Copied hex'
+  } catch {
+    btn.textContent = 'Copy failed'
+  }
+  paletteCopyTimer = setTimeout(()=>{ btn.textContent = 'Copy hex list' }, 2000)
+}
 lightbox.onkeydown = e=>{
   if(e.target.matches('input')) return
   if(e.key==='ArrowLeft') stepPreview(-1)
@@ -689,11 +811,13 @@ get('dismiss').onclick = ()=>lightbox.close()
 lightbox.onclose = ()=>{
   clearMotionTimer()
   clearTimeout(skillCopyTimer)
+  clearTimeout(paletteCopyTimer)
   lightbox.classList.remove('is-skill')
   covers = []
   motionItems = []
   fontItems = []
   skillItems = []
+  paletteItems = []
   typeUpper = false
   get('full').hidden = false
   get('motion-preview').hidden = true
@@ -702,6 +826,8 @@ lightbox.onclose = ()=>{
   get('type-controls').hidden = true
   get('skill-preview').hidden = true
   get('skill-controls').hidden = true
+  get('palette-preview').hidden = true
+  get('palette-controls').hidden = true
   get('motion-stage').className = 'motion-stage'
   get('motion-stage').replaceChildren()
   get('full').removeAttribute('src')
@@ -1024,6 +1150,8 @@ function render() {
     list.append(bucket.section)
   }
   if(showSkills) renderSkills(list,term,collection==='Skills' ? filter : '',inSuiteFolder)
+  const showPalettes = collection==='Palettes' || (!collection && (!filter || filter==='Palettes'))
+  if(showPalettes) renderPalettes(list,term,collection==='Palettes' ? filter : '')
   const showFonts = collection==='Typography' || (!collection && (!filter || filter==='Typography'))
   if(showFonts) renderFonts(list,term)
   tester.hidden = !list.querySelector('[data-sample]')
@@ -1047,7 +1175,7 @@ function browse(key,subtype='',inSuite=false) {
   query.placeholder = skillFolder ? 'Search Zian Kyle Design' : key ? 'Search '+label(key) : 'Search your library'
   const tabs = get('filters')
   tabs.replaceChildren()
-  const options = key==='Skills' ? skillTopics : key ? categories[key] : Object.keys(categories)
+  const options = key==='Skills' ? skillTopics : key==='Palettes' ? paletteGroups : key ? categories[key] : Object.keys(categories)
   tabs.hidden = skillFolder || options.length===0
   for(const type of ['', ...options]){
     const button = document.createElement('button')
@@ -1193,7 +1321,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/' && !e.target.matches('input,textarea')){e.preventDefault(); get('search').click()}
 })
 const vaultViews = {
-  '#skills':['Skills'], '#typography':['Typography'], '#sound-fx':['SFX'], '#posters':['Templates','Posters'],
+  '#skills':['Skills'], '#palettes':['Palettes'], '#typography':['Typography'], '#sound-fx':['SFX'], '#posters':['Templates','Posters'],
   '#videos':['Templates','Video'], '#websites':['Templates','Website']
 }
 function openLinkedFolder(){

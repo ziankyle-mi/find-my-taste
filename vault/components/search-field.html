@@ -1,0 +1,20 @@
+<style>
+  .search-box { width:min(88vw,260px); display:flex; align-items:center; gap:8px; border-bottom:1.5px solid #17161255; padding:4px 0; font:400 14px/1.2 system-ui,sans-serif; color:#171612 }
+  .search-box:focus-within { border-color:#171612 }
+  .search-box input { flex:1; min-width:0; border:0; background:none; padding:8px 0; font:inherit; color:inherit; outline:none }
+  .search-box kbd { font:500 11px/1 ui-monospace,monospace; border:1px solid #17161233; padding:3px 6px; border-radius:2px; opacity:.65 }
+  .search-box button { border:0; background:none; padding:4px 6px; font:600 15px/1 system-ui,sans-serif; color:inherit; cursor:pointer }
+  .search-box button[hidden] { display:none }
+</style>
+<label class="search-box">
+  <input type="text" placeholder="Filter library" aria-label="Filter library">
+  <kbd>/</kbd>
+  <button type="button" hidden aria-label="Clear">×</button>
+</label>
+<script>
+  const box = document.currentScript.previousElementSibling
+  const input = box.querySelector('input'), key = box.querySelector('kbd'), clear = box.querySelector('button')
+  const sync = () => { const has = Boolean(input.value); clear.hidden = !has; key.hidden = has }
+  input.oninput = sync
+  clear.onclick = () => { input.value = ''; sync(); input.focus() }
+</script>

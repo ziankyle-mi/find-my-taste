@@ -87,14 +87,19 @@ MOTION = {
 COMPONENTS = {
     'Logos': ('afterimage', 'press', 'meridian', 'pinwheel', 'folio', 'overpass'),
     'SVG icons': ('crop-frame', 'focus-point', 'bezier', 'split-view', 'type-scale', 'layers',
-                  'film-strip', 'waveform', 'eyedropper', 'grid-snap', 'keyframe', 'export-frame'),
-    'Navigation': ('section-index', 'page-stepper', 'view-switch'),
-    'Type effects': ('type-shift', 'ink-sweep'),
-    'Galleries': ('print-stack', 'contact-sheet'),
-    'Sliders': ('before-after', 'number-scrub', 'exposure'),
-    'Loading': ('shutter', 'orbit-loader'),
-    'Buttons': ('save-mark', 'ink-toggle', 'stamp', 'quantity'),
-    'Cursors': ('viewfinder', 'spotlight'),
+                  'film-strip', 'waveform', 'eyedropper', 'grid-snap', 'keyframe', 'export-frame',
+                  'search', 'close', 'copy', 'check', 'download', 'external-link',
+                  'sun', 'moon', 'play', 'pause', 'volume', 'volume-mute',
+                  'menu', 'lock', 'filter', 'share', 'trash', 'settings'),
+    'Navigation': ('section-index', 'page-stepper', 'view-switch', 'command-bar', 'pill-tabs', 'breadcrumb-trail'),
+    'Type effects': ('type-shift', 'ink-sweep', 'scramble-hover', 'split-reveal'),
+    'Galleries': ('print-stack', 'contact-sheet', 'film-loupe', 'swatch-deck'),
+    'Sliders': ('before-after', 'number-scrub', 'exposure', 'detent-slider', 'dual-range'),
+    'Loading': ('shutter', 'orbit-loader', 'skeleton-card', 'progress-bar', 'pulse-dots'),
+    'Buttons': ('save-mark', 'ink-toggle', 'stamp', 'quantity', 'copy-chip', 'hold-confirm', 'magnetic-pill'),
+    'Cursors': ('viewfinder', 'spotlight', 'crosshair-coords'),
+    'Inputs': ('search-field', 'otp-pin', 'tag-input'),
+    'Overlays': ('toast-stack', 'sheet-drawer', 'popover-menu'),
 }
 
 

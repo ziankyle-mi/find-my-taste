@@ -1,0 +1,18 @@
+<style>
+  .detent { width:min(88vw,250px); display:grid; gap:10px; font:500 12px/1 ui-monospace,monospace; color:#171612 }
+  .detent header { display:flex; justify-content:space-between }
+  .detent input { width:100%; accent-color:#171612; cursor:pointer; margin:0 }
+  .detent .ticks { display:flex; justify-content:space-between; padding:0 6px }
+  .detent .ticks i { width:1px; height:7px; background:#17161255 }
+</style>
+<label class="detent">
+  <header><span>SCALE</span><output>100%</output></header>
+  <input type="range" min="50" max="150" step="25" value="100">
+  <span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+</label>
+<script>
+  const wrap = document.currentScript.previousElementSibling
+  const input = wrap.querySelector('input')
+  const out = wrap.querySelector('output')
+  input.oninput = () => { out.textContent = input.value + '%' }
+</script>

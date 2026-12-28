@@ -151,7 +151,7 @@ async def upload(request: Request, category: str, name: str, description: str = 
                         "Other", "Animations", "Animations/Glitch & Text", "Animations/Transitions",
                         "Animations/Loops", "Animations/Motion presets",
                         "Components", *(f"Components/{group}" for group in library.COMPONENTS),
-                        "Typography", "Typography/Fonts", "Typography/Pairings", "Typography/Specimens"):
+                        "Palettes", "Typography", "Typography/Fonts", "Typography/Pairings", "Typography/Specimens"):
         raise HTTPException(400, "Choose a category.")
     if not name.strip() or len(name) > 240 or re.search(r'[/\\\x00-\x1f\x7f]', name):
         raise HTTPException(400, "Choose a shorter, valid filename.")

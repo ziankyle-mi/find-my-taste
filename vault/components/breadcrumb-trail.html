@@ -1,0 +1,22 @@
+<style>
+  .crumbs { display:flex; align-items:center; flex-wrap:wrap; gap:6px; font:500 13px/1.2 ui-monospace,monospace; color:#171612 }
+  .crumbs button { border:0; background:none; padding:6px 4px; font:inherit; color:#17161288; cursor:pointer }
+  .crumbs button:hover { color:#171612; text-decoration:underline; text-underline-offset:4px }
+  .crumbs [aria-current=page] { color:#171612; font-weight:700 }
+  .crumbs span { opacity:.4; user-select:none }
+</style>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <button type="button" data-i="0">vault</button><span>/</span>
+  <button type="button" data-i="1">components</button><span>/</span>
+  <button type="button" data-i="2" aria-current="page">navigation</button>
+</nav>
+<script>
+  const nav = document.currentScript.previousElementSibling
+  const btns = [...nav.querySelectorAll('button')]
+  nav.onclick = e => {
+    const b = e.target.closest('button')
+    if (!b) return
+    for (const item of btns) item.toggleAttribute('aria-current', item === b)
+    b.setAttribute('aria-current', 'page')
+  }
+</script>

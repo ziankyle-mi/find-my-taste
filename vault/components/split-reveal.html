@@ -1,0 +1,18 @@
+<style>
+  .split-btn { border:0; background:none; padding:8px 0; cursor:pointer; font:700 28px/1.1 system-ui,sans-serif; letter-spacing:-.03em; color:#171612; overflow:hidden; display:inline-grid }
+  .split-btn span { display:block; grid-area:1/1 }
+  .split-btn span:last-child { transform:translateY(115%); font-style:italic; font-family:Georgia,serif; font-weight:400 }
+  .split-btn:is(:hover,:focus-visible,.flipped) span:first-child { transform:translateY(-115%) }
+  .split-btn:is(:hover,:focus-visible,.flipped) span:last-child { transform:translateY(0) }
+  @media (prefers-reduced-motion:no-preference) {
+    .split-btn span { transition:transform .28s cubic-bezier(.22,1,.36,1) }
+  }
+</style>
+<button class="split-btn" type="button">
+  <span>Find My Taste</span>
+  <span aria-hidden="true">Find My Taste</span>
+</button>
+<script>
+  const el = document.currentScript.previousElementSibling
+  el.onclick = () => el.classList.toggle('flipped')
+</script>

@@ -1,0 +1,23 @@
+<style>
+  .hold { position:relative; overflow:hidden; min-width:176px; min-height:44px; padding:0 18px; border:1px solid #b42318; background:transparent; color:#b42318; font:600 13px/1 system-ui,sans-serif; cursor:pointer; user-select:none }
+  .hold i { position:absolute; inset:0; background:#b42318; transform:scaleX(0); transform-origin:left; pointer-events:none }
+  .hold span { position:relative; z-index:1 }
+  .hold.holding i { transform:scaleX(1); transition:transform 900ms linear }
+  .hold.holding,.hold.done { color:#fff }
+  .hold.done i { transform:scaleX(1) }
+</style>
+<button class="hold" type="button"><i></i><span>Hold to delete</span></button>
+<script>
+  const btn = document.currentScript.previousElementSibling
+  const text = btn.querySelector('span')
+  let timer
+  const start = () => {
+    btn.classList.remove('done'); btn.classList.add('holding')
+    timer = setTimeout(() => { btn.classList.remove('holding'); btn.classList.add('done'); text.textContent = 'Deleted' }, 900)
+  }
+  const stop = () => {
+    clearTimeout(timer); btn.classList.remove('holding')
+    if (btn.classList.contains('done')) setTimeout(() => { btn.classList.remove('done'); text.textContent = 'Hold to delete' }, 1100)
+  }
+  btn.onpointerdown = start; btn.onpointerup = btn.onpointerleave = btn.onpointercancel = stop
+</script>

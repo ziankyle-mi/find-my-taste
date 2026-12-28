@@ -1,0 +1,23 @@
+<style>
+  .toast-demo { position:relative; width:100%; height:100%; display:grid; place-items:center }
+  .toast-demo button { min-height:42px; padding:0 16px; border:1px solid #171612; background:#f5f2ea; color:#171612; font:560 13px/1 system-ui,sans-serif; cursor:pointer }
+  .toast-demo button:hover { background:#171612; color:#f5f2ea }
+  .toast-stack { position:fixed; right:12px; bottom:12px; display:grid; gap:6px; pointer-events:none }
+  .toast-stack p { margin:0; padding:9px 13px; background:#171612; color:#f5f3ed; font:500 12.5px/1.2 system-ui,sans-serif; border-radius:2px; box-shadow:0 6px 18px rgba(0,0,0,.22) }
+</style>
+<div class="toast-demo">
+  <button type="button">Show toast</button>
+  <div class="toast-stack" role="status" aria-live="polite"></div>
+</div>
+<script>
+  const root = document.currentScript.previousElementSibling
+  const stack = root.querySelector('.toast-stack')
+  let n = 0
+  root.querySelector('button').onclick = () => {
+    const p = document.createElement('p')
+    p.textContent = 'Saved snapshot #' + (++n)
+    stack.append(p)
+    if (stack.children.length > 2) stack.firstElementChild.remove()
+    setTimeout(() => p.remove(), 2200)
+  }
+</script>

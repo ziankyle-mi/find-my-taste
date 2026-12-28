@@ -1,0 +1,22 @@
+<style>
+  .reticle { position:relative; width:240px; height:142px; border:1px solid #17161244; background:#f5f2ea; cursor:none; overflow:hidden; font:500 11px/1 ui-monospace,monospace; color:#171612 }
+  .reticle i { position:absolute; background:#17161244; pointer-events:none }
+  .reticle .x { top:0; bottom:0; width:1px; left:50% }
+  .reticle .y { left:0; right:0; height:1px; top:50% }
+  .reticle output { position:absolute; left:8px; bottom:8px; background:#171612; color:#f5f2ea; padding:3px 6px; font-variant-numeric:tabular-nums }
+</style>
+<div class="reticle" aria-label="Coordinate tracker">
+  <i class="x"></i><i class="y"></i>
+  <output>X 120 · Y 071</output>
+</div>
+<script>
+  const box = document.currentScript.previousElementSibling
+  const lx = box.querySelector('.x'), ly = box.querySelector('.y'), out = box.querySelector('output')
+  box.onpointermove = e => {
+    const r = box.getBoundingClientRect()
+    const x = Math.max(0, Math.min(r.width, Math.round(e.clientX - r.left)))
+    const y = Math.max(0, Math.min(r.height, Math.round(e.clientY - r.top)))
+    lx.style.left = x + 'px'; ly.style.top = y + 'px'
+    out.textContent = `X ${String(x).padStart(3,'0')} · Y ${String(y).padStart(3,'0')}`
+  }
+</script>

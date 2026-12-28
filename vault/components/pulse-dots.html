@@ -1,0 +1,11 @@
+<style>
+  .dots { display:inline-flex; gap:8px; align-items:center }
+  .dots i { width:9px; height:9px; border-radius:50%; background:#171612; opacity:.25 }
+  @media (prefers-reduced-motion:no-preference) {
+    .dots i { animation:dot-step 1s ease-in-out infinite }
+    .dots i:nth-child(2) { animation-delay:.16s }
+    .dots i:nth-child(3) { animation-delay:.32s }
+  }
+  @keyframes dot-step { 0%,80%,100% { opacity:.22; transform:scale(.85) } 40% { opacity:1; transform:scale(1.12) } }
+</style>
+<span class="dots" role="status" aria-label="Loading"><i></i><i></i><i></i></span>

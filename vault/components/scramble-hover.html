@@ -1,0 +1,22 @@
+<style>
+  .scramble { border:1px solid #171612; background:transparent; color:#171612; padding:12px 20px; font:600 15px/1 ui-monospace,monospace; letter-spacing:.08em; cursor:pointer; min-height:44px }
+  .scramble:hover,.scramble:focus-visible { background:#171612; color:#eae7df; outline:none }
+</style>
+<button class="scramble" type="button" data-label="DECODE // 04">DECODE // 04</button>
+<script>
+  const btn = document.currentScript.previousElementSibling
+  const glyphs = '!@#$/\\|[]01'
+  let timer
+  const run = () => {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return
+    clearInterval(timer)
+    const target = btn.dataset.label
+    let step = 0
+    timer = setInterval(() => {
+      btn.textContent = target.split('').map((c, i) => c === ' ' || i < step ? c : glyphs[Math.random() * glyphs.length | 0]).join('')
+      step += .5
+      if (step >= target.length) { btn.textContent = target; clearInterval(timer) }
+    }, 28)
+  }
+  btn.onmouseenter = btn.onclick = run
+</script>

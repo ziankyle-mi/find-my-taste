@@ -1,0 +1,23 @@
+<style>
+  .otp { display:inline-flex; gap:10px }
+  .otp input { width:44px; height:52px; border:0; border-bottom:2px solid #17161244; background:transparent; text-align:center; font:600 22px/1 ui-monospace,monospace; color:#171612; outline:none }
+  .otp input:focus { border-color:#171612 }
+</style>
+<div class="otp" role="group" aria-label="4-digit code">
+  <input inputmode="numeric" maxlength="1" aria-label="Digit 1">
+  <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+  <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+  <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+</div>
+<script>
+  const boxes = [...document.currentScript.previousElementSibling.children]
+  boxes.forEach((el, i) => {
+    el.oninput = () => {
+      el.value = el.value.replace(/\D/g, '').slice(0, 1)
+      if (el.value && boxes[i + 1]) boxes[i + 1].focus()
+    }
+    el.onkeydown = e => {
+      if (e.key === 'Backspace' && !el.value && boxes[i - 1]) boxes[i - 1].focus()
+    }
+  })
+</script>

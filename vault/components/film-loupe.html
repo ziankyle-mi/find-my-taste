@@ -1,0 +1,18 @@
+<style>
+  .loupe-stage { position:relative; width:240px; height:142px; border:1px solid #171612; background:repeating-linear-gradient(90deg,#17161214 0 1px,transparent 1px 24px),repeating-linear-gradient(#17161214 0 1px,transparent 1px 24px),#f5f2ea; overflow:hidden; cursor:crosshair }
+  .loupe-stage b { position:absolute; inset:0; display:grid; place-items:center; font:700 26px/1 system-ui,sans-serif; letter-spacing:-.04em; color:#171612 }
+  .loupe-lens { position:absolute; width:64px; height:64px; border:2px solid #171612; border-radius:50%; background:rgba(244,196,28,.22); pointer-events:none; transform:translate(-50%,-50%); left:50%; top:50%; backdrop-filter:contrast(1.25) }
+</style>
+<div class="loupe-stage" aria-label="Move pointer to inspect">
+  <b>PROOF 04</b>
+  <span class="loupe-lens" aria-hidden="true"></span>
+</div>
+<script>
+  const stage = document.currentScript.previousElementSibling
+  const lens = stage.querySelector('.loupe-lens')
+  stage.onpointermove = e => {
+    const r = stage.getBoundingClientRect()
+    lens.style.left = (e.clientX - r.left) + 'px'
+    lens.style.top = (e.clientY - r.top) + 'px'
+  }
+</script>

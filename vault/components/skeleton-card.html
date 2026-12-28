@@ -1,0 +1,13 @@
+<style>
+  .skel { width:min(88vw,248px); display:grid; gap:10px; padding:14px; border:1px solid #17161222; background:#f5f2ea }
+  .skel i { display:block; height:12px; border-radius:2px; background:linear-gradient(90deg,#dedad0 25%,#ece9e1 50%,#dedad0 75%); background-size:200% 100% }
+  .skel .pic { height:58px }
+  .skel .short { width:58% }
+  @media (prefers-reduced-motion:no-preference) {
+    .skel i { animation:shimmer 1.4s ease-in-out infinite }
+  }
+  @keyframes shimmer { to { background-position:-200% 0 } }
+</style>
+<div class="skel" role="status" aria-label="Loading preview">
+  <i class="pic"></i><i></i><i class="short"></i>
+</div>

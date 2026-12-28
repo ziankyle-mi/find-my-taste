@@ -164,6 +164,96 @@ const videoReferences = [
     id:'oYTDHC3gqug', channel:'Claude', style:'Brand films',
     title:'Keep exploring. Keep discovering. Keep thinking.',
     idea:'Build a three-shot montage around a repeated phrase. Give the last shot an extra beat.'
+  },
+  {
+    id:'Mi173xGb0ZA', channel:'Raycast', style:'App showcase reels',
+    title:'New Raycast. Coming 2026',
+    idea:'Keep the command bar locked in the center while features swap around it. Cut on every keystroke so speed carries the whole edit.'
+  },
+  {
+    id:'n5Vwrj1gEWs', channel:'The Browser Company', style:'App showcase reels',
+    title:'Arc 1.0 | Everything or nothing',
+    idea:'Open with fast text beats before showing a single screen. Let the interface arrive only when the tension peaks.'
+  },
+  {
+    id:'6xJWQRVl9nw', channel:'Framer', style:'App showcase reels',
+    title:'Framer: All Design, No Code, Real Websites',
+    idea:'Drag one canvas element straight into a live browser frame. Match the cursor motion across the cut so design and output feel seamless.'
+  },
+  {
+    id:'By9wCB9IZp0', channel:'Vercel', style:'App showcase reels',
+    title:'Introducing v0: Generative UI',
+    idea:'Start from a plain text prompt and snap straight into the rendered component. Trim the loading wait down to one clean beat.'
+  },
+  {
+    id:'6dIwFoQ0eVg', channel:'Linear', style:'App showcase reels',
+    title:'Introducing Linear Releases',
+    idea:'Zoom tight onto one status change in dark mode and hold half a second after it settles. Let quiet UI contrast do the selling.'
+  },
+  {
+    id:'SJ4u5pPMtKs', channel:'Ordinary Folk', style:'Short-form & Reels',
+    title:'Ordinary Folk: Reel II',
+    idea:'Carry one moving shape or color direction into the next shot. Chain five different projects together so the whole reel reads as one flow.'
+  },
+  {
+    id:'jn3cjODop_s', channel:'Gawx 2', style:'Short-form & Reels',
+    title:'TRAINS, a film by Gawx',
+    idea:'Lock the camera to a repeating sound like rail clatter and cut on the rhythm. Drop one quiet wide hold between fast tactile close-ups.'
+  },
+  {
+    id:'SxYzrzRjfsI', channel:'BUCK', style:'Short-form & Reels',
+    title:'BUCK Sydney Turns Ten',
+    idea:'Switch medium every two seconds—type, 3D, flat graphic—while keeping the focal point dead center so the eye never loses the beat.'
+  },
+  {
+    id:'bqSY4MSvFc8', channel:'JR Alli', style:'Short-form & Reels',
+    title:'LONDON - CITY IN MOTION',
+    idea:'Speed-ramp into a hard whip-pan and land on a matching silhouette in the next scene. Layer street Foley under the track so every cut hits.'
+  },
+  {
+    id:'Fab7sp30pg0', channel:'teenage engineering', style:'Product mockups',
+    title:'introducing OP–1 field',
+    idea:'Shoot hardware flat against a clean studio ground and let one sweeping light reveal its edges. Keep copy off the frame until the final card.'
+  },
+  {
+    id:'x9KaDDcREUQ', channel:'teenage engineering', style:'Product mockups',
+    title:'introducing TX–6 field mixer',
+    idea:'Place a small device beside a human hand or everyday surface to sell its scale immediately. Let mechanical clicks carry the pacing.'
+  },
+  {
+    id:'reUB7bT8chc', channel:'Nothing', style:'Product mockups',
+    title:'Ear (a): Let’s Play',
+    idea:'Pair stark industrial renders with one bold accent color on a clean surface. Alternate slow macro orbits with crisp snap cuts on the beat.'
+  },
+  {
+    id:'ovF3w8neDUw', channel:'Daylight', style:'Product mockups',
+    title:'Introducing the Daylight Computer',
+    idea:'Contrast harsh backlit screens with calm daylight on paper-like hardware. Show the device outdoors in real hands before cutting to specs.'
+  },
+  {
+    id:'UAO2urG23S4', channel:'Team Cherry', style:'Game trailers',
+    title:'Hollow Knight - Release Trailer',
+    idea:'Open quiet with lone footsteps and sparse piano, then escalate gameplay cuts as the score swells. Show combat readability at full speed.'
+  },
+  {
+    id:'tW2KUxyq8Vg', channel:'ustwo games', style:'Game trailers',
+    title:'Monument Valley 2 - Official Release Trailer',
+    idea:'Let one impossible architectural rotation teach the whole mechanic with zero text. Hold two seconds on the clean geometry before cutting.'
+  },
+  {
+    id:'X0b-qZTF0Mc', channel:'Annapurna Interactive', style:'Game trailers',
+    title:'NEON WHITE | Launch Trailer',
+    idea:'Match every card discard, jump, and shot to a hard drum hit. Use bold kinetic title slams between three-second gameplay bursts.'
+  },
+  {
+    id:'VgCxJFMh1h8', channel:'Team Reptile', style:'Game trailers',
+    title:'Bomb Rush Cyberfunk Official Release Trailer',
+    idea:'Cut from street murals straight into kinetic movement across the city. Keep the camera low and close so speed and style read instantly.'
+  },
+  {
+    id:'E0V2rPVQWfM', channel:'Playdead', style:'Game trailers',
+    title:'INSIDE Trailer 2016',
+    idea:'Drop all music and let footsteps, breath, and distant machinery build tension. Cut to black right before the danger lands.'
   }
 ]
 
