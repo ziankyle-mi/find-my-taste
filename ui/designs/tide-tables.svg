@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="750" viewBox="0 0 1200 750" font-family="Georgia, serif" fill="#e5f1de">
+  <title>Tide Tables — cassette insert</title>
+  <rect width="1200" height="750" fill="#082930"/>
+  <g id="spine" transform="translate(346) rotate(90)">
+    <rect width="750" height="90" fill="#a5dfca"/>
+    <text x="30" y="60" font-size="48" fill="#082930" letter-spacing="-2">Tide Tables</text>
+    <text x="719" y="55" text-anchor="end" font-size="25" font-family="Arial,sans-serif" fill="#082930" letter-spacing="2">LIRA   /   BAY–09</text>
+  </g>
+  <g id="tracklist" font-size="28">
+    <g font-family="Arial,sans-serif" font-size="21" letter-spacing="4" fill="#a5dfca">
+      <text x="32" y="74">SIDE A</text><text x="32" y="356">SIDE B</text>
+      <text x="32" y="701">STEREO</text>
+    </g>
+    <path d="M32 97H222M32 379H222M32 648H222" stroke="#a5dfca" stroke-width="2"/>
+    <text x="32" y="153">Low Water</text><text x="32" y="202">Daybreak</text><text x="32" y="251">Shoals</text>
+    <text x="32" y="435">Sandbar</text><text x="32" y="484">Neap Tide</text><text x="32" y="533">Return</text>
+    <g fill="none" stroke="#a5dfca" stroke-width="3">
+      <circle cx="187" cy="693" r="14"/><circle cx="207" cy="693" r="14"/>
+    </g>
+  </g>
+  <g id="cover" transform="translate(346)">
+    <text x="38" y="75" font-family="Arial,sans-serif" font-size="29" letter-spacing="12">LIRA</text>
+    <text x="811" y="75" text-anchor="end" font-family="Arial,sans-serif" font-size="21" letter-spacing="3">BAY RECORDINGS</text>
+    <text x="32" y="243" font-size="157" font-style="italic" letter-spacing="-8">Tide Tables</text>
+    <circle cx="525" cy="476" r="173" fill="#ff6442"/>
+    <g fill="none" stroke="#8ee2c7" stroke-width="3">
+      <path id="swell" fill="#082930" d="M0 387C220 591 279 255 551 452S763 491 854 471V750H0" stroke="none"/>
+      <path id="line" d="M0 387C220 591 279 255 551 452S763 491 854 471"/>
+      <g id="waves">
+        <use xlink:href="#line" y="11"/><use xlink:href="#line" y="22"/><use xlink:href="#line" y="33"/><use xlink:href="#line" y="44"/>
+      </g>
+      <use xlink:href="#waves" y="44"/><use xlink:href="#waves" y="88"/><use xlink:href="#waves" y="132"/>
+      <use xlink:href="#waves" y="176"/><use xlink:href="#waves" y="220"/><use xlink:href="#waves" y="264"/>
+      <use xlink:href="#waves" y="308"/><use xlink:href="#waves" y="352"/>
+    </g>
+  </g>
+</svg>

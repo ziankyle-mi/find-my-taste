@@ -43,3 +43,65 @@ File tucked  -9 dBTP   card-place-2 .92 6900 0 .82
 Copy proof  -10 dBTP   chip-lay-1 .79 3800 0 .92
                        glass_003 .86 5300 61 .65
                        tick_001 1.03 6800 65 .32
+
+Additional interface cues in ui/sfx
+Kenney — Interface Sounds, CC0 1.0
+https://kenney.nl/assets/interface-sounds
+https://github.com/Mcamento8/open-game-sfx-index/tree/34bbe8b525b5ceff3804915ea745532af11f6055/audio/interface-sounds
+48 kHz mono PCM16, 72–6500 Hz band-pass, trimmed with short edge fades.
+Output            Source             Speed    Peak (dBTP)
+Soft select       select_002           .84    -16
+Toggle on         switch_006          1.02    -13
+Toggle off        switch_007           .88    -13
+Saved             confirmation_001     .80    -15
+Try again         error_004            .83    -14
+Drop in           drop_002             .80    -15
+Undo              back_001             .81    -13
+Drawer open       open_001             .74    -17
+Drawer close      close_001            .74    -17
+Bookmark          pluck_001            .82    -14
+Focus complete    confirmation_004     .77    -16
+Key press         click_001            .78    -16
+
+Indie open-source UI cues in ui/sfx
+UISFX by Romain Simon (Yuki Capital) — MIT code, CC0 audio
+https://github.com/romainsimon/uisfx
+SoundKit by THISUX Private Limited — MIT License
+https://github.com/thisuxhq/soundkit
+48 kHz mono PCM16 WAV, 60 Hz high-pass, DC removed, trimmed to 2 ms onset with
+1.5 ms attack / 12 ms release fades, normalized to -15.5..-13.0 dBTP.
+
+Output              Source                                      Origin           Peak
+Primary button      buttons-and-navigation/button-1             SoundKit · MIT   -13.0
+Soft button         buttons-and-navigation/button-3             SoundKit · MIT   -14.0
+Mechanical press    mechanical/press                            UISFX · MIT/CC0  -13.0
+Mechanical release  mechanical/release                          UISFX · MIT/CC0  -15.0
+Tab switch          buttons-and-navigation/tab-1                SoundKit · MIT   -14.0
+Chip select         minimal/select                              UISFX · MIT/CC0  -14.0
+Chip clear          minimal/deselect                            UISFX · MIT/CC0  -15.0
+Double tap          studio/double-click                         UISFX · MIT/CC0  -13.5
+Long press          soft/long-press                             UISFX · MIT/CC0  -14.0
+Checkbox on         minimal/check                               UISFX · MIT/CC0  -13.5
+Checkbox off        minimal/uncheck                             UISFX · MIT/CC0  -14.5
+Switch snap on      mechanical/toggle-on                        UISFX · MIT/CC0  -13.0
+Switch snap off     mechanical/toggle-off                       UISFX · MIT/CC0  -13.5
+Slider notch        glass/volume-change                         UISFX · MIT/CC0  -15.5
+Unlock chime        glass/unlock                                UISFX · MIT/CC0  -13.5
+Sheet expand        buttons-and-navigation/expand               SoundKit · MIT   -14.5
+Sheet collapse      buttons-and-navigation/collapse             SoundKit · MIT   -14.5
+Card swipe          soft/swipe                                  UISFX · MIT/CC0  -14.5
+Drag lift           organic/drag-start                          UISFX · MIT/CC0  -14.0
+Grid snap           minimal/snap                                UISFX · MIT/CC0  -13.5
+Success chime       complete-and-success/success-1              SoundKit · MIT   -13.5
+Task complete       complete-and-success/complete-2             SoundKit · MIT   -13.5
+Message sent        minimal/send                                UISFX · MIT/CC0  -14.0
+Message received    soft/receive                                UISFX · MIT/CC0  -14.0
+Toast ping          notifications-and-alerts/notification-2     SoundKit · MIT   -13.5
+Mention chime       glass/mention                               UISFX · MIT/CC0  -14.0
+Warning pulse       notifications-and-alerts/alert-2            SoundKit · MIT   -13.5
+Error thud          errors-and-cancel/error-2                   SoundKit · MIT   -13.0
+Cancel step         errors-and-cancel/cancel-1                  SoundKit · MIT   -14.0
+Delete drop         organic/delete                              UISFX · MIT/CC0  -13.5
+Redo step           minimal/redo                                UISFX · MIT/CC0  -14.0
+Session start       zen/wake                                    UISFX · MIT/CC0  -14.0
+Session wind-down   zen/sleep                                   UISFX · MIT/CC0  -14.0

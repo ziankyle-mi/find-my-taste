@@ -1,0 +1,10 @@
+<style>
+  .orbit-loader { display:inline-grid; place-items:center; width:60px; height:60px; border-radius:50%; border:2px solid currentColor; box-sizing:border-box; position:relative }
+  .orbit-loader::before,.orbit-loader::after { content:""; width:22px; height:22px; border-radius:50%; background:currentColor }
+  .orbit-loader::after { position:absolute; width:13px; height:13px; left:calc(50% - 6.5px); top:-7.5px; background:#ed512b }
+  @media (prefers-reduced-motion:no-preference) {
+    .orbit-loader { animation:orbit-turn 1.2s linear infinite }
+    @keyframes orbit-turn { to { transform:rotate(1turn) } }
+  }
+</style>
+<span class="orbit-loader" role="status" aria-label="Loading"></span>

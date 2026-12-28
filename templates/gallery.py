@@ -9,6 +9,7 @@ site = here.parent / 'site'
 
 def export(target):
     html = (site/'index.html').read_text().split('  <dialog id="access"')[0] + '</body>\n</html>\n'
+    html = re.sub(r'gallery\.js\?v=\d+', 'gallery.js', html)
     html = re.sub(r'  <link rel="preload".*?\n', '', html)
     html = html.replace('<button class="brand" aria-haspopup="dialog">', '<a class="brand" href="./index.html">').replace('</button>', '</a>', 1)
     css = (site/'gallery.css').read_text().split('#access{')[0]

@@ -1,0 +1,17 @@
+<style>
+  .approval-stamp { display:inline-grid; place-items:center; cursor:pointer; background:none; border:2px dashed; padding:12px 21px; color:inherit; font:700 16px/1.2 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em }
+  .approval-stamp span { grid-area:1/1 }
+  .approval-stamp[aria-pressed=true] { border:5px double; padding:9px 18px; color:#a82212; transform:rotate(-7deg) }
+  .approval-stamp[aria-pressed=false] span:last-child,.approval-stamp[aria-pressed=true] span:first-child { visibility:hidden }
+  @media (prefers-reduced-motion:no-preference) {
+    .approval-stamp[aria-pressed=true] { animation:press-proof .22s ease-out }
+    @keyframes press-proof { from { transform:scale(1.24) rotate(-12deg); opacity:.45 } 65% { transform:scale(.94) rotate(-7deg) } }
+  }
+</style>
+<button type="button" class="approval-stamp" aria-pressed="false" aria-label="Approve proof"><span>Approve</span><span>Approved</span></button>
+<script>
+  document.currentScript.previousElementSibling.onclick = function () {
+    this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')
+    this.dispatchEvent(new Event('change',{bubbles:true}))
+  }
+</script>

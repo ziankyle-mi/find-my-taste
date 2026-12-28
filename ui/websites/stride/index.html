@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stride — Equine locomotion</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="gallop.webp">
+  <script defer src="stride.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Stride</h1>
+    <p>Equine locomotion</p>
+    <div id="gaits" role="group" aria-label="Gait">
+      <button aria-pressed="false" value="walk">Walk</button>
+      <button aria-pressed="false" value="trot">Trot</button>
+      <button aria-pressed="true" value="gallop">Gallop</button>
+    </div>
+  </header>
+  <section aria-label="Horse in motion">
+    <div id="horse" class="pose" role="img" aria-label="Black horse in profile"></div>
+    <div class="count" aria-hidden="true"><span id="number">06</span>/ 12</div>
+  </section>
+  <div id="film">
+    <div id="frames" aria-hidden="true"></div>
+    <input type="range" min="1" max="12" value="6" aria-label="Frame" aria-valuetext="6 of 12">
+  </div>
+  <footer>
+    <button id="play" aria-keyshortcuts="Space">Play</button>
+    <span>Drag to scrub <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M6 1 1 6l5 5m28-10 5 5-5 5M1 6h38"/></svg></span>
+    <div id="speeds" role="group" aria-label="Playback speed">
+      <button aria-pressed="false" value="0.5">0.5×</button>
+      <button aria-pressed="true" value="1">1×</button>
+      <button aria-pressed="false" value="2">2×</button>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

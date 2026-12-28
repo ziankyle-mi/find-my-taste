@@ -1,0 +1,14 @@
+<style>
+  .ink-toggle { color:inherit; display:inline-flex; position:relative; width:82px; height:44px; border:2px solid; border-radius:22px; padding:4px; background:transparent; cursor:pointer }
+  .ink-toggle::before { content:""; width:32px; height:32px; background:currentColor; border-radius:50% }
+  .ink-toggle[aria-checked=true]::before { transform:translateX(38px) }
+  .ink-toggle[aria-checked=true] { background:#68d4a4; color:#131913 }
+  @media (prefers-reduced-motion:no-preference) { .ink-toggle::before { transition:transform .18s cubic-bezier(.22,1,.36,1) } }
+</style>
+<button class="ink-toggle" type="button" role="switch" aria-checked="false" aria-label="Enable ink"></button>
+<script>
+  document.currentScript.previousElementSibling.onclick = function () {
+    this.setAttribute('aria-checked', this.getAttribute('aria-checked') !== 'true')
+    this.dispatchEvent(new Event('change',{bubbles:true}))
+  }
+</script>

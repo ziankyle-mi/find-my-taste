@@ -1,6 +1,9 @@
 const works = [
   ['landing', 'Landing', 'A solitary figure atop concrete stairs', 88, .76, .84],
   ['last-light', 'Last Light', 'Power lines above a city in a vermilion sunset', 68, .16, .44],
+  ['spin-cycle', 'Spin Cycle', 'A reader and a sleeping cat at a laundromat on a rainy night', 49, .54, .84, 'ziankyle'],
+  ['kingfisher', 'Kingfisher', 'A blue kingfisher perched against a cream sun on vermilion paper', 49, .6, .76, 'ziankyle'],
+  ['bivouac', 'Bivouac', 'An orange tent above the clouds under a shooting star', 50, .22, .68, 'ziankyle'],
   ['sea-line', 'Sea Line', 'A mint-green local train beside the Japanese coast', 43, .74, .81],
   ['first-snow', 'First Snow', 'A lantern-lit inn beside a snowy Japanese mountain stream', 42, .67, .80],
   ['still-point', 'Still Point', 'A vermilion square on charcoal paper', 50, .10, .20],
@@ -16,7 +19,7 @@ const works = [
   ["artists-luncheon", "Artists’ Luncheon at Brøndum’s Hotel", "Artists sharing a meal in a Danish hotel", 44, 0.7, 0.86, "P. S. Krøyer · 1883", 38, "https://commons.wikimedia.org/wiki/File:P.S._Kr%C3%B8yer_-_Artists%27_luncheon_at_Br%C3%B8ndum%27s_Hotel_-_Google_Art_Project.jpg"],
   ["blue-room", "Sunlight in the Blue Room", "Helga seated in a blue room by a sunlit window", 70, 0.7, 0.86, "Anna Ancher · 1891", 42, "https://commons.wikimedia.org/wiki/File:Anna_Ancher_-_Sunlight_in_the_blue_room_-_Google_Art_Project.jpg"],
   ["summer-evening", "Summer Evening on the Southern Beach", "Two figures walking beside the water at Skagen", 30, 0.7, 0.86, "P. S. Krøyer · 1893", 45, "https://commons.wikimedia.org/wiki/File:P.S._Kr%C3%B8yer_-_Summer_evening_on_Skagen%27s_Beach._Anna_Ancher_and_Marie_Kr%C3%B8yer_walking_together._-_Google_Art_Project.jpg"],
-  ["last-watch", "Last Watch", "A solitary man standing by a lighthouse at dusk", 66, 0.7, 0.86, "AI-generated", 15, ""],
+  ["last-watch", "Last Watch", "A solitary man standing by a lighthouse at dusk", 66, 0.7, 0.86, "ziankyle", 15, ""],
 ]
 const get = id => document.getElementById(id)
 const dialog = document.querySelector('dialog')
@@ -105,9 +108,23 @@ document.querySelector('.brand').onclick = () => {
   access.showModal()
   pin.focus()
 }
+const vaultLinks = ['#skills','#typography','#sound-fx','#posters','#videos','#websites']
+function openVaultLink(){
+  if(!vaultLinks.includes(location.hash))return
+  if(!access.open) document.querySelector('.brand').click()
+  fetch('/stash/skills.js',{method:'HEAD',headers:{'X-Gallery':'1'},cache:'no-store'}).then(response=>{
+    if(response.ok && access.open && vaultLinks.includes(location.hash)) location.replace('/stash'+location.hash)
+  }).catch(()=>{})
+}
+window.addEventListener('hashchange',openVaultLink)
+openVaultLink()
 get('cancel').onclick = () => access.close()
 access.onclick = e => {if(e.target===access) access.close()}
-access.onclose = () => {pin.value='';showDigits()}
+access.onclose = () => {
+  pin.value=''
+  showDigits()
+  if(vaultLinks.includes(location.hash)) history.replaceState(null,'',location.pathname+location.search)
+}
 pin.oninput = async () => {
   pin.value = pin.value.replace(/\D/g,'')
   message.textContent = ''
@@ -119,7 +136,7 @@ pin.oninput = async () => {
       method:'POST', headers:{'Content-Type':'application/json','X-Gallery':'1'},
       body:JSON.stringify({pin:pin.value})
     })
-    if(result.ok && access.open){location.replace('/stash');return}
+    if(result.ok && access.open){location.replace('/stash'+(vaultLinks.includes(location.hash)?location.hash:''));return}
     message.textContent = (await result.json()).detail
   } catch {
     message.textContent = 'Could not connect. Try again.'

@@ -4,7 +4,7 @@ A quiet wallpaper gallery up front, and a PIN-locked vault called Aftertaste beh
 
 ## Public gallery
 
-Browse 18 wallpapers in desktop and phone formats with keyboard arrows, thumbnails, swipe gestures, or the All works index. Downloads match the format on screen. Phone wallpapers are portrait crops except Last Light, which uses its own composition. Four historical paintings link to their Wikimedia Commons records; Last Watch is AI-generated.
+Browse 21 wallpapers in desktop and phone formats with keyboard arrows, thumbnails, swipe gestures, or the All works index. Downloads match the format on screen. Last Light, Spin Cycle, Kingfisher and Bivouac have dedicated portrait compositions. Four historical paintings link to their Wikimedia Commons records. Last Watch and the three new works use generated artwork.
 
 To export the public gallery on its own without the private entry, run:
 
@@ -18,12 +18,20 @@ Click the Find My Taste wordmark and enter your four-digit PIN. Press `/` to sea
 
 | Folder | What is in there |
 | --- | --- |
-| Templates | 12 offline sites (Eclipse, Monolith, Corso, Kōbō, Flyleaf, Kiln, Window Seat, Split, Carbon Copy, Open Channel, White Canvas, and Find My Taste). Download a ZIP, unzip, and open `index.html`. |
-| Skills | A clickable Zian Kyle Design folder listing 17 private workflow skills (marked coming soon), plus 10 open-source agent skills linking straight to GitHub. |
-| Sound FX | 10 playable 48 kHz WAVs: 7 edited CC0 recordings and 3 custom mixes. See [vault/sfx/credits.txt](vault/sfx/credits.txt). |
+| Templates | 21 offline websites, 9 editable SVG designs, 6 full-size PNG posters and 33 YouTube references. For websites, unzip the download and open `index.html`. For designs, open the SVG in a vector editor to change the text and artwork. |
+| Skills | 6 downloadable skills, 20 GitHub links and 17 private previews. Each includes a use case, a sample prompt and an example result. |
+| Sound FX | 22 playable 48 kHz WAVs including 12 Kenney interface effects, 7 other edited CC0 sounds and 3 custom mixes. See [vault/sfx/credits.txt](vault/sfx/credits.txt). |
 | Animations | 21 standalone CSS animations with full-bleed previews and a full-screen stage: 11 MIT typing, glitch, ASCII, CRT, and kinetic effects, 7 [Open Props](https://github.com/argyleink/open-props/blob/main/src/props.animations.css) motions, and 3 originals. Respects reduced motion. |
-| Inspiration | One saved portfolio reference screenshot and 5 linked web references with downloadable notes. |
-| Typography | 5 self-hosted WOFF2 fonts (Inter, Instrument Serif, Barlow Condensed, Archivo, and IBM Plex Mono). Click any font to inspect it full-screen, type live sample text, toggle uppercase, or download the file. |
+| Components | 6 original SVG logos, 12 SVG icons and 18 interactive HTML examples. Preview, copy or download each one. Custom uploads remain download-only. |
+| Typography | 5 self-hosted WOFF2 fonts (Inter, Instrument Serif, Barlow Condensed, Archivo, and IBM Plex Mono). Preview installed copies of DIN 1451 Condensed Bold, Garage Gothic and Mesquite or follow their provider links. A related DIN Condensed Bold preview is labeled separately. |
+
+[Templates → Website](http://127.0.0.1:3000/?view=websites#websites) includes live previews for Night Clerk and Stride. After editing a live template, refresh its private download for already-running servers with `.venv/bin/python -c "from vault.library import WEB, LIVE_SITES, export_site; [export_site(key, WEB/(info[0]+'.zip')) for key, info in LIVE_SITES.items()]"`.
+
+[Templates → Video](http://127.0.0.1:3000/?view=videos#videos) filters references by editing style. YouTube supplies the cover images and the three stills shown when you expand Snapshots. Playback opens in a new tab. The vault stores no video files for these references.
+
+For posters, use Add file in Templates → Posters. A JPEG, PNG or WebP up to 8 MB can serve as its own preview. Optional local poster links live in the ignored `ui/posters/index.json`. You can also place WebP originals in `templates/posters/` before starting the server.
+
+Former Inspiration uploads appear in Other. The original references remain in `vault/inspiration/`.
 
 Eclipse, Monolith, Corso, and Kōbō use fictional studios and placeholder emails. White Canvas keeps dropped files in memory for the current session only.
 
@@ -51,6 +59,7 @@ Open `http://127.0.0.1:3000/`. After the first setup, only the `uvicorn` command
 .venv/bin/python -m pip install httpx
 node --check site/gallery.js
 node --check ui/desk.js
+node --test tests/references.test.js
 .venv/bin/python -m unittest discover -s tests
 ```
 

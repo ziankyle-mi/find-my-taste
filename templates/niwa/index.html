@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f2f3f6">
+  <title>Niwa — Choose a bonsai</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="niwa.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="bookmark" d="M5 2.5h14v19L12 16l-7 5.5z"/>
+      <path id="arrow" d="M2 12h20M10 4l-8 8 8 8"/>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <div class="mark">
+        <svg viewBox="0 0 68 40" aria-hidden="true">
+          <path d="M2 34Q22 27 36 17T63 8M15 29l-8-7m7 8L3 26m11 5L2 31m13-2L12 19m4 10 1-8m0 8 5-9m-7 10 10-5m0-2 6 5 13 7m-12-6 10-1m-8 2 9 1m-8 0 4 6m-7-8 3 7m-5-8 1 7m10-21-8-4m9 4-6-8m6 8L41 3m2 10 3-11m-3 12 8-10m-8 10 10-5m-5 3 6 7 8 3m-8-3 4-7m-3 6 7-6m-6 7 10-4m-9 5 10-1m-14 0 1 5"/>
+        </svg>
+        Niwa
+      </div>
+      <button id="saved" aria-haspopup="dialog"><span>Saved (0)</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg></button>
+    </header>
+    <div class="specimen">
+      <img id="tree" src="juniper.webp" alt="Shimpaku juniper" draggable="false">
+      <section>
+        <div aria-live="polite" aria-atomic="true">
+          <h1 id="name">Shimpaku<br>Juniper</h1>
+          <p id="size">28 years old　 /　 36 cm</p>
+        </div>
+        <button id="save" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><span>Save tree</span></button>
+      </section>
+    </div>
+    <footer>
+      <span id="number">03 / 05</span>
+      <nav aria-label="Choose a bonsai">
+        <button id="previous" aria-label="Previous tree"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div id="row"></div>
+        <button id="next" aria-label="Next tree"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </nav>
+      <button id="compare" aria-haspopup="dialog"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 2h30v12H1zM6 2v4m5-4v6m5-6v4m5-4v6m5-6v4"/></svg>Compare</button>
+    </footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="bar"><h2 id="heading">Saved trees</h2><button id="close" autofocus>Close <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg></button></div>
+    <div id="list"></div>
+  </dialog>
+</body>
+</html>

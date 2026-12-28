@@ -1,0 +1,30 @@
+<style>
+  .page-stepper { display:inline-flex; align-items:center; gap:16px; font:600 16px/1 ui-monospace,monospace }
+  .page-stepper button { display:grid; place-items:center; background:none; border:1px solid; border-radius:50%; width:44px; height:44px; color:inherit; cursor:pointer }
+  .page-stepper button:disabled { opacity:.35; cursor:default }
+  .page-stepper button:enabled:hover { background:#171612; color:#fffaf0 }
+  .page-stepper svg { fill:none; stroke:currentColor; stroke-width:1.7; width:21px }
+</style>
+<nav class="page-stepper" aria-label="Pagination">
+  <button type="button" aria-label="Previous page" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3l8-8M3 12l8 8"/></svg></button>
+  <output aria-label="Current page">01 / 08</output>
+  <button type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18l-8-8m8 8-8 8"/></svg></button>
+</nav>
+<script>
+  {
+    const nav = document.currentScript.previousElementSibling
+    const [back, counter, next] = nav.children
+    let page = 1
+    const total = 8
+    const format = value => String(value).padStart(2,'0')
+    function move(step) {
+      page = Math.min(total, Math.max(1, page + step))
+      counter.value = format(page) + ' / ' + format(total)
+      back.disabled = page === 1
+      next.disabled = page === total
+      nav.dispatchEvent(new CustomEvent('pagechange', {bubbles:true, detail:page}))
+    }
+    back.onclick = () => move(-1)
+    next.onclick = () => move(1)
+  }
+</script>

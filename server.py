@@ -105,6 +105,9 @@ def catalog():
         rows = db.execute("""SELECT files.*, description, mime AS preview FROM files
                              LEFT JOIN details USING(id) ORDER BY files.rowid DESC""")
         uploads = [dict(r) for r in rows]
+    for item in uploads:
+        if item['category'].split('/')[0] == 'Inspiration':
+            item['category'] = 'Other'
     names = {(item['category'], item['name'].casefold()) for item in uploads}
     return uploads + [item for _, item in bundled.values()
                       if (item['category'], item['name'].casefold()) not in names]
@@ -113,9 +116,13 @@ def catalog():
 @app.get("/api/files/{uid}/preview")
 def show_preview(uid: str):
     if uid in library.SITES:
-        return FileResponse(library.TEMPLATES/'previews'/f'{uid}.webp')
+        previews = library.WEB if uid in library.LIVE_SITES else library.TEMPLATES/'previews'
+        return FileResponse(previews/f'{uid}.webp')
     if uid in bundled:
         path, item = bundled[uid]
+        if item.get('preview') == 'image/svg+xml':
+            return FileResponse(path, media_type=item['preview'],
+                                headers={"Content-Security-Policy": "default-src 'none'; sandbox"})
         if item.get('sound') or item.get('preview'):
             return FileResponse(path)
     with closing(sqlite3.connect(DB)) as db:
@@ -139,10 +146,11 @@ def preview_type(data):
 
 @app.post("/api/files")
 async def upload(request: Request, category: str, name: str, description: str = ""):
-    if category not in ("Templates", "Templates/Website", "Templates/Video", "Templates/Design",
-                        "Skills", "SFX", "Other", "Animations", "Animations/Transitions",
+    if category not in ("Templates", "Templates/Website", "Templates/Video", "Templates/Design", "Templates/Posters",
+                        "Skills", "SFX", *(f"SFX/{group}" for group in library.SFX_GROUPS),
+                        "Other", "Animations", "Animations/Glitch & Text", "Animations/Transitions",
                         "Animations/Loops", "Animations/Motion presets",
-                        "Inspiration", "Inspiration/Websites", "Inspiration/Images", "Inspiration/Video",
+                        "Components", *(f"Components/{group}" for group in library.COMPONENTS),
                         "Typography", "Typography/Fonts", "Typography/Pairings", "Typography/Specimens"):
         raise HTTPException(400, "Choose a category.")
     if not name.strip() or len(name) > 240 or re.search(r'[/\\\x00-\x1f\x7f]', name):

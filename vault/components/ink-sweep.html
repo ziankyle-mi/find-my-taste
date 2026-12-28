@@ -1,0 +1,11 @@
+<style>
+  .ink-sweep { font:italic 52px/1.2 Georgia,serif; letter-spacing:-.05em; background:linear-gradient(-4deg,transparent 8%,#ffb840 9% 39%,transparent 40%) no-repeat 0 50% / 18% 100%; padding:0 .14em; border:0; color:inherit; cursor:pointer }
+  .ink-sweep[aria-pressed=true] { background-size:100% 100% }
+  @media (prefers-reduced-motion:no-preference) { .ink-sweep { transition:background-size .24s cubic-bezier(.2,.75,.25,1) } }
+</style>
+<button type="button" class="ink-sweep" aria-label="Highlight passage" aria-pressed="false">Underline</button>
+<script>
+  document.currentScript.previousElementSibling.onclick = function () {
+    this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')
+  }
+</script>

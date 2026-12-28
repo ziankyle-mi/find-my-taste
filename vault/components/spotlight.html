@@ -1,0 +1,19 @@
+<style>
+  .type-spotlight { display:grid; place-items:center; position:relative; width:100%; height:160px; background:#151515; color:#a5a49f; font:700 44px/1 Arial,sans-serif; letter-spacing:-.06em; cursor:crosshair; user-select:none; touch-action:pan-y }
+  .type-spotlight::after { content:attr(data-text); position:absolute; inset:0; display:grid; place-items:center; color:#161512; background:#fac746; clip-path:circle(48px at var(--x,35%) var(--y,50%)); pointer-events:none }
+</style>
+<div class="type-spotlight" data-text="Explore"><span>Explore</span></div>
+<script>
+  {
+    const area = document.currentScript.previousElementSibling
+    area.onpointerdown = area.onpointermove = event => {
+      const box = area.getBoundingClientRect()
+      area.style.setProperty('--x', (event.clientX - box.left) + 'px')
+      area.style.setProperty('--y', (event.clientY - box.top) + 'px')
+    }
+    area.onpointerleave = () => {
+      area.style.removeProperty('--x')
+      area.style.removeProperty('--y')
+    }
+  }
+</script>

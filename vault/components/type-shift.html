@@ -1,0 +1,11 @@
+<style>
+  .type-shift { cursor:pointer; padding:12px; border:0; background:none; color:inherit; font:normal 52px/1 Georgia,serif; letter-spacing:-.035em }
+  .type-shift[aria-pressed=true] { font:700 44px/1.18 Helvetica,Arial,sans-serif; letter-spacing:.055em; text-transform:uppercase }
+  @media (prefers-reduced-motion:no-preference) { .type-shift { transition:letter-spacing .2s ease-out } }
+</style>
+<button class="type-shift" type="button" aria-label="Toggle type style" aria-pressed="false">Edition</button>
+<script>
+  document.currentScript.previousElementSibling.onclick = function () {
+    this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')
+  }
+</script>

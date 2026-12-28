@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="750" viewBox="0 0 1200 750" font-family="Arial, sans-serif" fill="#073f3c">
+  <title>Loop Line — Manila transit pass</title>
+  <rect width="1200" height="750" fill="#e1f4df"/>
+  <g id="routes" fill="none" stroke-width="50">
+    <path d="M-50 696H204Q253 696 294 655L739 210Q779 170 837 170H1270" stroke="#ff5925"/>
+    <path d="M-50 549H319Q368 549 406 511L525 392Q563 354 612 354H870Q919 354 957 392L1062 497Q1099 534 1150 534H1270" stroke="#03876a"/>
+    <path d="M686-60V81Q686 134 725 173L1129 577Q1166 614 1166 665V802" stroke="#073f3c"/>
+    <path d="M950-50V239Q950 292 913 329L781 461Q744 498 744 552V820" stroke="#2e67d9"/>
+  </g>
+  <g id="stops" fill="#f7fcf2" stroke="#102e29" stroke-width="12">
+    <circle id="station" r="23" cx="0" cy="0" transform="translate(163 549)"/>
+    <circle cx="163" cy="696" r="23"/>
+    <circle cx="950" cy="57" r="23"/>
+    <circle cx="1092" cy="170" r="23"/>
+    <circle cx="744" cy="629" r="23"/>
+    <circle cx="744" cy="192" r="39"/>
+    <circle cx="888" cy="354" r="39"/>
+    <circle cx="593" cy="355" r="39"/>
+    <circle cx="430" cy="519" r="39"/>
+    <circle cx="1080" cy="528" r="39"/>
+  </g>
+  <g id="pass" font-weight="bold">
+    <text x="52" y="84" font-size="32" letter-spacing="5">MANILA TRANSIT</text>
+    <text x="40" y="259" font-size="176" letter-spacing="-13">Loop</text>
+    <text x="53" y="337" font-size="45" letter-spacing="-2">All-day pass</text>
+    <text x="53" y="422" font-size="28" font-weight="normal" font-family="monospace">14 AUG 2027</text>
+  </g>
+  <g id="train" transform="translate(868 561)">
+    <rect width="130" height="121" rx="22"/>
+    <path d="M22 117L2 144H25L45 117ZM108 117L128 144H105L85 117Z"/>
+    <rect x="15" y="25" width="100" height="44" rx="6" fill="#e1f4df"/>
+    <circle cx="28" cy="94" r="10" fill="#e1f4df"/><circle cx="102" cy="94" r="10" fill="#e1f4df"/>
+  </g>
+</svg>

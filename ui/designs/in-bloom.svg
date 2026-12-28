@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="750" viewBox="0 0 1200 750" font-family="Georgia,serif" fill="#ffd7d9">
+  <title>In Bloom — botanical exhibition invitation</title>
+  <defs>
+    <g id="petal" stroke="#f6a9af" stroke-width="2.5" fill="#451731">
+      <path d="M0 0C-27-97-186-220-80-337C-28-396 25-304 73-351C131-319 164-225 104-142Q70-95 0 0Z"/>
+      <path fill="none" d="M0 0Q-6-118-74-330M0 0Q-41-96-94-293M0 0Q-64-125-105-275M0 0Q-2-119-54-346M0 0Q9-180-27-346M0 0Q46-197-4-334M0 0Q58-207 21-326M0 0Q92-203 43-324M0 0Q118-226 65-334M0 0Q143-188 88-307M0 0Q164-212 105-289"/>
+    </g>
+    <g id="pair">
+      <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(36) scale(1 .89)"/>
+    </g>
+    <g id="flower">
+      <use xlink:href="#pair"/><use xlink:href="#pair" transform="rotate(72)"/>
+      <use xlink:href="#pair" transform="rotate(144)"/><use xlink:href="#pair" transform="rotate(216)"/>
+      <use xlink:href="#pair" transform="rotate(288)"/>
+      <circle r="62" fill="#ff885f"/>
+      <circle r="47" fill="none" stroke="#451731" stroke-width="13" stroke-dasharray="3 5"/>
+      <circle r="28" fill="#451731"/>
+      <circle r="18" fill="none" stroke="#ff885f" stroke-width="5" stroke-dasharray="3 4"/>
+    </g>
+  </defs>
+  <rect width="1200" height="750" fill="#451731"/>
+  <use xlink:href="#flower" transform="translate(982 273) rotate(-19) scale(1.09)"/>
+  <use xlink:href="#flower" transform="translate(769 773) rotate(34) scale(.68)"/>
+  <g id="exhibition">
+    <text x="66" y="87" font-family="Arial,sans-serif" font-size="23" letter-spacing="6">THE GLASSHOUSE</text>
+    <text x="63" y="297" font-size="189" font-style="italic" letter-spacing="-8">In</text>
+    <text x="45" y="469" font-size="198" letter-spacing="-12">Bloom</text>
+    <text x="68" y="601" font-style="italic" font-size="44">Opening night</text>
+    <text x="69" y="681" font-family="Arial,sans-serif" font-size="27" letter-spacing="2">06 JUNE  /  6 PM</text>
+  </g>
+</svg>

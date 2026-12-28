@@ -1,10 +1,10 @@
 const get = id => document.getElementById(id)
 const categories = {
-  Templates: ['Website', 'Video', 'Design'],
+  Templates: ['Website', 'Video', 'Design', 'Posters'],
   Skills: [],
-  SFX: [],
+  SFX: ['Clicks & Taps', 'Toggles & Sliders', 'Panels & Motion', 'Feedback & Alerts', 'Ambience'],
   Animations: ['Glitch & Text', 'Transitions', 'Loops', 'Motion presets'],
-  Inspiration: ['Websites', 'Images', 'Video'],
+  Components: ['Logos', 'SVG icons', 'Navigation', 'Type effects', 'Galleries', 'Sliders', 'Loading', 'Buttons', 'Cursors'],
   Typography: [],
   Other: []
 }
@@ -20,6 +20,7 @@ let collection = ''
 let filter = ''
 let skillFolder = false
 let items = []
+let loading = true
 let returnButton = get('home')
 let deskScroll = 0
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -55,6 +56,66 @@ async function api(url, options={}) {
   if (res.status===401) location.replace('/')
   if (!res.ok) throw Error((await res.json()).detail || 'Try again.')
   return res.json()
+}
+
+// Private indexes can change while a running server still holds an older catalog.
+async function privateIndex(path, fallback){
+  const res = await fetch('/stash/'+path+'/index.json',{cache:'no-store'}).catch(()=>null)
+  if(res?.status===401) location.replace('/')
+  return res?.ok ? res.json() : fallback
+}
+
+let liveSites = {}
+async function loadCatalog() {
+  const [files, designs, sounds, posters, prints, websites] = await Promise.all([
+    api('files'), privateIndex('designs',null), privateIndex('sfx',[]), privateIndex('posters',[]),
+    privateIndex('posters/prints',[]), privateIndex('websites',{})
+  ])
+  liveSites = websites
+  const category = 'Templates/Design'
+  const catalog = files.filter(f => !designs || f.category!==category || f.preview!=='image/svg+xml')
+  const names = new Set(catalog.map(f=>f.category+'/'+f.name.toLowerCase()))
+  // The running server may predate the newest website archive.
+  for(const [id,[title,description]] of Object.entries(websites).reverse()){
+    const name = title+'.zip'
+    if(!names.has('Templates/Website/'+name.toLowerCase())){
+      catalog.unshift({
+        id, name, category:'Templates/Website', preview:'image/webp', description,
+        assetFile:'/stash/websites/'+encodeURIComponent(name), coverFile:'/stash/websites/'+id+'.webp'
+      })
+    }
+  }
+  for(const [id,[title,description]] of Object.entries(designs || {})){
+    const name = id+'.svg'
+    if(!names.has(category+'/'+name)) catalog.push({id,name,title,description,category,preview:'image/svg+xml',assetFile:'/stash/designs/'+name})
+  }
+  for(const sound of sounds){
+    const name = sound.id+'.wav'
+    const cat = 'SFX/' + (sound.group || 'Clicks & Taps')
+    if(!names.has(cat+'/'+name) && !names.has('SFX/'+name)) catalog.push({
+      ...sound, name, category: cat, sound: sound.origin || 'Kenney · CC0', assetFile: '/stash/sfx/'+name
+    })
+  }
+  // Keep new prints available while the server still holds the previous catalog.
+  const missingPrints = prints.filter(p => !names.has('Templates/Posters/'+p.name.toLowerCase()))
+  if(missingPrints.length){
+    const first = catalog.findIndex(item => item.category==='Templates/Posters')
+    catalog.splice(first < 0 ? catalog.length : first, 0, ...missingPrints.map(p => ({
+      ...p, category:'Templates/Posters', preview:'image/png', assetFile:'/stash/posters/prints/'+p.name
+    })))
+  }
+  for(const poster of posters){
+    const category = 'Templates/Posters'
+    const local = catalog.find(f=>f.category===category && f.name===poster.name)
+    if(local){
+      if(local.size===poster.size) Object.assign(local,{title:poster.title,description:poster.description})
+    }else if(poster.preview){
+      catalog.push({...poster,category,assetFile:'/stash/posters/'+encodeURIComponent(poster.name)})
+    }else if(poster.url?.startsWith('https://chatgpt.com/library?')){
+      catalog.push({...poster,category,libraryLink:poster.url})
+    }
+  }
+  return catalog
 }
 
 const curatedFonts = [
@@ -115,6 +176,112 @@ const curatedFonts = [
   }
 ]
 const fonts = Object.fromEntries(curatedFonts.map(f => [f.name, f.weight]))
+// Check exact face names locally, with bundled open-source companions when missing.
+const localFonts = [
+  {
+    name:'DIN 1451 Condensed Bold', weight:700, tracking:'-0.01em',
+    faces:['DIN 1451 Condensed Bold','DIN1451-CondensedBold','DIN1451Condensed-Bold'],
+    related:['DIN Condensed Bold','DINCondensed-Bold'],
+    fallback:{family:'Barlow Condensed', weight:700},
+    note:'Condensed lettering for signage, transit numbers and poster headlines.',
+    provider:'DIN 1451 family', url:'https://www.myfonts.com/collections/din-1451-font-linotype'
+  },
+  {
+    name:'Garage Gothic', weight:400, tracking:'0.01em',
+    faces:['Garage Gothic Regular','GarageGothic-Regular','Garage Gothic','GarageGothic','GarageGothic-Reg','Garage Gothic Bold','GarageGothic-Bold','Garage Gothic Black','GarageGothic-Black'],
+    fallback:{family:'League Gothic', weight:400},
+    note:'Compact display type for ticket stubs, gig posters and industrial labels.',
+    provider:'Adobe Fonts', url:'https://fonts.adobe.com/fonts/garage-gothic'
+  },
+  {
+    name:'Mesquite', weight:400, tracking:'0.015em',
+    faces:['Mesquite Std','MesquiteStd','Mesquite Std Regular','MesquiteStd-Regular','Mesquite','Mesquite Regular'],
+    fallback:{family:'Smokum', weight:400},
+    note:'Decorative wood type for western titles and large printed headlines.',
+    provider:'Adobe Fonts', url:'https://fonts.adobe.com/fonts/mesquite'
+  }
+]
+
+async function detectFace(font){
+  if(font.family) return
+  if(window.FontFace){
+    for(const names of [font.faces, font.related]){
+      if(!names)continue
+      const name = names[0]
+      try {
+        const src = names.map(face=>'local("'+face+'")').join(',')
+        const face = await new FontFace(name,src,{weight:String(font.weight)}).load()
+        document.fonts.add(face)
+        font.previewName = names===font.related ? name : font.name
+        font.family = name
+        fonts[name] = font.weight
+        return
+      } catch { /* The face is missing or browser font access is restricted. */ }
+    }
+  }
+  if(font.fallback){
+    font.family = font.fallback.family
+    font.previewName = font.fallback.family
+    font.openFallback = true
+    fonts[font.fallback.family] = font.fallback.weight
+  }
+}
+
+function fontAction(link,font){
+  if(font.file){
+    link.removeAttribute('target')
+    link.removeAttribute('rel')
+    link.textContent = 'Download · '+font.size
+    link.href = font.file
+    link.download = font.filename
+    link.setAttribute('aria-label','Download '+font.filename)
+  }else{
+    link.removeAttribute('download')
+    link.textContent = font.provider+' ↗'
+    link.href = font.url
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.setAttribute('aria-label','View '+font.name+' on '+font.provider)
+  }
+}
+
+function renderFonts(list,term){
+  const visible = [...localFonts,...curatedFonts].filter(font=>
+    [font.name,font.previewName,font.provider,font.tag,font.note,'typography font find my taste',font.file?'woff2':'local'].join(' ').toLowerCase().includes(term))
+  const available = visible.filter(f=>f.file || f.family || f.fallback)
+  for(const font of visible){
+    const row = document.createElement('article')
+    row.className = 'type-row'
+    const heading = element('h3',font.name)
+    const dl = element('a','')
+    fontAction(dl,font)
+    row.append(heading,dl)
+    const activeFamily = font.family || font.fallback?.family
+    const previewLabel = font.previewName || font.fallback?.family
+    if(!font.file){
+      const status = !activeFamily ? 'No local preview. Activate the font and refresh.' :
+        previewLabel===font.name ? 'Installed locally' :
+        font.openFallback || !font.family ? 'Related open preview · '+previewLabel : 'Related local preview · '+previewLabel
+      row.append(element('small',status))
+    }
+    if(font.file || activeFamily){
+      const button = element('button','')
+      button.className = 'type-preview-btn'
+      button.setAttribute('aria-label','Preview '+(previewLabel || font.name))
+      const spec = sample(activeFamily || font.name)
+      spec.style.letterSpacing = font.tracking
+      button.append(spec)
+      button.onclick = () => {
+        fontItems = available
+        inspectFont(available.indexOf(font))
+      }
+      heading.onclick = button.onclick
+      row.append(button)
+    }
+    list.append(row)
+  }
+}
+
 const tester = get('tester')
 tester.oninput = () => {
   const value = tester.value.trim() || 'Find My Taste'
@@ -133,35 +300,6 @@ function sample(family,example='Find My Taste'){
   return text
 }
 
-const skills = [
-  ['Impeccable', 'Open source', 'Design rules and review commands that keep UI output off generic AI defaults.', 'https://github.com/pbakaus/impeccable'],
-  ['Antialgorithm', 'Open source', 'Calls out the safe first idea and steers creative choices away from it.', 'https://github.com/mankidev/antialgorithm'],
-  ['Taste Skill', 'Open source', 'Frontend art-direction rules and real-browser checks for sharper pages.', 'https://github.com/Leonxlnx/taste-skill'],
-  ['Caveman', 'Open source', 'Cuts filler out of agent replies so fewer tokens get burned.', 'https://github.com/JuliusBrussee/caveman'],
-  ['Ponytail', 'Open source', 'Pushes for the smallest code change that actually solves the job.', 'https://github.com/DietrichGebert/ponytail'],
-  ['Frontend Design', 'Open source', 'Pushes interface builds away from safe AI templates toward tailored layout and type.', 'https://github.com/anthropics/skills/tree/main/skills/frontend-design'],
-  ['Skill Creator', 'Open source', 'Guides writing, structuring, and testing your own reusable agent skills.', 'https://github.com/anthropics/skills/tree/main/skills/skill-creator'],
-  ['Playwright', 'Open source', 'Drives a real browser from the shell to inspect pages, click through flows, and test UI.', 'https://github.com/microsoft/playwright-cli'],
-  ['UI/UX Pro Max', 'Open source', 'Searchable reference of UI styles, palettes, font pairings, and component rules.', 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill'],
-  ['Web Design Guidelines', 'Open source', 'Audits interface code against accessibility, focus, semantics, and UX rules.', 'https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines'],
-  ['ziankyle-architect', 'Zian Kyle', 'Picks which skills to run and orders the build from start to ship.', ''],
-  ['ziankyle-context', 'Zian Kyle', 'Locks down what kind of product you’re making before design starts.', ''],
-  ['ziankyle-modes', 'Zian Kyle', 'Adjusts formality for personal, school, or client work.', ''],
-  ['ziankyle-design', 'Zian Kyle', 'Sets the palette, space, and quiet restraint without copying old layouts.', ''],
-  ['ziankyle-typography', 'Zian Kyle', 'Matches font pairing, scale, and tracking to the subject.', ''],
-  ['ziankyle-humanizer', 'Zian Kyle', 'Rewrites UI copy and READMEs in a plain, direct voice with no fluff.', ''],
-  ['ziankyle-icons', 'Zian Kyle', 'Picks one matching SVG icon set, or draws a clean fallback mark.', ''],
-  ['ziankyle-generative-image', 'Zian Kyle', 'Directs photos, art, and mockups so they match the site’s ground and tone.', ''],
-  ['ziankyle-tactile', 'Zian Kyle', 'Tunes hover, press, drag, and touch targets so controls feel immediate.', ''],
-  ['ziankyle-micro-interactions', 'Zian Kyle', 'Keeps state shifts, underlines, and confirmations quick and damped.', ''],
-  ['ziankyle-fluid-performance', 'Zian Kyle', 'Cuts layout shifts, heavy bundles, and sluggish transitions.', ''],
-  ['ziankyle-polish', 'Zian Kyle', 'Checks the live desktop and phone renders and tightens what drifted.', ''],
-  ['ziankyle-ship', 'Zian Kyle', 'Writes the README, wires favicon and meta tags, and runs final checks.', ''],
-  ['ziankyle-video', 'Zian Kyle', 'Guides visual lookframes, pacing, and frame-by-frame review for video.', ''],
-  ['ziankyle-sfx', 'Zian Kyle', 'Layers real CC0 recordings and Foley instead of thin synth blips.', ''],
-  ['ziankyle-grill', 'Zian Kyle', 'Asks short, sharp questions until ambiguous decisions are settled.', ''],
-  ['ziankyle-the-journey', 'Zian Kyle', 'Standalone late-night aesthetic inspired by GTA IV’s ambient radio mood.', '']
-]
 function element(tag,text){
   const node = document.createElement(tag)
   node.textContent = text
@@ -171,12 +309,14 @@ const lightbox = get('preview')
 let covers = []
 let motionItems = []
 let fontItems = []
+let skillItems = []
 let previewKind = 'image'
 let motionSlow = true
 let typeUpper = false
 let current = 0
 let motionTimer = null
 let motionTimerKind = null
+let skillCopyTimer = null
 
 const textMotions = {
   'typewriter-loop': 'design quietly.',
@@ -324,19 +464,28 @@ function playStageMotion(entry){
 
 function inspectMotion(index){
   stopPreview()
+  clearTimeout(skillCopyTimer)
+  lightbox.classList.remove('is-skill')
   previewKind = 'motion'
   current = (index + motionItems.length) % motionItems.length
   const entry = motionItems[current]
   get('full').hidden = true
   get('type-preview').hidden = true
   get('type-controls').hidden = true
+  get('skill-preview').hidden = true
+  get('skill-controls').hidden = true
   get('motion-preview').hidden = false
   get('motion-controls').hidden = false
   get('position').textContent = (current + 1) + ' / ' + motionItems.length
   get('paging').hidden = motionItems.length < 2
   get('preview-title').textContent = entry.title
-  get('preview-download').href = '/api/files/' + entry.item.id
-  get('preview-download').download = entry.item.name
+  const dl = get('preview-download')
+  dl.hidden = false
+  dl.removeAttribute('target')
+  dl.removeAttribute('rel')
+  dl.textContent = 'Download'
+  dl.href = '/api/files/' + entry.item.id
+  dl.download = entry.item.name
   if(!lightbox.open) lightbox.showModal()
   playStageMotion(entry)
 }
@@ -346,8 +495,8 @@ function updateTypeStage(font){
   const live = get('type-live')
   const glyphs = get('type-glyphs')
   stage.classList.toggle('is-upper', typeUpper)
-  setFace(live, font.name)
-  setFace(glyphs, font.name)
+  setFace(live, font.family || font.name)
+  setFace(glyphs, font.family || font.name)
   live.style.letterSpacing = font.tracking
   glyphs.textContent = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789'
   const caseBtn = get('type-case')
@@ -359,32 +508,111 @@ function updateTypeStage(font){
 function inspectFont(index){
   stopPreview()
   clearMotionTimer()
+  clearTimeout(skillCopyTimer)
+  lightbox.classList.remove('is-skill')
   previewKind = 'font'
   current = (index + fontItems.length) % fontItems.length
   const font = fontItems[current]
   get('full').hidden = true
   get('motion-preview').hidden = true
   get('motion-controls').hidden = true
+  get('skill-preview').hidden = true
+  get('skill-controls').hidden = true
   get('type-preview').hidden = false
   get('type-controls').hidden = false
   get('position').textContent = (current + 1) + ' / ' + fontItems.length
   get('paging').hidden = fontItems.length < 2
-  get('preview-title').textContent = font.name
-  get('preview-download').href = font.file
-  get('preview-download').download = font.filename
+  get('preview-title').textContent = font.previewName || font.name
+  const dl = get('preview-download')
+  dl.hidden = false
+  fontAction(dl,font)
   const live = get('type-live')
   if (!lightbox.open) live.value = tester.value.trim() || 'Find My Taste'
   updateTypeStage(font)
   if(!lightbox.open) lightbox.showModal()
 }
 
+function inspectSkill(index){
+  stopPreview()
+  clearMotionTimer()
+  clearTimeout(skillCopyTimer)
+  lightbox.classList.add('is-skill')
+  previewKind = 'skill'
+  current = (index + skillItems.length) % skillItems.length
+  const skill = skillItems[current]
+  get('full').hidden = true
+  get('motion-preview').hidden = true
+  get('motion-controls').hidden = true
+  get('type-preview').hidden = true
+  get('type-controls').hidden = true
+  get('skill-preview').hidden = false
+  get('skill-controls').hidden = false
+  get('position').textContent = (current + 1) + ' / ' + skillItems.length
+  get('paging').hidden = skillItems.length < 2
+  get('preview-title').textContent = 'Aftertaste · Skills'
+  get('skill-name').textContent = skill.name
+  get('skill-summary').textContent = skill.note
+  const origin = !skill.source ? 'Private · Coming soon' : skill.source.startsWith('https://') ? 'GitHub' : 'Aftertaste'
+  get('skill-badge').textContent = skill.topic + ' · ' + origin
+  get('skill-when').textContent = skill.when
+  get('skill-result').textContent = skill.result
+  get('skill-prompt').textContent = skill.prompt
+  const guide = skillSetupGuide(skill)
+  const pathNode = get('skill-path')
+  const setup = get('skill-setup')
+  if (guide.code) {
+    pathNode.hidden = false
+    pathNode.textContent = guide.code
+    setup.textContent = 'Save file, start a new chat, ask for ' + skill.name + '.'
+  } else {
+    pathNode.hidden = true
+    pathNode.textContent = ''
+    setup.textContent = guide.before
+  }
+  get('skill-copy').textContent = 'Copy prompt'
+  const dl = get('preview-download')
+  if (skill.source) {
+    dl.hidden = false
+    const github = skill.source.startsWith('https://')
+    if (github) {
+      dl.removeAttribute('download')
+      dl.textContent = 'GitHub ↗'
+      dl.href = skill.source
+      dl.target = '_blank'
+      dl.rel = 'noopener noreferrer'
+      dl.setAttribute('aria-label', 'Open ' + skill.name + ' on GitHub')
+    } else {
+      dl.removeAttribute('target')
+      dl.removeAttribute('rel')
+      dl.textContent = 'Download SKILL.md'
+      dl.href = '/stash/skills/' + skill.source + '/SKILL.md'
+      dl.download = 'SKILL.md'
+      dl.setAttribute('aria-label', 'Download ' + skill.name + ' skill')
+    }
+  } else {
+    dl.hidden = true
+    for (const attr of ['href', 'target', 'rel', 'aria-label', 'download']) dl.removeAttribute(attr)
+  }
+  get('skill-preview').scrollTop = 0
+  if (!lightbox.open) lightbox.showModal()
+}
+
+function openSkillPreview(list, index){
+  skillItems = list
+  inspectSkill(index)
+}
+
 function inspect(index){
+  clearTimeout(skillCopyTimer)
+  lightbox.classList.remove('is-skill')
   previewKind = 'image'
   get('full').hidden = false
   get('motion-preview').hidden = true
   get('motion-controls').hidden = true
   get('type-preview').hidden = true
   get('type-controls').hidden = true
+  get('skill-preview').hidden = true
+  get('skill-controls').hidden = true
   current = (index + covers.length) % covers.length
   const button = covers[current]
   get('position').textContent = (current+1)+' / '+covers.length
@@ -395,13 +623,19 @@ function inspect(index){
   get('full').className = img.className
   get('full').alt = img.alt
   get('preview-title').textContent = img.alt
-  get('preview-download').href = link.href
-  get('preview-download').download = link.download
+  const dl = get('preview-download')
+  dl.hidden = false
+  dl.removeAttribute('target')
+  dl.removeAttribute('rel')
+  dl.textContent = 'Download'
+  dl.href = link.href
+  dl.download = link.download
   if(!lightbox.open) lightbox.showModal()
 }
 function stepPreview(delta){
   if (previewKind === 'motion') inspectMotion(current + delta)
   else if (previewKind === 'font') inspectFont(current + delta)
+  else if (previewKind === 'skill') inspectSkill(current + delta)
   else inspect(current + delta)
 }
 get('previous-template').onclick = ()=>stepPreview(-1)
@@ -424,6 +658,24 @@ get('type-reset').onclick = ()=>{
   get('type-live').value = 'Find My Taste'
   if (previewKind === 'font' && fontItems[current]) updateTypeStage(fontItems[current])
 }
+get('skill-copy').onclick = async ()=>{
+  if (previewKind !== 'skill' || !skillItems[current]) return
+  const btn = get('skill-copy')
+  const wording = get('skill-prompt')
+  clearTimeout(skillCopyTimer)
+  try {
+    await navigator.clipboard.writeText(skillItems[current].prompt)
+    btn.textContent = 'Copied'
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(wording)
+    const selection = window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    btn.textContent = 'Selected · Copy manually'
+  }
+  skillCopyTimer = setTimeout(()=>{ btn.textContent = 'Copy prompt' }, 2200)
+}
 lightbox.onkeydown = e=>{
   if(e.target.matches('input')) return
   if(e.key==='ArrowLeft') stepPreview(-1)
@@ -436,19 +688,27 @@ lightbox.onkeydown = e=>{
 get('dismiss').onclick = ()=>lightbox.close()
 lightbox.onclose = ()=>{
   clearMotionTimer()
+  clearTimeout(skillCopyTimer)
+  lightbox.classList.remove('is-skill')
   covers = []
   motionItems = []
   fontItems = []
+  skillItems = []
   typeUpper = false
   get('full').hidden = false
   get('motion-preview').hidden = true
   get('motion-controls').hidden = true
   get('type-preview').hidden = true
   get('type-controls').hidden = true
+  get('skill-preview').hidden = true
+  get('skill-controls').hidden = true
   get('motion-stage').className = 'motion-stage'
   get('motion-stage').replaceChildren()
   get('full').removeAttribute('src')
-  get('preview-download').removeAttribute('href')
+  const link = get('preview-download')
+  link.hidden = false
+  for(const attr of ['href','target','rel','aria-label','download']) link.removeAttribute(attr)
+  link.textContent = 'Download'
 }
 lightbox.onclick = e=>{if(e.target===lightbox)lightbox.close()}
 
@@ -528,7 +788,7 @@ function demo(item, title, info) {
     try {
       context ??= new AudioContext()
       await context.resume()
-      const response = await fetch('/api/files/'+item.id+'/preview')
+      const response = await fetch(item.assetFile || '/api/files/'+item.id+'/preview')
       if (response.status === 401) {
         location.replace('/')
         return
@@ -550,13 +810,91 @@ function demo(item, title, info) {
 }
 reducedMotion.addEventListener('change', () => stopPreview())
 
+function componentTile(item, link) {
+  const tile = document.createElement('div')
+  tile.className = 'component'
+  const svg = item.name.endsWith('.svg')
+  if (svg) {
+    const stage = document.createElement('div')
+    stage.className = 'vector-stage'
+    const image = new Image()
+    image.alt = item.title
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(item.component)
+    stage.append(image)
+    tile.append(stage)
+  } else {
+    const preview = document.createElement('iframe')
+    preview.setAttribute('sandbox','allow-scripts')
+    preview.title = 'Try ' + item.title
+    preview.loading = 'lazy'
+    preview.srcdoc = `<!doctype html><html lang="en"><meta charset="utf-8">
+      <style>body{display:flex;align-items:center;justify-content:center;margin:0;height:100vh;color:#171612}</style>
+      <body>${item.component}</body></html>`
+    tile.append(preview)
+  }
+  const actions = document.createElement('div')
+  actions.className = 'component-actions'
+  const caption = svg ? 'Copy SVG' : 'Copy code'
+  const copy = element('button',caption)
+  copy.setAttribute('aria-live','polite')
+  copy.title = caption + ' · ' + item.title
+  let reset
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(item.component)
+      copy.textContent = 'Copied'
+      clearTimeout(reset)
+      reset = setTimeout(() => copy.textContent = caption, 1500)
+    } catch {
+      let source = tile.querySelector('textarea')
+      if (!source) {
+        source = document.createElement('textarea')
+        source.readOnly = true
+        source.value = item.component
+        source.setAttribute('aria-label','Copy selected code for ' + item.title)
+        tile.append(source)
+      }
+      source.focus()
+      source.select()
+      copy.textContent = 'Select code'
+    }
+  }
+  link.title = 'Download ' + item.name
+  link.setAttribute('aria-label',link.title)
+  link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
+  actions.append(copy, link)
+  tile.append(element('h3',item.title), actions)
+  return tile
+}
+
 function render() {
+  if (get('library').hidden) return
+  const groups = new Map()
   stopPreview()
   const list = get('files')
   list.replaceChildren()
   const term = query.value.trim().toLowerCase()
+  const sfxSections = new Map()
+  if(collection==='SFX' && !filter && !term){
+    for(const group of categories.SFX){
+      const section = document.createElement('section')
+      section.className = 'sfx-group'
+      section.dataset.group = group
+      const heading = element('h2', group)
+      const count = element('span', '')
+      heading.append(count)
+      section.append(heading)
+      sfxSections.set(group, {section, count, n: 0})
+    }
+  }
   list.classList.toggle('templates',collection==='Templates' || !collection && filter==='Templates')
+  list.classList.toggle('posters',collection==='Templates' && filter==='Posters')
+  list.classList.toggle('designs',collection==='Templates' && filter==='Design')
   const showSkills = collection==='Skills' || (!collection && (!filter || filter==='Skills'))
+  const videoTab = collection==='Templates' && filter==='Video'
+  if(videoTab || (collection==='Templates' && !filter) || (!collection && (!filter || filter==='Templates'))){
+    renderVideos(list,term,videoTab)
+  }
   const searching = Boolean(term)
   const inSuiteFolder = collection==='Skills' && skillFolder
   const suiteZip = item => item.name==='Ziankyle Design — 17 skills.zip' && item.category.split('/')[0]==='Skills'
@@ -569,10 +907,36 @@ function render() {
     const isSuite = suiteZip(item)
     const words=[item.name,item.title,item.sound,item.motion,item.description,...parts.map(label)]
     if(!words.join(' ').toLowerCase().includes(term)) continue
-    const size = item.size<1048576 ? Math.ceil(item.size/1024)+' KB' : (item.size/1048576).toFixed(1)+' MB'
+    const size = item.size == null ? '' : item.size<1048576 ? Math.ceil(item.size/1024)+' KB' : (item.size/1048576).toFixed(1)+' MB'
     const link = element('a',item.name)
-    link.href = '/api/files/'+item.id
+    link.href = item.assetFile || '/api/files/'+item.id
     link.download = item.name
+    if(item.libraryLink){
+      const row = element('article','')
+      row.className = 'poster-reference'
+      link.removeAttribute('download')
+      link.href = item.libraryLink
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.textContent = 'Open in ChatGPT Library ↗'
+      link.setAttribute('aria-label','Open '+item.title+' in ChatGPT Library')
+      row.append(element('h3',item.title),element('p',item.description),link)
+      list.append(row)
+      continue
+    }
+    if (item.component) {
+      const group = item.name.endsWith('.svg') ? parts[1] : 'Interactive'
+      if (!groups.has(group)) {
+        const section = document.createElement('section')
+        section.className = 'component-group'
+        section.dataset.group = group
+        section.append(element('h2', group === 'Interactive' && collection && filter ? filter : group))
+        list.append(section)
+        groups.set(group, section)
+      }
+      groups.get(group).append(componentTile(item, link))
+      continue
+    }
     if(!item.description && !item.preview){
       link.append(element('small',parts.map(label).join(' / ')+' · '+size))
       list.append(link)
@@ -585,7 +949,8 @@ function render() {
     if(item.description)about.append(element('p',item.description))
     if(item.sound || item.motion){
       row.className = 'playable'
-      const info = item.sound ? item.sound+' · WAV · '+item.duration+' s' : item.motion+' · CSS · Click to preview'
+      const groupLabel = item.sound && parts[1] && (filter !== parts[1] || !collection) ? parts[1]+' · ' : ''
+      const info = item.sound ? groupLabel+item.sound+' · WAV · '+item.duration+' s' : item.motion+' · CSS · Click to preview'
       const detail = element('small', info)
       const play = demo(item, title, detail)
       if(item.motion){
@@ -605,19 +970,16 @@ function render() {
       about.append(detail)
       about.onclick = () => play.click()
     }
-    if(item.url){
-      const source = element('a','Open reference ↗')
-      source.href = item.url
-      source.target = '_blank'
-      source.rel = 'noopener noreferrer'
-      about.append(source)
-    }
     if(item.preview){
+      if(item.preview==='image/svg+xml') row.className = 'design'
       const cover = document.createElement('button')
       cover.className = 'cover'
       const image = new Image()
-      if(item.id==='portfolio-menu') image.className = 'phone-shot'
-      image.src = link.href+'/preview'
+      if(item.category==='Templates/Posters'){
+        image.loading = 'lazy'
+        image.className = 'poster'
+      }
+      image.src = item.coverFile || item.assetFile || link.href+'/preview'
       image.alt = title
       cover.setAttribute('aria-label','Preview '+title)
       cover.onclick = ()=>{
@@ -636,99 +998,37 @@ function render() {
       row.className = 'font'
       row.append(sample(title))
     }
-    link.textContent = 'Download · '+size
+    link.textContent = (item.preview==='image/svg+xml' ? 'Download SVG' : 'Download') + (size ? ' · '+size : '')
     link.setAttribute('aria-label','Download '+item.name)
-    row.append(link)
-    list.append(row)
-  }
-  if(showSkills){
-    const privateSkills = skills.filter(([, group]) => group === 'Zian Kyle')
-    const openSkills = skills.filter(([, group]) => group === 'Open source')
-    const renderSkillRow = ([name, group, note, url]) => {
-      const row = document.createElement('article')
-      row.className = 'skill-row'
-      const about = document.createElement('div')
-      about.append(element('h3', name), element('p', note))
-      about.append(element('small', group === 'Open source' ? 'Open source' : 'Private · Zian Kyle'))
-      row.append(about)
-      const status = document.createElement('div')
-      status.className = 'skill-status'
-      if(url){
-        const repo = element('a', 'GitHub ↗')
-        repo.href = url
-        repo.target = '_blank'
-        repo.rel = 'noopener noreferrer'
-        repo.setAttribute('aria-label', 'Open ' + name + ' on GitHub')
-        status.append(repo)
-      } else {
-        const soon = element('span', 'Coming soon')
-        soon.className = 'coming-soon'
-        status.append(soon)
-      }
-      row.append(status)
-      list.append(row)
-    }
-    const matches = ([name, group, note, url]) =>
-      [name, group, note, url ? 'github open source' : 'private coming soon'].join(' ').toLowerCase().includes(term)
-
-    if(inSuiteFolder){
-      for(const skill of privateSkills.filter(matches)) renderSkillRow(skill)
-    } else if(searching){
-      for(const skill of skills.filter(matches)) renderSkillRow(skill)
+    if(item.category === 'Templates/Website' && Object.hasOwn(liveSites,item.id)){
+      const actions = element('div','')
+      actions.className = 'site-actions'
+      const live = element('a','Try '+title+' ↗')
+      live.href = '/stash/websites/'+item.id+'/index.html'
+      live.target = '_blank'
+      live.rel = 'noopener'
+      actions.append(link, live)
+      row.append(actions)
+    }else row.append(link)
+    if(item.sound && sfxSections.size && parts[1] && sfxSections.has(parts[1])){
+      const bucket = sfxSections.get(parts[1])
+      bucket.section.append(row)
+      bucket.n += 1
     } else {
-      const folderRow = document.createElement('button')
-      folderRow.type = 'button'
-      folderRow.className = 'skill-folder'
-      const about = document.createElement('div')
-      about.append(
-        element('h3', 'Zian Kyle Design'),
-        element('p', 'Personal design, typography, copy, motion, and shipping workflow.'),
-        element('small', privateSkills.length + ' skills · Private · Coming soon')
-      )
-      const open = element('span', 'Open →')
-      open.className = 'skill-open'
-      folderRow.append(about, open)
-      folderRow.onclick = () => browse('Skills', '', true)
-      list.append(folderRow)
-      for(const skill of openSkills) renderSkillRow(skill)
-    }
-  }
-  const showFonts = collection==='Typography' || (!collection && (!filter || filter==='Typography'))
-  if(showFonts){
-    const visibleFonts = curatedFonts.filter(font =>
-      [font.name, font.tag, font.note, 'typography font woff2 find my taste'].join(' ').toLowerCase().includes(term)
-    )
-    for(const [idx, font] of visibleFonts.entries()){
-      const row = document.createElement('article')
-      row.className = 'type-row'
-      row.dataset.fontId = font.id
-      const heading = element('h3', font.name)
-      const dl = element('a', 'Download · ' + font.size)
-      dl.href = font.file
-      dl.download = font.filename
-      dl.setAttribute('aria-label', 'Download ' + font.filename)
-
-      const previewBtn = document.createElement('button')
-      previewBtn.type = 'button'
-      previewBtn.className = 'type-preview-btn'
-      previewBtn.setAttribute('aria-label', 'Preview ' + font.name)
-      const spec = sample(font.name, 'Find My Taste')
-      spec.style.letterSpacing = font.tracking
-      previewBtn.append(spec)
-      const openFont = () => {
-        fontItems = visibleFonts
-        inspectFont(idx)
-      }
-      heading.onclick = openFont
-      previewBtn.onclick = openFont
-
-      row.append(heading, dl, previewBtn)
       list.append(row)
     }
   }
+  for(const bucket of sfxSections.values()){
+    if(!bucket.n) continue
+    bucket.count.textContent = String(bucket.n)
+    list.append(bucket.section)
+  }
+  if(showSkills) renderSkills(list,term,collection==='Skills' ? filter : '',inSuiteFolder)
+  const showFonts = collection==='Typography' || (!collection && (!filter || filter==='Typography'))
+  if(showFonts) renderFonts(list,term)
   tester.hidden = !list.querySelector('[data-sample]')
-  statusLine.textContent = list.childElementCount ? '' : term ? 'No matching files.' : 'No files here yet.'
-  get('first-file').hidden = Boolean(list.childElementCount || term)
+  statusLine.textContent = list.childElementCount ? '' : loading ? 'Loading…' : term ? 'No matching files.' : 'No files here yet.'
+  get('first-file').hidden = Boolean(loading || list.childElementCount || term)
 }
 
 function browse(key,subtype='',inSuite=false) {
@@ -747,7 +1047,7 @@ function browse(key,subtype='',inSuite=false) {
   query.placeholder = skillFolder ? 'Search Zian Kyle Design' : key ? 'Search '+label(key) : 'Search your library'
   const tabs = get('filters')
   tabs.replaceChildren()
-  const options = key ? categories[key] : Object.keys(categories)
+  const options = key==='Skills' ? skillTopics : key ? categories[key] : Object.keys(categories)
   tabs.hidden = skillFolder || options.length===0
   for(const type of ['', ...options]){
     const button = document.createElement('button')
@@ -777,6 +1077,7 @@ function home() {
   changeView(()=>{
     get('desk').hidden = false
     get('library').hidden = true
+    get('files').replaceChildren()
     window.scrollTo(0,deskScroll)
     returnButton.focus({preventScroll:true})
   })
@@ -809,6 +1110,11 @@ function describe(){
   if(!['Skills','Typography','Templates'].includes(kind))return
   for(const file of picker.files){
     const input = document.createElement('input')
+    const poster = category.value==='Templates/Posters' && ['image/webp','image/png','image/jpeg'].includes(file.type) && file.size<=8*1024*1024
+    if(poster){
+      fields.append(element('small',file.name+' · Uses the poster as its preview'))
+      continue
+    }
     const cover = kind==='Templates'
     const prompt = cover?'Preview image':kind==='Skills'?'What does it do?':'Where would you use it?'
     const label = element('label',prompt+' · '+file.name)
@@ -828,7 +1134,7 @@ function describe(){
 }
 picker.onchange = category.onchange = describe
 get('add').onclick = () => {
-  const dest = collection && filter ? collection+'/'+filter : collection || filter
+  const dest = collection==='Skills' ? 'Skills' : collection && filter ? collection+'/'+filter : collection || filter
   category.value = get('library').hidden ? 'Templates' : dest || 'Other'
   notice.textContent = ''
   describe()
@@ -847,18 +1153,23 @@ form.onsubmit = async event => {
   const controls = [...form.elements]
   controls.forEach(el=>el.disabled=true)
   try {
-    const inputs=fields.querySelectorAll('input')
+    const inputs=fields.children
     for(const [i,file] of queue.entries()){
       notice.textContent='Saving '+file.name
       const params = new URLSearchParams({name:file.name,category:group})
       let body=file
-      const input=inputs[i]
-      if(input?.type==='file'){
+      const input=inputs[i]?.querySelector('input')
+      if(group.startsWith('Templates')){
         body=new FormData()
         body.append('asset',file)
-        body.append('preview',input.files[0])
+        body.append('preview',input ? input.files[0] : file)
       }else if(input)params.set('description',input.value.trim())
       const result = await api('files?'+params,{method:'POST',body})
+      const linked = items.find(i=>i.libraryLink && i.name===file.name && i.category===group)
+      if(linked){
+        items.splice(items.indexOf(linked),1)
+        if(linked.size===file.size) Object.assign(result,{title:linked.title,description:linked.description})
+      }
       items.unshift({...result,name:file.name,size:file.size,category:group})
     }
     picker.value=''
@@ -879,11 +1190,26 @@ get('lock').onclick = async () => {
 document.addEventListener('keydown',e=>{
   if(drawer.open || lightbox.open || e.ctrlKey || e.altKey || e.metaKey)return
   if(e.key==='Escape' && !get('library').hidden)home()
-  if(e.key==='/' && !e.target.matches('input')){e.preventDefault(); get('search').click()}
+  if(e.key==='/' && !e.target.matches('input,textarea')){e.preventDefault(); get('search').click()}
 })
+const vaultViews = {
+  '#skills':['Skills'], '#typography':['Typography'], '#sound-fx':['SFX'], '#posters':['Templates','Posters'],
+  '#videos':['Templates','Video'], '#websites':['Templates','Website']
+}
+function openLinkedFolder(){
+  const view = vaultViews[location.hash]
+  if(!view)return false
+  markFolder(document.querySelector('.folder[data-folder="'+view[0]+'"]'))
+  browse(...view)
+  history.replaceState(null,'',location.pathname+location.search)
+  return true
+}
+window.addEventListener('hashchange',openLinkedFolder)
 window.onpageshow = async () => {
   try {
-    items=await api('files')
+    const [catalog] = await Promise.all([loadCatalog(), ...localFonts.map(detectFace)])
+    items = catalog
+    loading=false
     for(const item of items){
       if(!item.motion || document.getElementById('style-'+item.id)) continue
       const style = document.createElement('link')
@@ -892,9 +1218,9 @@ window.onpageshow = async () => {
       style.href = '/stash/motion/'+item.id+'.css'
       document.head.append(style)
     }
-    render()
+    if(!openLinkedFolder()) render()
   }
-  catch {browse('');statusLine.textContent='Could not load files. Refresh to try again.'}
+  catch {loading=false;browse('');statusLine.textContent='Could not load files. Refresh to try again.'}
 }
-window.onpagehide = () => {stopPreview();items=[];get('files').replaceChildren();query.value=''}
+window.onpagehide = () => {stopPreview();loading=true;items=[];get('files').replaceChildren();query.value=''}
 drawWave()

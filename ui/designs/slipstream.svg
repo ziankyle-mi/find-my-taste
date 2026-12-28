@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="750" viewBox="0 0 1200 750" font-family="Arial, sans-serif" font-weight="bold" fill="#f8f8f1">
+  <title>Slipstream — 10K race bib</title>
+  <rect width="1200" height="750" fill="#162bdf"/>
+  <g id="track" transform="translate(118 46) skewX(-28)">
+    <path d="M0 0H32V72H0ZM44 0H76V72H44ZM88 0H120V72H88Z" fill="#caff31"/>
+    <text x="142" y="71" font-size="88" letter-spacing="-5">SLIPSTREAM</text>
+  </g>
+  <text x="1090" y="114" text-anchor="end" fill="#caff31" font-size="89" letter-spacing="-5">10K</text>
+  <rect y="158" width="1200" height="441"/>
+  <text id="bib-number" x="592" y="548" text-anchor="middle" font-size="483" letter-spacing="-12" fill="#090b13">0428</text>
+  <g id="wave">
+    <path fill="#caff31" d="M0 599H515L425 750H0Z"/>
+    <text x="100" y="699" font-size="62" letter-spacing="-2" fill="#090b13">WAVE B</text>
+    <text x="549" y="665" font-size="31" letter-spacing="4">MANILA BAY</text>
+    <text x="549" y="705" font-size="31" letter-spacing="4">RUN CLUB</text>
+    <g transform="translate(923 634) skewX(-24)" stroke="#f8f8f1" stroke-width="8">
+      <path id="bars" d="M0 0V82M13 0V82M39 0V82M63 0V82"/>
+      <use xlink:href="#bars" x="80"/><use xlink:href="#bars" x="160"/>
+      <path stroke-width="3" d="M24 0V82M30 0V82M51 0V82M106 0V82M130 0V82M151 0V82M187 0V82M211 0V82"/>
+    </g>
+  </g>
+  <g fill="#090b13" stroke="#f8f8f1" stroke-width="4">
+    <circle cx="42" cy="42" r="13"/><circle cx="1158" cy="42" r="13"/>
+    <circle cx="42" cy="708" r="13"/><circle cx="1158" cy="708" r="13"/>
+  </g>
+</svg>

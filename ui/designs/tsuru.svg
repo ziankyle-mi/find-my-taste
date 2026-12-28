@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="750" viewBox="0 0 1200 750" font-family="Georgia, serif" fill="#211f1b">
+  <title>Tsuru — roasted green tea wrap</title>
+  <rect width="1200" height="750" fill="#f3eee0"/>
+  <circle cx="818" cy="336" r="258" fill="#c83a23"/>
+  <g id="crane" transform="translate(842 327) rotate(-9) scale(.90)">
+    <path d="M-59 28Q-105-81-226-205Q-80-151 72-7L20 45" fill="#d6cbb2"/>
+    <path d="M-199 53L-81 22Q-27-8 46 8Q127 26 195-24Q219-41 245-31L339-16L244-16Q223-20 206-6Q134 68 23 77Q-51 85-94 60Z" fill="#fffbef"/>
+    <path d="M-86 54L-279 56L-198 46L-91 44ZM-92 64L-293 79L-198 64L-86 57ZM226-23L246-31L339-16L248-16L221-12Z"/>
+    <path d="M-128 37Q-12 3 87 27Q-6-68-47-229Q-77-155-99-80Q-115-15-128 37Z" fill="#fffdf4"/>
+    <path d="M-129 37Q-241 1-334-110L-250-77L-338-146L-230-106L-310-182L-200-135L-279-212L-170-149L-235-239L-146-172L-191-254L-112-190L-137-262L-82-210L-90-270L-47-229Q-140-125-129 37Z"/>
+    <path d="M-118-24Q-75-79-54-158M-106-1Q-54-57-40-116M-89 14Q-43-22-20-79" fill="none" stroke="#ded5bf" stroke-width="4"/>
+    <circle cx="223" cy="-26" r="4"/>
+  </g>
+  <use xlink:href="#crane" transform="translate(274 459) scale(.45)"/>
+  <g id="label">
+    <text x="68" y="105" font-size="24" letter-spacing="8" font-family="Arial,sans-serif">UJI  /  JAPAN</text>
+    <text x="49" y="356" font-size="188" letter-spacing="-12">Tsuru</text>
+    <text x="67" y="432" font-size="46" font-style="italic">Hojicha</text>
+    <path d="M69 586H392" stroke="#211f1b" stroke-width="2"/>
+    <text x="68" y="637" font-family="Arial,sans-serif" font-size="27">Roasted green tea</text>
+    <text x="68" y="683" font-family="Arial,sans-serif" font-size="27">Loose leaf</text>
+    <text x="1131" y="683" text-anchor="end" font-size="35">80 g</text>
+  </g>
+</svg>

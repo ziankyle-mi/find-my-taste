@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Breakline — Surf Film Festival</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="breakline.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><svg viewBox="0 0 80 36" aria-hidden="true"><path d="M0 34Q17 28 31 12T69 5Q43 9 50 23T80 34ZM0 25Q13 22 27 6Q15 15 0 15Z"/></svg>Surf Film Festival</strong>
+      <button id="saved">My schedule (<span id="count">0</span>)</button>
+    </header>
+    <section>
+      <h1>Breakline</h1>
+      <footer>
+        <span>San Juan, La Union</span>
+        <span>14 — 16 May 2027</span>
+        <button id="open">Film program <span aria-hidden="true">↗</span></button>
+      </footer>
+    </section>
+  </main>
+  <dialog aria-labelledby="title">
+    <div class="top"><h2 id="title">Film program</h2><button id="close" aria-label="Close">×</button></div>
+    <div id="films"></div>
+    <button id="switch">My schedule →</button>
+  </dialog>
+</body>
+</html>

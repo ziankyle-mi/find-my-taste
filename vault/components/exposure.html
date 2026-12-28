@@ -1,0 +1,20 @@
+<style>
+  .exposure { display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px 18px; width:min(80%,250px); font:600 15px/1.2 system-ui,sans-serif }
+  .exposure output { font:15px monospace }
+  .exposure i { grid-column:1/-1; height:68px; background:radial-gradient(circle at 63% 50%,#ffd28e 0 26px,transparent 27px),linear-gradient(14deg,#182130 40%,transparent 41%),#626f95 }
+  .exposure input { grid-column:1/-1; width:100%; accent-color:#171612; margin:0; height:44px; cursor:ew-resize }
+</style>
+<div class="exposure">
+  <i aria-hidden="true"></i>Exposure <output>0.0 EV</output>
+  <input type="range" aria-label="Exposure in stops" min="-2" max="2" step="0.1" value="0">
+</div>
+<script>
+  {
+    const [art, level, slider] = document.currentScript.previousElementSibling.children
+    slider.oninput = () => {
+      const stops = slider.valueAsNumber
+      art.style.filter = 'brightness(' + 2 ** stops + ')'
+      level.value = (stops > 0 ? '+' : '') + stops.toFixed(1) + ' EV'
+    }
+  }
+</script>

@@ -1,0 +1,38 @@
+@font-face{font-family:Plex;src:url(../../ui/fonts/ibmplexmono.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:#070635 url(lantern.webp) center bottom/cover no-repeat;color:#fff1c7;font:clamp(14px,1.18vw,24px) Plex,monospace;position:relative}
+header,strong,.actions,.modes{display:flex;align-items:center;justify-content:center}
+header{justify-content:space-between;padding:1.6vh 3vw 0}
+strong{font-weight:400;gap:.62em;font-size:1.18em}
+svg{width:1em;height:1.3em;fill:currentColor}
+button{color:inherit;font:inherit;cursor:pointer;min-width:44px;min-height:44px;background:none;border:0;padding:0 6px;touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffa863;outline-offset:4px}
+#rain:before{display:inline-block;content:"";height:.5em;width:.5em;background:currentColor;margin-right:.7em}
+#rain[aria-pressed=false],.modes [aria-pressed=false]{color:#bebcda}
+#rain:hover,.modes button:hover,#reset:hover,.modes [aria-pressed=true],#rain[aria-pressed=true]{color:#ffb373}
+main{position:absolute;top:max(66px,10svh);width:100%;text-align:center}
+.modes{gap:1.3em}
+[role=timer]{margin:1.3svh auto 2.6svh}
+#time{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#clock{display:block;width:min(44vw,49svh);height:auto;margin:auto;filter:drop-shadow(0 5px #b95955)}
+.actions{gap:12px}
+#start{color:#241837;background:#ffb373;padding:0 1.5em;min-width:8em;box-shadow:0 4px #a74c49}
+#start:hover{background:#ffd29e}
+#start:active{transform:translateY(3px);box-shadow:0 1px #a74c49}
+#reset{display:grid;place-items:center;font-size:1.3em}
+p{background:#080732cc;display:inline-block;padding:.4em}
+p:empty{display:none}
+@media(max-aspect-ratio:5/4){
+  body{background-size:auto 79svh;background-image:linear-gradient(#070635 0%,transparent 22%),url(lantern.webp)}
+  #clock{width:min(76vw,52svh)}
+  main{top:max(64px,14svh)}
+  .modes{gap:2vw}
+}
+@media(max-height:590px){
+  body{min-height:370px}
+  header{padding-top:0}
+  main{top:42px}
+  [role=timer]{margin:4px 0 12px}
+  #clock{width:36svh}
+  .actions{background:#070635ad;width:fit-content;margin:auto}
+}

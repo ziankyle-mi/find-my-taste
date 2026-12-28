@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mise — Pasta al limone</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="mise.js"></script>
+</head>
+<body>
+  <header>
+    <b>Mise.</b>
+    <button id="print">Print recipe <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M5 17H2V8h20v9h-3M6 14h12v7H6zM17 11h2"/></svg></button>
+  </header>
+  <main>
+    <img src="mise.webp" alt="A nest of spaghetti with lemon zest, grated cheese and basil on an ivory plate">
+    <article>
+      <h1>Pasta al <br>limone</h1>
+      <p>Spaghetti, lemon and butter.<br>A bright supper in twenty minutes.</p>
+      <div class="serves">
+        <span>Servings</span>
+        <button id="minus" aria-label="One fewer serving">−</button>
+        <output id="count">2</output>
+        <button id="plus" aria-label="One more serving">+</button>
+      </div>
+      <button id="open">View recipe <span aria-hidden="true">→</span></button>
+    </article>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="bar"><h2 id="heading">Pasta al limone</h2><button id="close" aria-label="Close recipe">×</button></div>
+    <div class="recipe">
+      <section><h3 id="portion"></h3><ul id="ingredients"></ul></section>
+      <section>
+        <h3>Method</h3>
+        <ol>
+          <li>Zest and juice the lemon. Grate the cheese finely and pick the basil leaves.</li>
+          <li>Cook the spaghetti in salted water until just shy of al dente. Reserve a mug of cooking water, then drain.</li>
+          <li>Melt the butter with the zest over low heat. Toss in the spaghetti and a splash of cooking water until glossy.</li>
+          <li>Off the heat, toss in the cheese a little at a time. Add lemon juice to taste. Finish with basil and black pepper.</li>
+        </ol>
+      </section>
+    </div>
+    <button id="cook">Start cooking →</button>
+  </dialog>
+</body>
+</html>

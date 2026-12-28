@@ -1,0 +1,27 @@
+<style>
+  .print-quantity { display:inline-flex; align-items:center; gap:12px; font:600 15px system-ui,sans-serif }
+  .print-quantity button { display:grid; place-items:center; height:44px; width:44px; background:#171612; border:0; color:#fffaf0; font:24px/1 system-ui,sans-serif; cursor:pointer }
+  .print-quantity button:disabled { opacity:.35; cursor:default }
+  .print-quantity output { min-width:76px; text-align:center; font-variant-numeric:tabular-nums }
+</style>
+<div class="print-quantity" role="group" aria-label="Print quantity">
+  <button type="button" aria-label="Remove one print" disabled>−</button>
+  <output>1 print</output>
+  <button type="button" aria-label="Add one print">+</button>
+</div>
+<script>
+  {
+    const group = document.currentScript.previousElementSibling
+    const [minus, count, plus] = group.children
+    let value = 1
+    function update(step) {
+      value = Math.max(1, Math.min(99, value + step))
+      count.value = value + (value === 1 ? ' print' : ' prints')
+      minus.disabled = value === 1
+      plus.disabled = value === 99
+      group.dispatchEvent(new CustomEvent('quantitychange', {detail:value, bubbles:true}))
+    }
+    minus.onclick = () => update(-1)
+    plus.onclick = () => update(1)
+  }
+</script>

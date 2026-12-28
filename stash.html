@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070707">
+  <meta name="theme-color" content="#0b0b0c">
   <title>Aftertaste</title>
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/gallery.css">
   <link rel="stylesheet" href="/stash/desk.css">
   <link rel="stylesheet" href="/stash/specimens.css">
+  <script defer src="/stash/skills.js"></script>
+  <script defer src="/stash/videos.js"></script>
   <script defer src="/stash/desk.js"></script>
 </head>
 <body>
@@ -59,13 +61,11 @@
       </svg>
       <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
     </button>
-    <button class="folder" data-folder="Inspiration">
-      <span>Inspiration</span>
-      <i class="samples" aria-hidden="true">
-        <img src="/thumbs/sea-line.webp" alt="">
-        <img src="/thumbs/redline.webp" alt="">
-        <img src="/thumbs/offset.webp" alt="">
-      </i>
+    <button class="folder" data-folder="Components">
+      <span>Components</span>
+      <svg class="parts" viewBox="0 0 210 68" aria-hidden="true">
+        <circle cx="33" cy="34" r="30"/><path d="M70 64 103 4l33 60Z" fill="currentColor"/><rect x="146" y="4" width="60" height="60"/>
+      </svg>
       <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
     </button>
     <button class="folder" data-folder="Typography">
@@ -99,6 +99,35 @@
         <p id="type-glyphs" class="type-stage-glyphs"></p>
       </section>
     </figure>
+    <figure id="skill-preview" hidden>
+      <aside class="skill-rail" aria-label="Skill summary">
+        <section class="skill-rail-head">
+          <h3 id="skill-name"></h3>
+          <p id="skill-summary" class="skill-tagline"></p>
+        </section>
+        <section class="skill-rail-foot">
+          <strong id="skill-badge"></strong>
+          <code id="skill-path" hidden></code>
+          <p id="skill-setup"></p>
+        </section>
+      </aside>
+      <section class="skill-main" aria-label="Skill prompt and details">
+        <article class="skill-block primary">
+          <h4>Try this prompt</h4>
+          <pre id="skill-prompt" class="skill-prompt"></pre>
+        </article>
+        <section class="skill-two">
+          <article class="skill-block">
+            <h4>When to use it</h4>
+            <p id="skill-when"></p>
+          </article>
+          <article class="skill-block">
+            <h4>Example result</h4>
+            <p id="skill-result"></p>
+          </article>
+        </section>
+      </section>
+    </figure>
     <div class="preview-bar">
       <div id="paging">
         <button id="previous-template" aria-label="Previous item">←</button>
@@ -112,6 +141,9 @@
       <div id="type-controls" hidden>
         <button id="type-case" type="button" aria-pressed="false">Uppercase</button>
         <button id="type-reset" type="button" hidden>Reset text</button>
+      </div>
+      <div id="skill-controls" hidden>
+        <button id="skill-copy" type="button" aria-live="polite">Copy prompt</button>
       </div>
       <a id="preview-download" download>Download</a>
     </div>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Night Clerk</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="night-clerk.js"></script>
+</head>
+<body>
+<main data-floor="2">
+  <h1>Night<br> Clerk</h1>
+  <nav aria-label="Elevator">
+    <button value="3" aria-label="Floor 3, guest room" aria-pressed="false">03</button>
+    <button value="2" aria-label="Floor 2, hallway" aria-pressed="true">02</button>
+    <button value="1" aria-label="Floor 1, reception" aria-pressed="false">01</button>
+  </nav>
+  <button id="sound" aria-pressed="true" aria-label="Sound">
+    <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 7h5l6-5v20l-6-5H2Z"/><path id="waves" d="M17 7q5 5 0 10m4-14q9 9 0 18"/><path id="mute" d="m17 8 8 8m0-8-8 8"/></svg>
+    <span>Sound on</span>
+  </button>
+  <div class="shaft" aria-hidden="true"><div class="car"></div></div>
+  <div class="rooms">
+    <button value="3" aria-label="Inspect the bedside telephone" aria-haspopup="dialog" style="--x:62%;--y:77%"></button>
+    <button value="2" aria-label="Inspect room 202" aria-haspopup="dialog" style="--x:55.6%;--y:20%"></button>
+    <button value="1" aria-label="Inspect the guest register" aria-haspopup="dialog" style="--x:76%;--y:51%"></button>
+    <button id="inspect" aria-haspopup="dialog"><span>+</span>Inspect</button>
+  </div>
+  <dialog aria-labelledby="heading" aria-describedby="story">
+    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    <p id="label"></p>
+    <h2 id="heading"></h2>
+    <p id="story"></p>
+    <button id="next"></button>
+  </dialog>
+</main>
+</body>
+</html>

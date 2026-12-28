@@ -1,0 +1,36 @@
+<style>
+  .contact-sheet { display:flex; gap:5px; width:min(92%,320px); height:142px }
+  .contact-sheet button { flex:1; min-width:0; padding:0; border:0; overflow:hidden; cursor:pointer }
+  .contact-sheet button[aria-pressed=true] { flex:4 }
+  .contact-sheet button:focus-visible { outline:2px solid #111; outline-offset:2px }
+  .contact-sheet svg,.contact-sheet img { height:100%; width:100%; object-fit:cover; display:block }
+  @media (prefers-reduced-motion:no-preference) { .contact-sheet button { transition:flex-grow .32s cubic-bezier(.2,.75,.2,1) } }
+</style>
+<!-- Each landscape can be replaced with an img. -->
+<div class="contact-sheet" role="group" aria-label="Landscapes">
+  <button type="button" aria-label="Dune" aria-pressed="true">
+    <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path fill="#ffbf75" d="M0 0h200v140H0z"/><circle fill="#ff4826" cx="120" cy="59" r="37"/>
+      <path fill="#a3351d" d="M0 57Q132 80 200 134V140H0Z"/><path fill="#2d1418" d="M0 139Q80 83 200 68V140H0Z"/>
+    </svg>
+  </button>
+  <button type="button" aria-label="Pines" aria-pressed="false">
+    <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path fill="#cfdfb4" d="M0 0h200v140H0z"/><path fill="#659473" d="M0 89L51 34 76 59 126 12 200 91V140H0Z"/>
+      <path fill="#163939" d="M0 80L36 48 60 94 95 36 119 92 151 64 200 107V140H0Z"/>
+    </svg>
+  </button>
+  <button type="button" aria-label="Bay" aria-pressed="false">
+    <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path fill="#18348e" d="M0 0h200v140H0z"/><circle fill="#fff4bc" cx="92" cy="50" r="26"/>
+      <path fill="#659cdd" d="M0 79H200V140H0z"/><path stroke="#fff4bc" stroke-width="3" d="M63 86h59m-46 9h28m-22 10h31m-31 10h13"/>
+    </svg>
+  </button>
+</div>
+<script>
+  document.currentScript.previousElementSibling.onclick = function (event) {
+    const selected = event.target.closest('button')
+    if (!selected) return
+    for (const frame of this.children) frame.setAttribute('aria-pressed', frame === selected)
+  }
+</script>

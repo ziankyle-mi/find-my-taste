@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Orbit — Line studies</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="orbit.js"></script>
+</head>
+<body>
+  <main>
+    <section>
+      <h1>Orbit</h1>
+      <div class="fields">
+        <label>Loops <output for="loops">64</output><input type="range" id="loops" min="8" max="120" value="64"></label>
+        <label>Reach <output for="reach">52</output><input type="range" id="reach" min="0" max="90" value="52"></label>
+        <label>Twist <output for="twist">3</output><input type="range" id="twist" min="1" max="12" value="3"></label>
+        <div id="colors" role="group" aria-label="Color pair"></div>
+      </div>
+      <footer><button id="mix">Shuffle</button><button id="reset">Reset</button></footer>
+    </section>
+    <figure>
+      <svg id="print" xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" width="1600" height="1600" role="img" aria-label="Geometric line print"></svg>
+      <button id="save">Save SVG <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v16m-7-7 7 7 7-7M2 22h20"/></svg></button>
+    </figure>
+  </main>
+</body>
+</html>

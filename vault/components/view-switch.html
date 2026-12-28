@@ -1,0 +1,19 @@
+<style>
+  .view-switch { display:inline-flex; border:1px solid; padding:3px; gap:3px }
+  .view-switch button { display:flex; align-items:center; justify-content:center; gap:8px; background:none; border:0; padding:0 13px; min-height:44px; color:inherit; cursor:pointer; font:600 14px system-ui,sans-serif }
+  .view-switch svg { fill:currentColor; width:16px }
+  .view-switch [aria-pressed=true] { background:#191914; color:#fffaf2 }
+  .view-switch button:focus-visible { outline-offset:3px }
+</style>
+<div class="view-switch" role="group" aria-label="Layout">
+  <button type="button" aria-pressed="true" value="grid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>Grid</button>
+  <button type="button" aria-pressed="false" value="list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1h16v3H0zM0 7h16v3H0zM0 13h16v3H0z"/></svg>List</button>
+</div>
+<script>
+  document.currentScript.previousElementSibling.onclick = function (event) {
+    const selected = event.target.closest('button')
+    if (!selected || selected.getAttribute('aria-pressed') === 'true') return
+    for (const button of this.children) button.setAttribute('aria-pressed', button === selected)
+    this.dispatchEvent(new CustomEvent('viewchange', {bubbles:true, detail:selected.value}))
+  }
+</script>

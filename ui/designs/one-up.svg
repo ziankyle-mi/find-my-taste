@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="750" viewBox="0 0 1200 750" fill="#211846" font-family="monospace" font-weight="bold">
+  <title>One Up — arcade player card</title>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#8c77cd" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="#bda9fb"/>
+  <rect x="42" y="42" width="1116" height="666" fill="url(#grid)" stroke="#211846" stroke-width="9"/>
+  <path d="M42 42H1158V144H42ZM42 552H1158V708H42Z"/>
+  <g fill="#fff9e6" font-size="36" letter-spacing="3">
+    <text x="78" y="104">ONE UP ARCADE</text>
+    <text x="1123" y="104" text-anchor="end">PLAYER CARD</text>
+  </g>
+  <g id="bat" transform="translate(78 206) scale(14)">
+    <path d="M0 0H3V1H6V3H8V5H10V3H12V5H16V3H18V5H20V3H22V1H25V0H28V5H27V9H26V13H23V12H20V16H18V18H16V19H12V18H10V16H8V12H5V13H2V9H1V5H0Z"/>
+    <path d="M2 2H4V3H6V5H8V10H6V9H3V6H2ZM26 2H24V3H22V5H20V10H22V9H25V6H26Z" fill="#f49154"/>
+    <path d="M10 8H13V12H10ZM15 8H18V12H15ZM12 14H16V15H15V16H13V15H12Z" fill="#fff7de"/>
+    <path d="M12 9H13V11H12ZM17 9H18V11H17Z"/>
+  </g>
+  <g transform="translate(535 238)">
+    <text font-size="33" letter-spacing="2">P1 / LEVEL 08</text>
+    <text x="-8" y="145" font-size="148" letter-spacing="-9">KYLE</text>
+    <g fill="#f24b25" transform="translate(0 200) scale(8)">
+      <path id="heart" d="M0 1H1V0H4V1H5V2H6V1H7V0H10V1H11V5H10V6H9V7H8V8H7V9H6V10H5V9H4V8H3V7H2V6H1V5H0Z"/>
+      <use xlink:href="#heart" x="14"/><use xlink:href="#heart" x="28"/>
+    </g>
+  </g>
+  <path id="spark" fill="#fffbe7" d="M997 252V231H1018V210H1039V231H1060V252H1039V273H1018V252Z"/>
+  <use xlink:href="#spark" transform="translate(502 352) scale(.55)"/>
+  <g fill="#fff9e6" font-size="31" letter-spacing="2">
+    <text x="78" y="644">HIGH SCORE</text>
+    <text x="1121" y="659" text-anchor="end" font-size="84" fill="#ffc867" letter-spacing="7">082450</text>
+  </g>
+</svg>

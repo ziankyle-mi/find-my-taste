@@ -1,4 +1,5 @@
 """Trusted, read-only Vault assets. Keep them separate from personal uploads."""
+import json
 import wave
 from array import array
 from pathlib import Path
@@ -10,7 +11,20 @@ from templates import gallery
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TEMPLATES = ROOT / 'templates'
+WEB = ROOT / 'ui' / 'websites'
+LIVE_SITES = json.loads((WEB / 'index.json').read_text(encoding='utf-8'))
 SITES = {
+    **LIVE_SITES,
+    'mise': ('Mise', 'Scale a lemon pasta recipe to the table and cook it one step at a time.', 'instrumentserif archivo', ''),
+    'breakline': ('Breakline', 'Build a personal screening schedule at a coastal surf film festival.', 'barlowcondensed archivo ibmplexmono', ''),
+    'lantern': ('Lantern', 'Set a focus timer above a pixel-art corner shop with optional rain sounds.', 'ibmplexmono', ''),
+    'orbit': ('Orbit', 'Draw geometric prints with three sliders and save the result as an editable SVG.', 'archivoblack spacegrotesk', ''),
+    'kitefall': ('Kitefall', 'Pick a game from seven illustrated boxes and save a Play Later list.', 'barlowcondensed archivoblack ibmplexmono', ''),
+    'niwa': ('Niwa', 'Choose a bonsai, save favorites and compare two trees side by side.', 'instrumentserif archivo', ''),
+    'flyway': ('Flyway', 'Browse 18 wallpapers along a curved strip and download desktop or phone editions.',
+               'archivoblack archivo', 'landing last-light sea-line first-snow still-point undertow understory '
+               'offset aphelion still-noon cantilever capillary night-before-the-exam artists-luncheon '
+               'blue-room summer-evening last-watch'),
     'eclipse': ('Eclipse', 'Slow down in a dusk reading room with switchable twilight scenes.', 'manrope spacegrotesk', 'aphelion last-light'),
     'monolith': ('Monolith', 'Step through brutalist spatial studies along a live elevation scale.', 'barlowcondensed archivo ibmplexmono', 'landing cantilever still-point'),
     'corso': ('Corso', 'Browse a Swiss poster exhibition where tangent circles open the archive.', 'barlowcondensed ibmplexmono', 'still-noon redline cantilever landing offset last-watch'),
@@ -22,19 +36,30 @@ SITES = {
     'carbon-copy': ('Carbon Copy', 'Layer type into a two-tone poster and save a PNG.', 'archivoblack ibmplexmono', ''),
     'open-channel': ('Open Channel', 'Loop rain on glass or listen to your own audio.', 'instrumentserif ibmplexmono', 'understory'),
     'white-canvas': ('White Canvas', 'Arrange and inspect objects on a movable board.', '', ''),
-    'gallery': ('Find My Taste', 'Browse desktop and phone wallpapers in a full-screen gallery.', '', ''),
+    'gallery': ('Find My Taste', 'Browse 21 desktop and phone wallpapers in a full-screen gallery.', '', ''),
 }
+DESIGN_DIR = ROOT/'ui'/'designs'
+DESIGNS = json.loads((DESIGN_DIR/'index.json').read_text(encoding='utf-8'))
+PRINT_DIR = ROOT/'ui'/'posters'/'prints'
+PRINTS = json.loads((PRINT_DIR/'index.json').read_text(encoding='utf-8'))
+POSTERS = {
+    'who-gets-shade': ('Who Gets Shade?', 'Commuters share a sliver of shade in the midday heat.'),
+    'huling-biyahe': ('Huling Biyahe', 'A rainy ride home in the last jeepney.'),
+    'dagat': ('Dagat', 'One red fish swims against a school of silver sardines.'),
+    'sipa': ('Sipa', 'A street game caught at the height of a kick.'),
+}
+SFX_GROUPS = ('Clicks & Taps', 'Toggles & Sliders', 'Panels & Motion', 'Feedback & Alerts', 'Ambience')
 SOUNDS = {
-    'Vault latch': 'A small catch and a weighted close for locking a workspace.',
-    'File tucked': 'Paper on a soft surface when a dropped file lands.',
-    'Copy proof': 'Two close taps for a successful copy or export.',
-    'Dial tooth': 'A short tick for a zoom increment or scrubber notch.',
-    'Switch down': 'A dry switch for changing viewing modes.',
-    'Print slide': 'The edge of a card slipping off the stack.',
-    'Fan out': 'A handful of cards spreading into a contact sheet.',
-    'Wood stop': 'A low knock at the end of a drag.',
-    'Glass mark': 'A light accent for placing a marker.',
-    'Rain on glass': 'A seamless window rain loop for a quiet reading view.',
+    'Glass mark': ('Clicks & Taps', 'A light accent for placing a pin, marker, or bookmark.'),
+    'Switch down': ('Toggles & Sliders', 'A dry switch for changing viewing modes.'),
+    'Dial tooth': ('Toggles & Sliders', 'A short tick for a zoom increment or scrubber notch.'),
+    'Vault latch': ('Toggles & Sliders', 'A small catch and a weighted close for locking a workspace.'),
+    'File tucked': ('Panels & Motion', 'Paper on a soft surface when a dropped file lands.'),
+    'Print slide': ('Panels & Motion', 'The edge of a card slipping off the stack.'),
+    'Fan out': ('Panels & Motion', 'A handful of cards spreading into a contact sheet.'),
+    'Wood stop': ('Panels & Motion', 'A low knock at the end of a drag or scroll boundary.'),
+    'Copy proof': ('Feedback & Alerts', 'Two close taps for a successful copy or export.'),
+    'Rain on glass': ('Ambience', 'A seamless window rain loop for a quiet reading view.'),
 }
 MOTION = {
     'typewriter-loop': ('Glitch & Text', 'Type, pause, backspace, and cycle phrases with a blinking caret.'),
@@ -59,19 +84,31 @@ MOTION = {
     'blink': ('Loops', 'Dim and brighten a recording indicator.'),
     'pulse': ('Loops', 'Mark an active drop target.'),
 }
-REFERENCES = {'radio-garden':'Websites', 'hiroshige':'Images', 'title-grid':'Video',
-              'atkins':'Images', 'hoverstates':'Websites'}
+COMPONENTS = {
+    'Logos': ('afterimage', 'press', 'meridian', 'pinwheel', 'folio', 'overpass'),
+    'SVG icons': ('crop-frame', 'focus-point', 'bezier', 'split-view', 'type-scale', 'layers',
+                  'film-strip', 'waveform', 'eyedropper', 'grid-snap', 'keyframe', 'export-frame'),
+    'Navigation': ('section-index', 'page-stepper', 'view-switch'),
+    'Type effects': ('type-shift', 'ink-sweep'),
+    'Galleries': ('print-stack', 'contact-sheet'),
+    'Sliders': ('before-after', 'number-scrub', 'exposure'),
+    'Loading': ('shutter', 'orbit-loader'),
+    'Buttons': ('save-mark', 'ink-toggle', 'stamp', 'quantity'),
+    'Cursors': ('viewfinder', 'spotlight'),
+}
 
 
 def export_site(slug, target):
     if slug == 'gallery':
         return gallery.export(target)
-    folder = TEMPLATES / slug
+    folder = WEB / slug if slug in LIVE_SITES else TEMPLATES / slug
     _, _, fonts, images = SITES[slug]
     with ZipFile(target, 'w', ZIP_DEFLATED) as out:
         for source in sorted(folder.iterdir()):
             if source.suffix in ('.html', '.css', '.js', '.md'):
                 text = source.read_text()
+                if slug in LIVE_SITES:
+                    text = text.replace('../../fonts/', 'fonts/').replace('../../paper.webp', 'paper.webp')
                 for prefix in ('../../ui/', '../../site/', '../../vault/'):
                     text = text.replace(prefix, '')
                 out.writestr(source.name, text)
@@ -81,12 +118,14 @@ def export_site(slug, target):
             for ext in ('woff2', 'txt'):
                 name = f'fonts/{font}.{ext}'
                 out.write(ROOT/'ui'/name, name)
+        variants = ('art', 'phone', 'thumbs') if slug == 'flyway' else ('art',)
         for image in images.split():
-            name = f'art/{image}.webp'
-            out.write(ROOT/'site'/name, name)
-        if slug == 'open-channel':
+            for variant in variants:
+                name = f'{variant}/{image}.webp'
+                out.write(ROOT/'site'/name, name)
+        if slug in ('open-channel', 'lantern'):
             out.write(HERE/'sfx/Rain on glass.wav', 'sfx/Rain on glass.wav')
-        if slug == 'corso':
+        if slug in ('corso', 'stride'):
             out.write(ROOT/'ui/paper.webp', 'paper.webp')
 
 
@@ -116,11 +155,36 @@ def assets():
         path = Path(_archives.name) / (title + '.zip')
         export_site(slug, path)
         add(slug, path, 'Templates/Website', note, preview='image/webp')
-    for title, note in SOUNDS.items():
+    for slug, (title, note) in DESIGNS.items():
+        path = DESIGN_DIR/(slug + '.svg')
+        add(slug, path, 'Templates/Design', note, title=title, preview='image/svg+xml')
+    for poster in PRINTS:
+        add(poster['id'], PRINT_DIR/poster['name'], 'Templates/Posters', poster['description'],
+            title=poster['title'], preview='image/png')
+    for slug, (title, note) in POSTERS.items():
+        path = TEMPLATES/'posters'/(slug.title() + '.png')
+        add(slug, path, 'Templates/Posters', note, title=title, preview='image/png')
+    # Optional originals dropped into the local poster folders.
+    poster_dir = ROOT/'ui'/'posters'
+    poster_index = poster_dir/'index.json'
+    poster_meta = {}
+    if poster_index.is_file():
+        for entry in json.loads(poster_index.read_text(encoding='utf-8')):
+            poster_meta[entry['name']] = entry
+            path = poster_dir/entry['name']
+            if entry.get('preview') == 'image/webp' and path.is_file() and not path.is_symlink():
+                add('poster-'+path.stem, path, 'Templates/Posters', entry.get('description', ''),
+                    title=entry.get('title', path.stem), preview='image/webp')
+    for path in sorted((TEMPLATES/'posters').glob('*.webp')):
+        if path.is_file() and not path.is_symlink() and 'poster-'+path.stem not in items:
+            info = poster_meta.get(path.name, {})
+            add('poster-'+path.stem, path, 'Templates/Posters', info.get('description', ''),
+                title=info.get('title', path.stem), preview='image/webp')
+    for title, (group, note) in SOUNDS.items():
         slug = title.lower().replace(' ', '-')
         origin = 'Custom mix' if title in ('Vault latch', 'File tucked', 'Copy proof') else 'CC0'
         path = HERE/'sfx'/(title+'.wav')
-        add(slug, path, 'SFX', note, sound=origin, **waveform(path))
+        add(slug, path, 'SFX/'+group, note, sound=origin, **waveform(path))
     for slug, (group, note) in MOTION.items():
         if slug in ('folder-lift', 'crop-open', 'print-land'):
             origin = 'Original'
@@ -135,11 +199,11 @@ def assets():
         else:
             origin = 'Open Props'
         add(slug, ROOT/'ui/motion'/(slug+'.css'), 'Animations/'+group, note, motion=origin)
-    add('portfolio-menu', HERE/'inspiration/Portfolio menu.png', 'Inspiration/Images',
-        'A keyboard-driven portfolio. Study how the selected line changes weight against the portrait.',
-        title='Portfolio menu', preview='image/png')
-    for slug, group in REFERENCES.items():
-        path = HERE/'inspiration'/(slug+'.md')
-        title, note, link = path.read_text().strip().split('\n\n')
-        add(slug, path, 'Inspiration/'+group, note, title=title[2:], url=link.split('](')[1][:-1])
+    # Only these bundled files get executable previews. Uploads stay downloads.
+    for group, slugs in COMPONENTS.items():
+        extension = '.svg' if group in ('Logos', 'SVG icons') else '.html'
+        for slug in slugs:
+            path = HERE/'components'/(slug + extension)
+            add('component-'+slug, path, 'Components/'+group, '',
+                title=slug.replace('-', ' ').capitalize(), component=path.read_text())
     return items

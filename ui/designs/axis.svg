@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="750" viewBox="0 0 1200 750" fill="#ededeb" font-family="Arial, sans-serif">
+  <title>Axis — motion studio calling card</title>
+  <rect width="1200" height="750" fill="#121314"/>
+  <g id="coil" transform="translate(837 329) rotate(-36) scale(.93 .59)" fill="none" stroke="#e8e8e6" stroke-width="3.2">
+    <ellipse id="loop" cx="231" rx="120" ry="187" transform="rotate(25 231 0)"/>
+    <g id="arc">
+      <use xlink:href="#loop"/>
+      <use xlink:href="#loop" transform="rotate(4)"/>
+      <use xlink:href="#loop" transform="rotate(8)"/>
+      <use xlink:href="#loop" transform="rotate(12)"/>
+      <use xlink:href="#loop" transform="rotate(16)"/>
+    </g>
+    <g id="sector">
+      <use xlink:href="#arc"/>
+      <use xlink:href="#arc" transform="rotate(20)"/>
+      <use xlink:href="#arc" transform="rotate(40)"/>
+    </g>
+    <use xlink:href="#sector"/>
+    <use xlink:href="#sector" transform="rotate(60)"/>
+    <use xlink:href="#sector" transform="rotate(120)"/>
+    <use xlink:href="#sector" transform="rotate(180)"/>
+    <use xlink:href="#sector" transform="rotate(240)"/>
+    <use xlink:href="#sector" transform="rotate(300)"/>
+  </g>
+  <g id="wordmark" fill="#c6fb50">
+    <text x="39" y="228" font-size="244" font-weight="bold" letter-spacing="-17">Axis</text>
+    <g transform="translate(516 81)" fill="none" stroke="#c6fb50" stroke-width="7">
+      <circle r="30"/><path d="M-17 0H17M0-17V17"/>
+    </g>
+  </g>
+  <g font-size="43" letter-spacing="-1.5">
+    <text x="54" y="505">Motion design</text>
+    <text x="54" y="555">Art direction</text>
+  </g>
+  <path stroke="#9a9c9d" stroke-width="2" d="M55 627H1145"/>
+  <g font-size="29" font-family="monospace">
+    <text x="55" y="697">studio@axis.example</text>
+    <text x="1145" y="697" text-anchor="end">MANILA, PH</text>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="750" viewBox="0 0 1200 750" font-family="Arial, sans-serif" font-weight="bold" fill="#a82a15">
+  <title>Kanto Coffee — stamp card</title>
+  <rect width="1200" height="750" fill="#ffefcd"/>
+  <g id="walking-cup" transform="translate(100 163) rotate(-9 150 170)" stroke="#a82a15" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M77 39C22-8 129-20 77-78M147 39C92-8 199-20 147-78M217 39C162-8 269-20 217-78"/>
+    <path d="M253 120C382 28 407 250 246 211"/>
+    <path d="M14 93H285Q276 270 150 270T14 93Z" fill="#ffefcd"/>
+    <path d="M158 152V173M224 152V173M160 202Q195 237 225 199" stroke-width="14"/>
+    <path d="M177 271L213 356M122 271L73 340 25 320" stroke-width="26"/>
+    <path fill="#a82a15" d="M190 340L230 333Q297 307 303 372H195ZM42 307L14 348Q-48 332-1 247Q41 238 42 307Z"/>
+    <path d="M-60 140H-15M-36 188H6M-15 231H35" stroke-width="11"/>
+  </g>
+  <g id="shop">
+    <text x="526" y="121" font-size="29" letter-spacing="6">MALABON CITY</text>
+    <text x="503" y="301" font-family="Georgia,serif" font-size="191" letter-spacing="-9">Kanto</text>
+    <text x="520" y="404" font-size="94" letter-spacing="10">COFFEE</text>
+    <text x="524" y="488" font-size="35" font-weight="normal">Your eighth cup is on us.</text>
+  </g>
+  <g id="stamps" transform="translate(128 632)">
+    <circle id="stamp" r="56" stroke="#a82a15" stroke-width="4" fill="none"/>
+    <use xlink:href="#stamp" x="135"/><use xlink:href="#stamp" x="270"/><use xlink:href="#stamp" x="405"/>
+    <use xlink:href="#stamp" x="540"/><use xlink:href="#stamp" x="675"/><use xlink:href="#stamp" x="810"/>
+    <circle cx="945" r="56"/>
+    <text x="945" y="10" font-size="28" text-anchor="middle" fill="#ffefcd" transform="rotate(-11 945 0)">FREE</text>
+  </g>
+</svg>

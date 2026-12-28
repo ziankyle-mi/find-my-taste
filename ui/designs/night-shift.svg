@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="540" viewBox="0 0 1800 540" font-family="Arial,sans-serif" font-weight="bold" fill="#171119">
+  <title>Night Shift — admission ticket</title>
+  <rect width="1800" height="540" fill="#ff91c7"/>
+  <g id="iris" transform="translate(261 270)" fill="none" stroke="#171119" stroke-width="8">
+    <ellipse id="ring" rx="224" ry="79"/>
+    <g id="turn">
+      <use xlink:href="#ring" transform="rotate(10)"/><use xlink:href="#ring" transform="rotate(20)"/>
+      <use xlink:href="#ring" transform="rotate(30)"/><use xlink:href="#ring" transform="rotate(40)"/>
+    </g>
+    <use xlink:href="#turn" transform="rotate(40)"/><use xlink:href="#turn" transform="rotate(80)"/>
+    <use xlink:href="#turn" transform="rotate(120)"/><use xlink:href="#ring" transform="rotate(170)"/>
+    <circle r="38" fill="#171119"/>
+  </g>
+  <g id="event" transform="translate(530 0)">
+    <text y="93" font-size="38" letter-spacing="4">WAREHOUSE 08</text>
+    <text x="852" y="93" font-size="38" letter-spacing="4" text-anchor="end">MANILA</text>
+    <path d="M0 130H852M0 398H852" stroke="#171119" stroke-width="5"/>
+    <text x="-12" y="322" font-size="176" letter-spacing="-8">Night Shift</text>
+    <text y="477" font-size="45" letter-spacing="1">SAT 18 JUL</text>
+    <text x="852" y="477" font-size="45" text-anchor="end">22:00 — 04:00</text>
+  </g>
+  <g id="stub" transform="translate(1440)">
+    <path d="M0 0V540" stroke="#171119" stroke-width="5" stroke-dasharray="14 11"/>
+    <text x="182" y="92" font-size="39" letter-spacing="3" text-anchor="middle">ADMIT 1</text>
+    <g transform="translate(62 142)" stroke="#171119">
+      <path id="barcode" stroke-width="10" d="M0 0V235M25 0V235M43 0V235M58 0V235"/>
+      <use xlink:href="#barcode" x="82"/><use xlink:href="#barcode" x="166"/>
+      <path stroke-width="4" d="M11 0V235M34 0V235M67 0V235M74 0V235M96 0V235M116 0V235M148 0V235M154 0V235M181 0V235M199 0V235M236 0V235"/>
+    </g>
+    <text x="182" y="476" font-size="44" letter-spacing="5" text-anchor="middle" font-family="monospace">008124</text>
+  </g>
+</svg>

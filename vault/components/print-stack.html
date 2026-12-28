@@ -1,0 +1,19 @@
+<style>
+  .print-stack { position:relative; display:block; padding:0; width:156px; height:106px; background:none; border:0; cursor:pointer }
+  .print-stack > * { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; box-sizing:border-box; border:4px solid #faf6ea; box-shadow:0 2px 5px #0003 }
+  .print-stack > :first-child { transform:translateX(-14%) rotate(-11deg) }
+  .print-stack > :nth-child(2) { transform:translateX(15%) rotate(8deg) }
+  .print-stack > :last-child { transform:rotate(-2deg) }
+  @media (prefers-reduced-motion:no-preference) { .print-stack > * { transition:transform .22s ease-out } }
+</style>
+<!-- Replace the three spans with your own images. -->
+<button type="button" class="print-stack" aria-label="Next print">
+  <span style="background:repeating-linear-gradient(135deg,#181921 0 8px,#f2c840 8px 16px)"></span>
+  <span style="background:radial-gradient(circle at 35% 60%,#fff3ce 25%,transparent 26%),#163fb2"></span>
+  <span style="background:radial-gradient(circle at 60% 42%,#f34a27 0 28%,transparent 29%),linear-gradient(25deg,#24201f 38%,#f6eace 38.5%)"></span>
+</button>
+<script>
+  document.currentScript.previousElementSibling.onclick = function () {
+    this.prepend(this.lastElementChild)
+  }
+</script>

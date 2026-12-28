@@ -1,0 +1,35 @@
+@font-face{font-family:Black;src:url(../../ui/fonts/archivoblack.woff2);font-display:swap}
+@font-face{font-family:Space;src:url(../../ui/fonts/spacegrotesk.woff2);font-display:swap}
+*{box-sizing:border-box}
+body,figure,h1{margin:0}
+body{background:#f5f3ea;color:#141419;font:clamp(16px,1.52vw,30px)/1.2 Space,sans-serif}
+main{display:grid;grid-template-columns:31% 1fr;min-height:100vh;min-height:100svh}
+section,footer,#colors,label{display:flex;justify-content:space-between;align-items:center}
+section{flex-direction:column;align-items:stretch;padding:3.1vw;gap:2em}
+h1{font:normal 9vw/.88 Black,sans-serif;letter-spacing:-.09em;margin-left:-.062em}
+label{flex-wrap:wrap;border-top:1px solid;padding-top:.52em;gap:.25em;margin-bottom:1em}
+input{width:100%;height:32px;margin:0;appearance:none;cursor:ew-resize;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+input::-webkit-slider-thumb{appearance:none;width:13px;height:26px;background:#17171b}
+input::-moz-range-thumb{width:13px;height:26px;background:#17171b;border:none;border-radius:0}
+output{font-variant-numeric:tabular-nums}
+button{background:none;cursor:pointer;font:inherit;color:inherit;border:none;padding:0;min-height:44px}
+button:hover{text-decoration:underline;text-underline-offset:.2em}
+#colors{justify-content:start;gap:.4em}
+#colors button{width:clamp(40px,4.2vw,80px);aspect-ratio:1;min-height:40px;border-radius:50%;border:4px solid #f5f3ea}
+#colors [aria-pressed=true]{outline:2px solid}
+#reset{opacity:.65}
+figure{position:relative;display:grid;place-items:center;background:var(--sheet,#c4b4fd);color:var(--ink,#191949)}
+#print{width:min(100%,94svh);height:auto;display:block}
+#save{display:flex;align-items:center;gap:.48em;position:absolute;right:3vw;top:2vw}
+#save svg{width:1em;stroke:currentColor;stroke-width:2;fill:none}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+  main{grid-template-columns:100%;grid-template-rows:auto auto}
+  section{display:contents}
+  figure{grid-row:1;min-height:48svh;padding-top:54px}
+  h1{position:absolute;top:16px;left:5%;z-index:1;font-size:42px;color:var(--ink)}
+  #save{top:14px;right:5%}
+  #print{width:min(100%,50svh)}
+  .fields{padding:24px 5% 0}
+  label{margin-bottom:6px;gap:0}
+  footer{padding:0 5% 14px}
+}

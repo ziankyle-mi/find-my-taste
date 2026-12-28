@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lantern — Night study timer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lantern.js"></script>
+</head>
+<body>
+  <header>
+    <strong><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M3 0h6v2h2v2h1v8h-2v2H7v2H5v-2H2v-2H0V4h1V2h2z" fill="#ff944d"/><path d="M3 4h6v7H3z" fill="#ffe4a4"/></svg> Lantern</strong>
+    <button id="rain" aria-pressed="false" aria-label="Rain sound">Rain off</button>
+  </header>
+  <main>
+    <div class="modes" role="group" aria-label="Timer duration">
+      <button data-min="25" aria-pressed="true">Focus</button>
+      <button data-min="5" aria-pressed="false">Break</button>
+      <button data-min="15" aria-pressed="false">Long break</button>
+    </div>
+    <div role="timer"><svg id="clock" viewBox="0 0 26 7" aria-hidden="true" shape-rendering="crispEdges"></svg><span id="time">25:00</span></div>
+    <div class="actions">
+      <button id="start">Start</button>
+      <button id="reset" aria-label="Reset timer" title="Reset timer"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1v6h6V5H6a6 6 0 1 1-2 6H2A8 8 0 1 0 5 3V1Z"/></svg></button>
+    </div>
+    <p role="status"></p>
+  </main>
+  <audio loop preload="none" src="../../vault/sfx/Rain on glass.wav"></audio>
+</body>
+</html>

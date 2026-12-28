@@ -1,0 +1,18 @@
+<style>
+  .wipe-pair { --cut:44%; position:relative; width:min(86%,310px); height:132px; overflow:hidden; isolation:isolate }
+  .wipe-pair > span { position:absolute; inset:0; background:repeating-radial-gradient(circle at 28% 120%,#181818 0 10px,#f0eee8 11px 22px) }
+  .wipe-pair > span + span { background:repeating-radial-gradient(circle at 28% 120%,#264aaa 0 10px,#edb497 11px 22px); clip-path:inset(0 0 0 var(--cut)) }
+  .wipe-pair::after { content:""; position:absolute; left:var(--cut); top:0; height:100%; border-left:2px solid white; box-shadow:0 0 3px #0009; pointer-events:none }
+  .wipe-pair input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize }
+  .wipe-pair:focus-within { outline:2px solid currentColor; outline-offset:4px }
+</style>
+<!-- Set background-image on each span to compare two photos. -->
+<div class="wipe-pair">
+  <span></span><span></span>
+  <input type="range" value="44" aria-label="Compare before and after">
+</div>
+<script>
+  document.currentScript.previousElementSibling.oninput = function (event) {
+    this.style.setProperty('--cut',event.target.value+'%')
+  }
+</script>

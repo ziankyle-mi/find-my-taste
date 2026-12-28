@@ -1,0 +1,70 @@
+@font-face{font-family:Mono;src:url(../../fonts/ibmplexmono.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#f1dec0;--amber:#ffa02e}
+body{margin:0;background:#050404;color:var(--cream);font:clamp(13px,1vw,22px)/1.5 Mono,monospace}
+button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+main{height:100vh;height:100dvh;min-height:340px;position:relative;isolation:isolate;overflow:hidden;--rail:12%;--wall:25.87%}
+main::before{content:"";position:absolute;inset:0;background:url(hotel.webp) center/100% 100%;z-index:-1}
+h1{margin:0;position:absolute;width:var(--rail);text-align:center;top:5%;font:bold min(3.25vw,5.5vh)/.77 'Times New Roman',serif;letter-spacing:-.075em}
+nav{position:absolute;top:15%;bottom:14%;width:var(--rail);display:grid;grid-template-rows:repeat(3,1fr);justify-items:center}
+nav button{position:relative;width:75%;color:#c8b393;font-size:clamp(18px,2vw,44px);letter-spacing:.07em}
+nav button::before,nav button::after{content:"";width:1px;background:#745f45;position:absolute;left:50%;height:calc(50% - .85em)}
+nav button::before{top:0}
+nav button::after{bottom:0}
+nav button:last-child::after{display:none}
+nav button[aria-pressed=true]{color:var(--amber);background:linear-gradient(currentColor,currentColor) right 2% center / 20% 2px no-repeat}
+#sound{position:absolute;bottom:4.5%;width:var(--rail);display:flex;justify-content:center;align-items:center;gap:1em;white-space:nowrap;font-size:clamp(11px,.96vw,22px)}
+#sound svg{width:1.6em;stroke:currentColor;stroke-linejoin:round;fill:none;stroke-width:1.3}
+#sound[aria-pressed=true] #mute,#sound[aria-pressed=false] #waves{display:none}
+.shaft{position:absolute;left:16.77%;width:7.57%;inset-block:0;overflow:hidden}
+.car{position:absolute;inset:38.91% 0 auto;height:24.9%;background:url(lift.webp) 18.14% 51.81%/1321.67% 401.62% no-repeat;transition:transform .85s cubic-bezier(.66,.03,.26,1)}
+[data-floor="3"] .car{transform:translateY(-134%)}
+[data-floor="1"] .car{transform:translateY(134%)}
+.rooms{position:absolute;inset:0 0 0 var(--wall);display:grid;grid-template-rows:repeat(3,1fr)}
+.rooms>button[value]{position:relative}
+#inspect{position:absolute;left:var(--x);top:var(--y);transform:translate(-22px,-50%);display:flex;align-items:center;gap:3.75vw;font:600 clamp(15px,1.45vw,30px) 'Times New Roman',serif;text-shadow:0 1px 4px #200a00;color:#fff1ce;padding-right:8px}
+#inspect span{display:grid;place-items:center;width:clamp(26px,2vw,42px);aspect-ratio:1;border:2px solid;border-radius:50%;background:#1d11077d;font:400 1.05em/1 Arial,sans-serif;position:relative;margin-left:calc(22px - clamp(13px,1vw,21px))}
+#inspect span::after{content:"";position:absolute;left:100%;width:2.3vw;height:1px;background:currentColor;transform-origin:left;transform:rotate(-45deg)}
+#inspect:focus-visible{outline-offset:4px}
+@media(hover:hover){
+  nav button:hover,#sound:hover,#inspect:hover,#next:hover{color:var(--amber)}
+  .rooms>button[value]:hover{box-shadow:inset 0 0 70px #ffc75d12}
+}
+dialog{width:min(92vw,490px);max-height:90dvh;border:0;padding:clamp(22px,4vw,45px);background:#f1e4ca;color:#28190f;box-shadow:0 18px 80px #0009;font-size:14px}
+dialog::backdrop{background:#08040099}
+dialog form button{position:absolute;right:8px;top:6px;width:44px;font-size:25px}
+dialog p{margin:0}
+#label{text-transform:uppercase;font-size:12px;letter-spacing:.12em;color:#77421b}
+h2{font:normal clamp(35px,4vw,54px)/1 'Times New Roman',serif;letter-spacing:-.05em;margin:.6em 0 .35em}
+#story{font:20px/1.45 Georgia,serif}
+#next{border-top:1px solid #422a1970;text-align:left;width:100%;margin-top:2em;padding-top:.8em;color:#753200}
+#next:hover{color:#ab3200}
+@media(max-aspect-ratio:6/5){
+  main{--rail:14%;--wall:26%;--cap:clamp(68px,10dvh,100px);padding-top:var(--cap);min-height:480px}
+  main::before{display:none}
+  h1{top:0;left:5%;height:var(--cap);width:auto;display:flex;align-items:center;gap:.19em;font-size:clamp(32px,7vw,48px)}
+  h1 br{display:none}
+
+  #sound{top:0;right:5%;width:auto;height:var(--cap);font-size:13px}
+  nav,.rooms,.shaft{top:var(--cap);bottom:0}
+  nav button{width:100%;font-size:clamp(16px,3.5vw,24px)}
+  nav button[aria-pressed=true]{background-size:10% 2px}
+  nav button:last-child::after{display:block}
+  .shaft{left:var(--rail);width:12%;background:url(hotel.webp) 17.8% center/1180% 100%}
+  .car{height:auto;aspect-ratio:120/247;top:50%;transform:translateY(-50%);transition-property:top;max-height:30%}
+  [data-floor="3"] .car{top:16.67%;transform:translateY(-50%)}
+  [data-floor="1"] .car{top:83.33%;transform:translateY(-50%)}
+  .rooms>button[value]{background-image:url(hotel.webp);background-size:max(135%,calc((100dvh - var(--cap))*1.6)) 300%;background-position:var(--focus) var(--row)}
+  .rooms [value="3"]{--focus:73%;--row:0%}
+  .rooms [value="2"]{--focus:64%;--row:50%}
+  .rooms [value="1"]{--focus:80%;--row:100%}
+  #inspect{left:48%;gap:12px}
+  #inspect span::after{width:10px;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.car{transition:none}}
+@media(min-aspect-ratio:1201/1000){
+  #inspect{padding-bottom:3.28vw}
+  #inspect span{transform:translateY(1.64vw)}
+  #inspect span::before{content:"";position:absolute;left:calc(100% + 1.6vw);top:calc(50% - 1.64vw);height:1px;width:1.9vw;background:currentColor}
+}
