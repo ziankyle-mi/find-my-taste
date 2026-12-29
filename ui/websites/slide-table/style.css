@@ -1,0 +1,552 @@
+@font-face {
+  font-family: "Inter";
+  src: url(inter.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --lum: 0.96;
+  --accent: #d94e34;
+  --desk: #0d0d0f;
+  --table-ink: #161618;
+  --table-faint: rgba(22, 22, 24, 0.28);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background:
+    radial-gradient(1200px 700px at 50% 45%, #1c1d21 0%, #0d0d0f 75%);
+  color: var(--table-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* Studio Desk Padding around the Physical Light Pad */
+.desk-stage {
+  height: 100vh;
+  width: 100vw;
+  padding: 16px 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CNC-Machined Anodized Aluminum Light-Pad Chassis */
+.hardware-chassis {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 1420px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 12px;
+  gap: 10px;
+  border-radius: 22px;
+  background:
+    linear-gradient(165deg, #323338 0%, #232428 28%, #1a1b1e 72%, #141517 100%);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.72),
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.65),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset -1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Subtle Brushed Metal Micro-Grain Overlay on Chassis */
+.hardware-chassis::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.012) 0px,
+    rgba(255, 255, 255, 0.012) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Machined Recessed Corner Fasteners */
+.screw {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3f4046, #141518);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.75), 0 0.5px 0 rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  z-index: 2;
+}
+.screw.tl { top: 8px; left: 8px; }
+.screw.tr { top: 8px; right: 8px; }
+.screw.bl { bottom: 8px; left: 8px; }
+.screw.br { bottom: 8px; right: 8px; }
+
+/* Top Precision Control Bezel */
+.control-rail {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 8px;
+  color: #d6d7dc;
+  flex-shrink: 0;
+}
+
+.rail-left, .rail-center, .rail-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.power-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff623e;
+  box-shadow: 0 0 8px rgba(255, 98, 62, 0.85), inset 0 0.5px 1px rgba(255, 255, 255, 0.6);
+}
+
+.dimmer-readout {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #9e9fa8;
+  min-width: 44px;
+}
+
+/* Recessed Machined Dimmer Track with Tick Marks */
+.dimmer-well {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #121316 0%, #191a1e 100%);
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.dimmer-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 144px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4b392c 0%, #d8cbb8 50%, #ffffff 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+.dimmer-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #d8dadf 65%, #9ca0a8 100%);
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 1px 1px #ffffff;
+  cursor: grab;
+}
+
+/* Tactile Machined Hardware Buttons */
+.rail-btn {
+  width: 32px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(180deg, #2d2e33 0%, #202125 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  color: #b6b7c0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rail-btn:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #37383e 0%, #26272c 100%);
+}
+
+.rail-btn:active {
+  transform: translateY(0.5px);
+  box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.65);
+}
+
+.rail-btn.active {
+  background: linear-gradient(180deg, #f8f9fb 0%, #dcdfe4 100%);
+  color: #141416;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.22), inset 0 1px 0 #ffffff;
+}
+
+/* Deep Recessed Aluminum Light-Well Housing the Opal Glass */
+.glass-well {
+  position: relative;
+  flex: 1;
+  padding: 3px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #0b0b0d 0%, #1c1d21 100%);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.10);
+  display: flex;
+}
+
+/* Illuminated Frosted Opal Acrylic Plate */
+.light-surface {
+  position: relative;
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 76% 72% at 50% 48%, #ffffff 0%, #f5f6f8 58%, #e4e7ec 100%);
+  box-shadow:
+    inset 0 0 42px rgba(10, 12, 18, 0.11),
+    inset 0 0 110px rgba(10, 12, 18, 0.06),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  transition: background 0.18s ease, color 0.18s ease;
+  user-select: none;
+}
+
+/* Optical Registration Crosshairs Etched Quietly into Glass Corners */
+.reg-mark {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  opacity: 0.26;
+  z-index: 2;
+}
+.reg-mark::before, .reg-mark::after {
+  content: "";
+  position: absolute;
+  background: var(--table-ink);
+}
+.reg-mark::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.reg-mark::after { top: 5px; left: 0; height: 1px; width: 11px; }
+.reg-mark.tl { top: 18px; left: 18px; }
+.reg-mark.tr { top: 18px; right: 18px; }
+.reg-mark.bl { bottom: 18px; left: 18px; }
+.reg-mark.br { bottom: 18px; right: 18px; }
+
+/* Silkscreened Minimal Wordmark Etched on Opal Glass */
+.glass-colophon {
+  position: absolute;
+  top: 26px;
+  left: 38px;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.studio-name {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  color: var(--table-ink);
+  transition: color 0.2s ease;
+}
+
+.studio-index {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--table-faint);
+  transition: color 0.2s ease;
+}
+
+/* Physical 35mm Archival Slide Mounts (Sculpted Matte Polymer + Recessed Film Gate) */
+.slide-mount {
+  position: absolute;
+  width: 248px;
+  padding: 15px 15px 16px;
+  border-radius: 7px;
+  background: linear-gradient(155deg, #ffffff 0%, #f4f3ef 58%, #e9e7e1 100%);
+  border: 1px solid rgba(25, 25, 28, 0.11);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -1.5px 0 rgba(0, 0, 0, 0.07) inset,
+    0 20px 38px rgba(12, 14, 20, 0.16),
+    0 4px 10px rgba(12, 14, 20, 0.09);
+  cursor: grab;
+  touch-action: none;
+  z-index: 5;
+  transition:
+    left 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease;
+}
+
+.slide-mount:hover {
+  z-index: 16;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -1.5px 0 rgba(0, 0, 0, 0.07) inset,
+    0 26px 46px rgba(12, 14, 20, 0.20),
+    0 6px 14px rgba(12, 14, 20, 0.10);
+}
+
+.slide-mount.dragging {
+  cursor: grabbing;
+  z-index: 30 !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 38px 66px rgba(10, 12, 18, 0.30),
+    0 12px 24px rgba(10, 12, 18, 0.14);
+  transition: box-shadow 0.14s ease;
+}
+
+/* Recessed Dark Film Aperture Gate */
+.mount-gate {
+  position: relative;
+  padding: 3px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #b8b6af 0%, #ffffff 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.mount-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 2.5px;
+  overflow: hidden;
+  background: #0b0b0d;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.65),
+    0 0 calc(var(--lum) * 18px) rgba(255, 252, 245, calc(var(--lum) * 0.35));
+}
+
+.mount-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  filter: brightness(calc(0.56 + var(--lum) * 0.52)) contrast(1.05) saturate(calc(0.92 + var(--lum) * 0.12));
+  transition: filter 0.18s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-mount:hover .mount-window img {
+  transform: scale(1.035);
+}
+
+/* Subtle Film-Emulsion Gloss Highlight */
+.mount-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 42%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+.mount-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 11px;
+  padding: 0 2px;
+}
+
+.mount-title {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #1c1c1e;
+}
+
+.mount-index {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #9a9891;
+}
+
+/* Embossed Orientation Notch on Mount Edge */
+.mount-notch {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Physical Anodized Optical Loupe */
+.loupe {
+  position: fixed;
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 45;
+  display: none;
+  transform: translate(-50%, -50%);
+  border: 7px solid #1b1c20;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.48),
+    inset 0 10px 22px rgba(255, 255, 255, 0.28),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.22);
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.02) 64%, rgba(0, 0, 0, 0.14));
+  -webkit-backdrop-filter: contrast(1.14) brightness(1.08) saturate(1.18);
+  backdrop-filter: contrast(1.14) brightness(1.08) saturate(1.18);
+}
+
+.loupe.active { display: block; }
+
+@media (max-width: 720px) {
+  .desk-stage { padding: 8px; }
+  .slide-mount { width: 174px; padding: 10px 10px 11px; }
+  .dimmer-slider { width: 92px; }
+}
+
+/* Darkroom Slide Projector Lightbox */
+.projector-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle at 42% 50%, rgba(28, 30, 36, 0.84) 0%, rgba(8, 8, 10, 0.94) 75%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.projector-backdrop.open { display: flex; }
+
+.projector-gate {
+  width: 100%;
+  max-width: 760px;
+  background: linear-gradient(165deg, #212226 0%, #141518 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #f2f2f7;
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+}
+
+@media (max-width: 720px) {
+  .projector-gate { grid-template-columns: 1fr; }
+}
+
+.gate-screen {
+  background: #09090b;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gate-screen img {
+  width: 100%;
+  height: auto;
+  max-height: 390px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 0 48px rgba(255, 252, 240, 0.10);
+}
+
+.gate-info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gate-meta { font-size: 11.5px; color: #8e8e93; }
+
+.gate-title {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.gate-desc {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #aeaeb2;
+}
+
+.swatches { display: flex; gap: 7px; margin-top: 4px; }
+
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+.gate-controls {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gate-btn {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f2f2f7;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gate-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+.toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  z-index: 80;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #1c1c1e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f2f2f7;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }

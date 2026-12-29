@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive — Illuminated Slide Table</title>
+    <link rel="stylesheet" href="style.css" />
+  <script defer src="slide-table.js"></script>
+</head>
+<body>
+  <div class="desk-stage">
+    <div class="hardware-chassis">
+      <span class="screw tl" aria-hidden="true"></span>
+      <span class="screw tr" aria-hidden="true"></span>
+      <span class="screw bl" aria-hidden="true"></span>
+      <span class="screw br" aria-hidden="true"></span>
+
+      <!-- Top Precision Hardware Bezel -->
+      <header class="control-rail">
+        <div class="rail-left">
+          <span class="power-led" aria-hidden="true"></span>
+          <span id="dimmer-readout" class="dimmer-readout num">5500K</span>
+        </div>
+
+        <div class="rail-center">
+          <div class="dimmer-well">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <input id="dimmer-slider" class="dimmer-slider" type="range" min="15" max="100" value="96" aria-label="Backlight dimmer" />
+          </div>
+        </div>
+
+        <div class="rail-right">
+          <button id="layout-btn" class="rail-btn" type="button" title="Align or scatter slides" aria-label="Align or scatter slides">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button id="loupe-btn" class="rail-btn" type="button" title="Optical loupe (L)" aria-label="Toggle optical loupe">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button id="sound-btn" class="rail-btn" type="button" title="Mechanical click sound" aria-label="Toggle click sound">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Recessed Aluminum Light-Well + Opal Frosted Glass -->
+      <div class="glass-well">
+        <main id="light-surface" class="light-surface">
+          <span class="reg-mark tl" aria-hidden="true"></span>
+          <span class="reg-mark tr" aria-hidden="true"></span>
+          <span class="reg-mark bl" aria-hidden="true"></span>
+          <span class="reg-mark br" aria-hidden="true"></span>
+
+          <div class="glass-colophon">
+            <h1 class="studio-name">Archive.</h1>
+            <span class="studio-index num">01—04</span>
+          </div>
+
+          <div id="slides-layer"></div>
+
+        </main>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Physical Optical Loupe -->
+  <div id="loupe" class="loupe" aria-hidden="true"></div>
+
+  <!-- Slide Projector Lightbox Modal -->
+  <div id="projector" class="projector-backdrop" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="projector-gate">
+      <div class="gate-screen">
+        <img id="gate-img" src="" alt="Projected slide" />
+      </div>
+      <div class="gate-info">
+        <div id="gate-meta" class="gate-meta num"></div>
+        <h2 id="gate-title" class="gate-title"></h2>
+        <p id="gate-desc" class="gate-desc"></p>
+        <div id="gate-swatches" class="swatches"></div>
+        <div class="gate-controls">
+          <div style="display:flex;gap:6px;">
+            <button id="prev-slide" class="gate-btn" type="button">Prev</button>
+            <button id="next-slide" class="gate-btn" type="button">Next</button>
+          </div>
+          <button id="close-projector" class="gate-btn" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  
+</body>
+</html>
