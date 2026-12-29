@@ -1,0 +1,40 @@
+<style>
+  .tt-bar { position:relative; display:inline-flex; gap:6px; padding:4px; border:1px solid #17161233; background:#f5f2ea; font:500 12.5px/1 system-ui,sans-serif }
+  .tt-bar button { min-width:38px; min-height:36px; padding:0 10px; border:0; background:none; color:#171612; font:inherit; cursor:pointer; transition:background .12s ease,color .12s ease }
+  .tt-bar button:hover,.tt-bar button:focus-visible { background:#171612; color:#f5f2ea; outline:none }
+  .tt-tip { position:fixed; padding:6px 9px; background:#171612; color:#f5f2ea; font:500 11.5px/1.2 system-ui,sans-serif; white-space:nowrap; pointer-events:none; transform:translate(-50%,0); opacity:0; transition:opacity .14s cubic-bezier(.22,1,.36,1),transform .14s cubic-bezier(.22,1,.36,1) }
+  .tt-tip kbd { margin-left:6px; font:500 10px/1 ui-monospace,monospace; opacity:.65 }
+  .tt-tip.show { opacity:1; transform:translate(-50%,-4px) }
+  @media (prefers-reduced-motion:reduce) { .tt-bar button,.tt-tip { transition:none } }
+</style>
+<div class="tt-bar" role="toolbar" aria-label="Editor tools">
+  <button type="button" data-tip="Crop frame" data-key="C">Crop</button>
+  <button type="button" data-tip="Measure grid" data-key="M">Grid</button>
+  <button type="button" data-tip="Export SVG" data-key="E">Export</button>
+  <span class="tt-tip" role="tooltip"></span>
+</div>
+<script>
+  (() => {
+    const bar = document.currentScript.previousElementSibling
+    const tip = bar.querySelector('.tt-tip')
+    let openTimer = 0, warmUntil = 0
+    const place = btn => {
+      const r = btn.getBoundingClientRect()
+      tip.innerHTML = `${btn.dataset.tip}<kbd>${btn.dataset.key}</kbd>`
+      tip.style.left = (r.left + r.width / 2) + 'px'
+      tip.style.top = (r.top - 30) + 'px'
+      tip.classList.add('show')
+      warmUntil = Date.now() + 450
+    }
+    const hide = () => { clearTimeout(openTimer); tip.classList.remove('show') }
+    bar.querySelectorAll('button').forEach(btn => {
+      btn.onpointerenter = () => {
+        clearTimeout(openTimer)
+        if (Date.now() < warmUntil) place(btn)
+        else openTimer = setTimeout(() => place(btn), 240)
+      }
+      btn.onfocus = () => place(btn)
+      btn.onpointerleave = btn.onblur = hide
+    })
+  })()
+</script>

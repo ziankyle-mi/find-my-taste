@@ -1,0 +1,68 @@
+<style>
+  .sel { position:relative; width:min(86vw,230px); font:500 13px/1.2 system-ui,sans-serif; color:#171612 }
+  .sel-btn { width:100%; min-height:40px; padding:0 12px; border:1px solid #17161255; background:#f5f2ea; color:inherit; display:flex; align-items:center; justify-content:space-between; gap:10px; font:inherit; cursor:pointer; transition:border-color .14s ease,transform .12s cubic-bezier(.22,1,.36,1) }
+  .sel-btn:hover,.sel-btn:focus-visible { border-color:#171612; outline:none }
+  .sel-btn:active { transform:scale(.985) }
+  .sel-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:1.7; transition:transform .18s cubic-bezier(.22,1,.36,1) }
+  .sel-btn[aria-expanded="true"] svg { transform:rotate(180deg) }
+  .sel-list { position:absolute; left:0; right:0; top:calc(100% + 5px); margin:0; padding:4px; list-style:none; border:1px solid #171612; background:#f5f2ea; box-shadow:0 10px 24px rgba(0,0,0,.14); transform-origin:top center; animation:sel-in .15s cubic-bezier(.22,1,.36,1) }
+  .sel-list[hidden] { display:none }
+  .sel-list li { display:flex; align-items:center; justify-content:space-between; padding:7px 9px; cursor:pointer; user-select:none }
+  .sel-list li[data-active="true"] { background:#171612; color:#f5f2ea }
+  .sel-list li small { font:500 11px/1 ui-monospace,monospace; opacity:.65 }
+  @keyframes sel-in { from { opacity:0; transform:scale(.97) translateY(-3px) } to { opacity:1; transform:scale(1) translateY(0) } }
+  @media (prefers-reduced-motion:reduce) { .sel-btn,.sel-btn svg,.sel-list { transition:none; animation:none } }
+</style>
+<div class="sel">
+  <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+    <span>Archival Paper</span>
+    <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>
+  </button>
+  <ul class="sel-list" role="listbox" tabindex="-1" hidden>
+    <li role="option" aria-selected="true" data-active="true">Archival Paper <small>✓</small></li>
+    <li role="option" aria-selected="false">Matte Charcoal <small></small></li>
+    <li role="option" aria-selected="false">Drafting Grid <small></small></li>
+    <li role="option" aria-selected="false">Signal Red <small></small></li>
+  </ul>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const btn = root.querySelector('.sel-btn')
+    const label = btn.querySelector('span')
+    const list = root.querySelector('.sel-list')
+    const opts = [...list.children]
+    let hi = 0, sel = 0
+    const paint = () => opts.forEach((li, i) => {
+      li.dataset.active = String(i === hi)
+      li.setAttribute('aria-selected', String(i === sel))
+      li.querySelector('small').textContent = i === sel ? '✓' : ''
+    })
+    const toggle = open => {
+      list.hidden = !open
+      btn.setAttribute('aria-expanded', String(open))
+      if (open) { hi = sel; paint(); list.focus() } else btn.focus()
+    }
+    const pick = i => {
+      sel = hi = i
+      label.textContent = opts[i].firstChild.textContent.trim()
+      paint()
+      toggle(false)
+    }
+    btn.onclick = () => toggle(list.hidden)
+    btn.onkeydown = e => {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); toggle(true) }
+    }
+    list.onkeydown = e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); hi = (hi + 1) % opts.length; paint() }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); hi = (hi - 1 + opts.length) % opts.length; paint() }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(hi) }
+      else if (e.key === 'Escape') { e.preventDefault(); toggle(false) }
+    }
+    opts.forEach((li, i) => {
+      li.onpointerenter = () => { hi = i; paint() }
+      li.onclick = () => pick(i)
+    })
+    document.addEventListener('pointerdown', e => { if (!root.contains(e.target) && !list.hidden) toggle(false) })
+  })()
+</script>

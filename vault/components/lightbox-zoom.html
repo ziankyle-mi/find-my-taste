@@ -1,0 +1,52 @@
+<style>
+  .lb-thumb { position:relative; width:192px; height:126px; border:1px solid #171612; padding:0; overflow:hidden; cursor:zoom-in; background:linear-gradient(135deg,#171612 0 42%,#c83228 42% 68%,#f5f2ea 68%); display:grid; place-items:end start; transition:transform .16s cubic-bezier(.22,1,.36,1) }
+  .lb-thumb:hover { transform:scale(1.02) }
+  .lb-thumb span { margin:8px; padding:3px 6px; background:#f5f2ea; color:#171612; font:600 10px/1 ui-monospace,monospace; letter-spacing:.04em }
+  .lb-back { position:fixed; inset:0; background:rgba(11,11,12,.92); display:grid; place-items:center; z-index:10; animation:lb-in .18s cubic-bezier(.22,1,.36,1) }
+  .lb-back[hidden] { display:none }
+  .lb-stage { position:relative; width:min(86vw,290px); height:138px; overflow:hidden; border:1px solid #f5f2ea33; cursor:zoom-in }
+  .lb-stage.zoomed { cursor:zoom-out }
+  .lb-plate { width:100%; height:100%; background:radial-gradient(circle at 68% 36%,#f4c41c 0 22px,transparent 23px),repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 20px),linear-gradient(135deg,#171612 0 42%,#c83228 42% 68%,#f5f2ea 68%); transform-origin:50% 50%; transition:transform .22s cubic-bezier(.22,1,.36,1) }
+  .lb-stage.zoomed .lb-plate { transform:scale(2.1) }
+  .lb-close { position:fixed; top:8px; right:10px; z-index:2; border:1px solid #f5f2ea55; background:rgba(11,11,12,.82); color:#f5f2ea; padding:4px 9px; font:500 11.5px/1 ui-monospace,monospace; cursor:pointer }
+  .lb-badge { position:fixed; bottom:8px; left:10px; z-index:2; pointer-events:none; color:#f5f2ea99; font:500 10.5px/1 ui-monospace,monospace }
+  @keyframes lb-in { from { opacity:0 } to { opacity:1 } }
+  @media (prefers-reduced-motion:reduce) { .lb-thumb,.lb-back,.lb-plate { transition:none; animation:none } }
+</style>
+<div class="lb-root">
+  <button class="lb-thumb" type="button" aria-label="Open print lightbox"><span>PLATE 04 · CLICK TO ZOOM</span></button>
+  <div class="lb-back" hidden role="dialog" aria-modal="true" aria-label="Zoomable lightbox">
+    <button class="lb-close" type="button">ESC ×</button>
+    <div class="lb-stage" tabindex="0" aria-label="Click to toggle 2x zoom">
+      <div class="lb-plate"></div>
+    </div>
+    <span class="lb-badge">1.0× · Click plate to zoom</span>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const openBtn = root.querySelector('.lb-thumb')
+    const back = root.querySelector('.lb-back')
+    const closeBtn = root.querySelector('.lb-close')
+    const stage = root.querySelector('.lb-stage')
+    const plate = root.querySelector('.lb-plate')
+    const badge = root.querySelector('.lb-badge')
+    const close = () => { stage.classList.remove('zoomed'); badge.textContent = '1.0× · Click plate to zoom'; back.hidden = true; openBtn.focus() }
+    openBtn.onclick = () => { back.hidden = false; stage.focus() }
+    closeBtn.onclick = close
+    back.onclick = e => { if (e.target === back) close() }
+    back.onkeydown = e => { if (e.key === 'Escape') close() }
+    stage.onclick = e => {
+      const r = stage.getBoundingClientRect()
+      plate.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`
+      const z = stage.classList.toggle('zoomed')
+      badge.textContent = z ? '2.1× · Move to pan' : '1.0× · Click plate to zoom'
+    }
+    stage.onpointermove = e => {
+      if (!stage.classList.contains('zoomed')) return
+      const r = stage.getBoundingClientRect()
+      plate.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`
+    }
+  })()
+</script>

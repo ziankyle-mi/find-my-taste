@@ -1,0 +1,80 @@
+<style>
+  .cmdk-demo { position:relative; width:100%; height:100%; display:grid; place-items:center; gap:8px; font:500 13px/1.2 system-ui,sans-serif; color:#171612 }
+  .cmdk-trigger { min-height:40px; padding:0 12px; border:1px solid #171612; background:#f5f2ea; color:inherit; display:inline-flex; align-items:center; gap:14px; font:inherit; cursor:pointer; transition:background .14s ease,color .14s ease,transform .12s cubic-bezier(.22,1,.36,1) }
+  .cmdk-trigger:hover { background:#171612; color:#f5f2ea }
+  .cmdk-trigger:active { transform:scale(.97) }
+  .cmdk-trigger kbd { font:500 11px/1 ui-monospace,monospace; border:1px solid currentColor; padding:2px 5px; opacity:.7 }
+  .cmdk-echo { margin:0; font:400 11.5px/1 ui-monospace,monospace; color:#17161299; min-height:14px }
+  .cmdk-back { position:fixed; inset:0; background:rgba(15,14,12,.42); display:grid; place-items:center; padding:10px; z-index:5 }
+  .cmdk-back[hidden] { display:none }
+  .cmdk-box { width:min(94vw,290px); border:1px solid #171612; background:#f5f2ea; box-shadow:0 16px 36px rgba(0,0,0,.26); animation:cmdk-in .16s cubic-bezier(.22,1,.36,1) }
+  .cmdk-box input { width:100%; box-sizing:border-box; border:0; border-bottom:1px solid #17161226; background:none; padding:10px 12px; font:500 13px/1.2 system-ui,sans-serif; color:#171612; outline:none }
+  .cmdk-box ul { margin:0; padding:4px; list-style:none; max-height:112px; overflow:auto }
+  .cmdk-box li { display:flex; justify-content:space-between; align-items:center; padding:7px 9px; cursor:pointer; font-size:12.5px }
+  .cmdk-box li[data-active="true"] { background:#171612; color:#f5f2ea }
+  .cmdk-box li small { font:500 10.5px/1 ui-monospace,monospace; opacity:.65 }
+  .cmdk-empty { padding:10px; text-align:center; font-size:12px; color:#17161280 }
+  @keyframes cmdk-in { from { opacity:0; transform:scale(.96) translateY(-4px) } to { opacity:1; transform:scale(1) translateY(0) } }
+  @media (prefers-reduced-motion:reduce) { .cmdk-trigger,.cmdk-box { transition:none; animation:none } }
+</style>
+<div class="cmdk-demo">
+  <button class="cmdk-trigger" type="button">Command palette <kbd>⌘K</kbd></button>
+  <p class="cmdk-echo" aria-live="polite">Press button or ⌘K</p>
+  <div class="cmdk-back" hidden>
+    <div class="cmdk-box" role="dialog" aria-label="Command palette">
+      <input type="text" placeholder="Jump to action..." aria-label="Search commands">
+      <ul role="listbox"></ul>
+    </div>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const trigger = root.querySelector('.cmdk-trigger')
+    const echo = root.querySelector('.cmdk-echo')
+    const back = root.querySelector('.cmdk-back')
+    const input = back.querySelector('input')
+    const list = back.querySelector('ul')
+    const items = [
+      ['Export clean SVG', 'E'],
+      ['Toggle baseline grid', 'G'],
+      ['Copy CSS tokens', 'C'],
+      ['New archival frame', 'N']
+    ]
+    let hi = 0, visible = items
+    const render = () => {
+      const q = input.value.trim().toLowerCase()
+      visible = items.filter(([t]) => t.toLowerCase().includes(q))
+      if (hi >= visible.length) hi = 0
+      list.innerHTML = visible.length
+        ? visible.map(([t, k], i) => `<li role="option" data-i="${i}" data-active="${i === hi}">${t}<small>${k}</small></li>`).join('')
+        : '<li class="cmdk-empty">No matching commands</li>'
+    }
+    const show = open => {
+      back.hidden = !open
+      if (open) { input.value = ''; hi = 0; render(); input.focus() } else trigger.focus()
+    }
+    const run = idx => {
+      if (!visible[idx]) return
+      echo.textContent = 'Ran: ' + visible[idx][0]
+      show(false)
+    }
+    trigger.onclick = () => show(true)
+    back.onclick = e => { if (e.target === back) show(false) }
+    input.oninput = () => { hi = 0; render() }
+    input.onkeydown = e => {
+      if (e.key === 'ArrowDown' && visible.length) { e.preventDefault(); hi = (hi + 1) % visible.length; render() }
+      else if (e.key === 'ArrowUp' && visible.length) { e.preventDefault(); hi = (hi - 1 + visible.length) % visible.length; render() }
+      else if (e.key === 'Enter') { e.preventDefault(); run(hi) }
+      else if (e.key === 'Escape') { e.preventDefault(); show(false) }
+    }
+    list.onclick = e => { const li = e.target.closest('li[data-i]'); if (li) run(Number(li.dataset.i)) }
+    list.onpointermove = e => {
+      const li = e.target.closest('li[data-i]')
+      if (li && Number(li.dataset.i) !== hi) { hi = Number(li.dataset.i); render() }
+    }
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); show(back.hidden) }
+    })
+  })()
+</script>

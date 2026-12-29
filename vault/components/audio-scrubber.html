@@ -1,0 +1,98 @@
+<style>
+  .scrub { width:min(92vw,304px); display:grid; gap:10px; font:500 12px/1 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums }
+  .scrub-top { display:flex; align-items:center; gap:10px }
+  .scrub-play { width:34px; height:34px; flex:none; border:1px solid #171612; background:#171612; color:#f5f2ea; display:grid; place-items:center; padding:0; cursor:pointer; transition:transform .12s cubic-bezier(.22,1,.36,1) }
+  .scrub-play:active { transform:scale(.94) }
+  .scrub-meta { flex:1; min-width:0; display:grid; gap:3px }
+  .scrub-meta strong { font:600 12.5px/1.1 system-ui,sans-serif }
+  .scrub-meta span { font:500 11px/1 ui-monospace,monospace; color:#17161288 }
+  .scrub-wave { position:relative; height:42px; display:flex; align-items:center; gap:3px; cursor:ew-resize; touch-action:none; user-select:none }
+  .scrub-wave i { flex:1; background:#1716122e; border-radius:1px; transition:background .1s ease }
+  .scrub-wave i.on { background:#171612 }
+  .scrub-wave i.hot { background:#c83228 }
+  .scrub-tip { position:absolute; top:-22px; transform:translateX(-50%); padding:2px 5px; background:#171612; color:#f5f2ea; font:500 10px/1.2 ui-monospace,monospace; pointer-events:none; opacity:0; transition:opacity .12s ease }
+  .scrub-wave:hover .scrub-tip,.scrub-wave.dragging .scrub-tip { opacity:1 }
+</style>
+<div class="scrub">
+  <div class="scrub-top">
+    <button class="scrub-play" type="button" aria-label="Play track">▶</button>
+    <div class="scrub-meta">
+      <strong>Rain on Glass · Loop</strong>
+      <span class="scrub-time">00:48 / 02:40</span>
+    </div>
+  </div>
+  <div class="scrub-wave" role="slider" tabindex="0" aria-label="Audio scrubber" aria-valuemin="0" aria-valuemax="160" aria-valuenow="48">
+    <span class="scrub-tip" aria-hidden="true">00:48</span>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const playBtn = root.querySelector('.scrub-play')
+    const timeEl = root.querySelector('.scrub-time')
+    const wave = root.querySelector('.scrub-wave')
+    const tip = wave.querySelector('.scrub-tip')
+    const total = 160
+    const heights = [18,32,24,48,66,52,82,94,70,40,56,88,100,76,62,44,68,90,74,50,38,60,84,92,64,46,72,58,42,30,26,18]
+    const bars = heights.map(h => {
+      const i = document.createElement('i')
+      i.style.height = Math.max(20, h) + '%'
+      wave.append(i)
+      return i
+    })
+    let sec = 48, playing = false, raf = 0, last = 0
+    const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0')
+    const paint = (hoverIdx = -1) => {
+      const idx = Math.floor((sec / total) * bars.length)
+      bars.forEach((b, i) => {
+        b.classList.toggle('on', i <= idx)
+        b.classList.toggle('hot', hoverIdx >= 0 && i === hoverIdx)
+      })
+      timeEl.textContent = fmt(sec) + ' / ' + fmt(total)
+      wave.setAttribute('aria-valuenow', String(Math.round(sec)))
+    }
+    const tick = now => {
+      if (!playing) return
+      sec = (sec + (now - last) / 1000) % total
+      last = now
+      paint()
+      raf = requestAnimationFrame(tick)
+    }
+    playBtn.onclick = () => {
+      playing = !playing
+      playBtn.textContent = playing ? '❚❚' : '▶'
+      playBtn.setAttribute('aria-label', playing ? 'Pause track' : 'Play track')
+      if (playing) { last = performance.now(); raf = requestAnimationFrame(tick) }
+      else cancelAnimationFrame(raf)
+    }
+    const posFromEvent = e => {
+      const r = wave.getBoundingClientRect()
+      return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))
+    }
+    wave.onpointerdown = e => {
+      wave.setPointerCapture(e.pointerId)
+      wave.classList.add('dragging')
+      const pct = posFromEvent(e)
+      sec = pct * total
+      tip.textContent = fmt(sec)
+      tip.style.left = (pct * 100) + '%'
+      paint()
+    }
+    wave.onpointermove = e => {
+      const pct = posFromEvent(e)
+      const hoverSec = pct * total
+      tip.textContent = fmt(hoverSec)
+      tip.style.left = (pct * 100) + '%'
+      if (wave.classList.contains('dragging')) sec = hoverSec
+      paint(Math.min(bars.length - 1, Math.floor(pct * bars.length)))
+    }
+    wave.onpointerup = wave.onpointercancel = () => { wave.classList.remove('dragging'); paint() }
+    wave.onpointerleave = () => { if (!wave.classList.contains('dragging')) paint() }
+    wave.onkeydown = e => {
+      if (e.key === 'ArrowRight') { sec = Math.min(total, sec + 5); paint() }
+      else if (e.key === 'ArrowLeft') { sec = Math.max(0, sec - 5); paint() }
+      else if (e.key === ' ') { e.preventDefault(); playBtn.click() }
+    }
+    paint()
+  })()
+</script>

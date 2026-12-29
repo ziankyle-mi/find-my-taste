@@ -1,0 +1,54 @@
+<style>
+  .kpis { width:min(92vw,306px); display:grid; gap:10px; font:500 12px/1.2 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums }
+  .kpis-top { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #17161226; padding-bottom:6px }
+  .kpis-top span { font:500 10.5px/1 ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:#17161288 }
+  .kpis-tabs { display:inline-flex; gap:4px }
+  .kpis-tabs button { border:0; background:none; padding:3px 7px; font:600 10.5px/1 ui-monospace,monospace; color:#17161288; cursor:pointer }
+  .kpis-tabs button[aria-pressed="true"] { background:#171612; color:#f5f2ea }
+  .kpis-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px }
+  .kpis-card { display:grid; gap:4px }
+  .kpis-card small { font:500 10.5px/1 ui-monospace,monospace; color:#17161280 }
+  .kpis-card strong { font:700 20px/1 system-ui,sans-serif; letter-spacing:-.03em }
+  .kpis-card b { font:500 10.5px/1 ui-monospace,monospace; color:#2f6a4a }
+  .kpis svg { width:100%; height:26px; display:block; overflow:visible }
+  .kpis path { fill:none; stroke:#171612; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:d .2s cubic-bezier(.22,1,.36,1) }
+</style>
+<div class="kpis">
+  <div class="kpis-top">
+    <span>Core vitals</span>
+    <div class="kpis-tabs" role="group" aria-label="Timeframe">
+      <button type="button" data-range="7d" aria-pressed="true">7D</button>
+      <button type="button" data-range="30d" aria-pressed="false">30D</button>
+      <button type="button" data-range="all" aria-pressed="false">ALL</button>
+    </div>
+  </div>
+  <div class="kpis-grid">
+    <div class="kpis-card"><small>LCP</small><strong data-v="0">0.42s</strong><b data-d="0">-18%</b></div>
+    <div class="kpis-card"><small>INP</small><strong data-v="1">28ms</strong><b data-d="1">-9ms</b></div>
+    <div class="kpis-card"><small>CLS</small><strong data-v="2">0.00</strong><b data-d="2">STABLE</b></div>
+  </div>
+  <svg viewBox="0 0 280 26" aria-hidden="true"><path d="M0 19 L46 15 L92 17 L140 11 L188 12 L234 6 L280 4"/></svg>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const data = {
+      '7d': { vals: ['0.42s', '28ms', '0.00'], diff: ['-18%', '-9ms', 'STABLE'], line: 'M0 19 L46 15 L92 17 L140 11 L188 12 L234 6 L280 4' },
+      '30d': { vals: ['0.51s', '34ms', '0.01'], diff: ['-12%', '-4ms', 'PASS'], line: 'M0 22 L46 18 L92 19 L140 14 L188 10 L234 9 L280 7' },
+      'all': { vals: ['0.64s', '41ms', '0.01'], diff: ['-31%', '-14ms', 'PASS'], line: 'M0 24 L46 21 L92 16 L140 15 L188 9 L234 7 L280 5' }
+    }
+    const btns = [...root.querySelectorAll('.kpis-tabs button')]
+    const path = root.querySelector('path')
+    btns.forEach(btn => {
+      btn.onclick = () => {
+        const entry = data[btn.dataset.range]
+        btns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
+        entry.vals.forEach((v, i) => {
+          root.querySelector(`[data-v="${i}"]`).textContent = v
+          root.querySelector(`[data-d="${i}"]`).textContent = entry.diff[i]
+        })
+        path.setAttribute('d', entry.line)
+      }
+    })
+  })()
+</script>

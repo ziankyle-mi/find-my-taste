@@ -1,0 +1,55 @@
+<style>
+  .dropzone { position:relative; width:min(88vw,270px); min-height:122px; padding:18px 16px; border:1px dashed #17161255; background:#f5f2ea; color:#171612; display:grid; place-items:center; gap:6px; text-align:center; cursor:pointer; font:500 13px/1.3 system-ui,sans-serif; transition:border-color .16s cubic-bezier(.22,1,.36,1),background .16s cubic-bezier(.22,1,.36,1) }
+  .dropzone:hover,.dropzone:focus-within { border-color:#171612 }
+  .dropzone.over { border-style:solid; border-color:#171612; background:#ece7db }
+  .dropzone i { position:absolute; width:9px; height:9px; border-color:#171612; border-style:solid; pointer-events:none; transition:transform .18s cubic-bezier(.22,1,.36,1) }
+  .dropzone i:nth-child(1) { left:-1px; top:-1px; border-width:1.5px 0 0 1.5px }
+  .dropzone i:nth-child(2) { right:-1px; top:-1px; border-width:1.5px 1.5px 0 0 }
+  .dropzone i:nth-child(3) { left:-1px; bottom:-1px; border-width:0 0 1.5px 1.5px }
+  .dropzone i:nth-child(4) { right:-1px; bottom:-1px; border-width:0 1.5px 1.5px 0 }
+  .dropzone.over i:nth-child(1) { transform:translate(5px,5px) }
+  .dropzone.over i:nth-child(2) { transform:translate(-5px,5px) }
+  .dropzone.over i:nth-child(3) { transform:translate(5px,-5px) }
+  .dropzone.over i:nth-child(4) { transform:translate(-5px,-5px) }
+  .dropzone input { position:absolute; inset:0; opacity:0; cursor:pointer }
+  .dropzone strong { font-weight:620; letter-spacing:-.01em }
+  .dropzone span { font:400 11.5px/1.2 ui-monospace,monospace; color:#17161299; font-variant-numeric:tabular-nums }
+  .dropzone button { position:relative; z-index:2; margin-top:2px; border:1px solid #17161244; background:none; color:#171612; padding:4px 10px; font:500 11.5px/1 system-ui,sans-serif; cursor:pointer }
+  .dropzone button:hover { background:#171612; color:#f5f2ea }
+  .dropzone button[hidden] { display:none }
+  @media (prefers-reduced-motion:reduce) { .dropzone,.dropzone i { transition:none } }
+</style>
+<div class="dropzone" role="region" aria-label="File upload dropzone">
+  <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+  <input type="file" aria-label="Choose a file to attach">
+  <strong>Drop file or click</strong>
+  <span>SVG, WEBP, PDF · up to 25 MB</span>
+  <button type="button" hidden>Clear</button>
+</div>
+<script>
+  (() => {
+    const zone = document.currentScript.previousElementSibling
+    const input = zone.querySelector('input')
+    const title = zone.querySelector('strong')
+    const meta = zone.querySelector('span')
+    const clear = zone.querySelector('button')
+    const fmt = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB'
+    const show = file => {
+      if (!file) return
+      title.textContent = file.name.length > 26 ? file.name.slice(0, 23) + '...' : file.name
+      meta.textContent = (file.type || 'file') + ' · ' + fmt(file.size)
+      clear.hidden = false
+    }
+    const reset = () => {
+      input.value = ''
+      title.textContent = 'Drop file or click'
+      meta.textContent = 'SVG, WEBP, PDF · up to 25 MB'
+      clear.hidden = true
+    }
+    zone.ondragenter = zone.ondragover = e => { e.preventDefault(); zone.classList.add('over') }
+    zone.ondragleave = e => { if (!zone.contains(e.relatedTarget)) zone.classList.remove('over') }
+    zone.ondrop = e => { e.preventDefault(); zone.classList.remove('over'); show(e.dataTransfer.files[0]) }
+    input.onchange = () => show(input.files[0])
+    clear.onclick = e => { e.stopPropagation(); reset() }
+  })()
+</script>

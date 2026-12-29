@@ -4,7 +4,7 @@ const categories = {
   Skills: [],
   SFX: ['Clicks & Taps', 'Toggles & Sliders', 'Panels & Motion', 'Feedback & Alerts', 'Ambience'],
   Animations: ['Glitch & Text', 'Transitions', 'Loops', 'Motion presets'],
-  Components: ['Logos', 'SVG icons', 'Navigation', 'Type effects', 'Galleries', 'Sliders', 'Loading', 'Buttons', 'Cursors', 'Inputs', 'Overlays'],
+  Components: ['Logos', 'SVG icons', 'Navigation', 'Type effects', 'Galleries', 'Sliders', 'Loading', 'Buttons', 'Cursors', 'Inputs', 'Overlays', 'Data & Lists', 'Media'],
   Palettes: [],
   Typography: [],
   Other: []

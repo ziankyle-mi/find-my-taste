@@ -1,0 +1,29 @@
+<style>
+  .specs { width:min(90vw,286px); margin:0; border-top:1px solid #17161233; font:500 12.5px/1.2 system-ui,sans-serif; color:#171612 }
+  .specs button { width:100%; border:0; border-bottom:1px solid #17161224; background:none; padding:9px 2px; display:flex; justify-content:space-between; align-items:baseline; gap:12px; color:inherit; font:inherit; cursor:pointer; transition:background .12s ease }
+  .specs button:hover { background:#1716120c }
+  .specs dt { font:500 10.5px/1 ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:#17161280 }
+  .specs dd { margin:0; font:500 12.5px/1 ui-monospace,monospace; font-variant-numeric:tabular-nums }
+</style>
+<dl class="specs" aria-label="Technical specifications">
+  <button type="button" data-copy="3840 × 2160"><dt>Canvas</dt><dd>3840 × 2160</dd></button>
+  <button type="button" data-copy="Display P3 · 8-bit"><dt>Color</dt><dd>Display P3 · 8-bit</dd></button>
+  <button type="button" data-copy="cubic-bezier(.22,1,.36,1)"><dt>Motion</dt><dd>.22, 1, .36, 1</dd></button>
+  <button type="button" data-copy="CC0-1.0"><dt>License</dt><dd>CC0-1.0</dd></button>
+</dl>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    root.querySelectorAll('button').forEach(row => {
+      const dd = row.querySelector('dd')
+      const orig = dd.textContent
+      let timer = 0
+      row.onclick = () => {
+        navigator.clipboard?.writeText(row.dataset.copy).catch(() => {})
+        dd.textContent = 'Copied'
+        clearTimeout(timer)
+        timer = setTimeout(() => { dd.textContent = orig }, 1400)
+      }
+    })
+  })()
+</script>

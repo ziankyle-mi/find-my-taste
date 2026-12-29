@@ -1,0 +1,48 @@
+<style>
+  .cmodal-wrap { position:relative; width:100%; height:100%; display:grid; place-items:center; gap:8px; font:500 13px/1.35 system-ui,sans-serif; color:#171612 }
+  .cmodal-btn { min-height:40px; padding:0 15px; border:1px solid #171612; background:transparent; color:inherit; font:560 13px/1 system-ui,sans-serif; cursor:pointer; transition:background .14s ease,color .14s ease,transform .12s cubic-bezier(.22,1,.36,1) }
+  .cmodal-btn:hover { background:#171612; color:#f5f2ea }
+  .cmodal-btn:active { transform:scale(.97) }
+  .cmodal-state { margin:0; font:400 11.5px/1 ui-monospace,monospace; color:#17161299; min-height:14px }
+  .cmodal-back { position:fixed; inset:0; background:rgba(15,14,12,.45); display:grid; place-items:center; padding:12px; z-index:5 }
+  .cmodal-back[hidden] { display:none }
+  .cmodal-card { width:min(92vw,268px); border:1px solid #171612; background:#f5f2ea; padding:16px; display:grid; gap:10px; box-shadow:0 16px 36px rgba(0,0,0,.24); animation:cm-in .18s cubic-bezier(.22,1,.36,1) }
+  .cmodal-card h4 { margin:0; font:650 14px/1.2 system-ui,sans-serif; letter-spacing:-.015em }
+  .cmodal-card p { margin:0; font-size:12.5px; color:#171612b3 }
+  .cmodal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:2px }
+  .cmodal-actions button { min-height:34px; padding:0 12px; border:1px solid #17161244; background:none; color:#171612; font:560 12.5px/1 system-ui,sans-serif; cursor:pointer }
+  .cmodal-actions button[data-danger] { border-color:#b91c1c; background:#b91c1c; color:#fff }
+  .cmodal-actions button:active { transform:scale(.97) }
+  @keyframes cm-in { from { opacity:0; transform:scale(.95) translateY(4px) } to { opacity:1; transform:scale(1) translateY(0) } }
+  @media (prefers-reduced-motion:reduce) { .cmodal-btn,.cmodal-card { transition:none; animation:none } }
+</style>
+<div class="cmodal-wrap">
+  <button class="cmodal-btn" type="button">Delete draft</button>
+  <p class="cmodal-state" aria-live="polite">Draft 04 · 34 KB</p>
+  <div class="cmodal-back" hidden>
+    <div class="cmodal-card" role="alertdialog" aria-modal="true" aria-labelledby="cm-title">
+      <h4 id="cm-title">Delete Draft 04?</h4>
+      <p>Removes the snapshot permanently from local storage.</p>
+      <div class="cmodal-actions">
+        <button type="button" data-cancel>Cancel</button>
+        <button type="button" data-danger>Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const trigger = root.querySelector('.cmodal-btn')
+    const state = root.querySelector('.cmodal-state')
+    const back = root.querySelector('.cmodal-back')
+    const cancel = back.querySelector('[data-cancel]')
+    const confirm = back.querySelector('[data-danger]')
+    const close = () => { back.hidden = true; trigger.focus() }
+    trigger.onclick = () => { back.hidden = false; cancel.focus() }
+    cancel.onclick = close
+    confirm.onclick = () => { state.textContent = 'Deleted · click button to reset'; close() }
+    back.onclick = e => { if (e.target === back) close() }
+    back.onkeydown = e => { if (e.key === 'Escape') close() }
+  })()
+</script>

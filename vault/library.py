@@ -98,8 +98,10 @@ COMPONENTS = {
     'Loading': ('shutter', 'orbit-loader', 'skeleton-card', 'progress-bar', 'pulse-dots'),
     'Buttons': ('save-mark', 'ink-toggle', 'stamp', 'quantity', 'copy-chip', 'hold-confirm', 'magnetic-pill'),
     'Cursors': ('viewfinder', 'spotlight', 'crosshair-coords'),
-    'Inputs': ('search-field', 'otp-pin', 'tag-input'),
-    'Overlays': ('toast-stack', 'sheet-drawer', 'popover-menu'),
+    'Inputs': ('search-field', 'otp-pin', 'tag-input', 'file-dropzone', 'select-menu', 'toggle-row', 'color-swatch-input'),
+    'Overlays': ('toast-stack', 'sheet-drawer', 'popover-menu', 'command-palette', 'confirm-modal', 'context-menu', 'hover-tooltip'),
+    'Data & Lists': ('sortable-table', 'accordion-list', 'metric-strip', 'spec-grid', 'filter-list'),
+    'Media': ('audio-scrubber', 'lightbox-zoom', 'video-chapter-bar'),
 }
 
 

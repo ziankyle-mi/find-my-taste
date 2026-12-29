@@ -1,0 +1,75 @@
+<style>
+  .vbar { width:min(92vw,306px); display:grid; gap:9px; font:500 12px/1.2 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums }
+  .vbar-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px }
+  .vbar-head strong { font:600 12.5px/1 system-ui,sans-serif }
+  .vbar-head span { font:500 11px/1 ui-monospace,monospace; color:#17161288 }
+  .vbar-track { position:relative; display:flex; align-items:center; gap:3px; height:26px; cursor:ew-resize; touch-action:none; user-select:none }
+  .vbar-seg { position:relative; height:4px; background:#17161229; overflow:hidden; transition:height .14s cubic-bezier(.22,1,.36,1) }
+  .vbar-seg i { position:absolute; inset:0 auto 0 0; background:#171612; width:0% }
+  .vbar-seg.active { height:7px }
+  .vbar-seg.active i { background:#c83228 }
+  .vbar-labels { display:flex; justify-content:space-between; font:500 10px/1 ui-monospace,monospace; color:#17161278 }
+  @media (prefers-reduced-motion:reduce) { .vbar-seg { transition:none } }
+</style>
+<div class="vbar">
+  <div class="vbar-head">
+    <strong class="vbar-title">02 · Layout Grid</strong>
+    <span class="vbar-time">00:46 / 02:10</span>
+  </div>
+  <div class="vbar-track" role="slider" tabindex="0" aria-label="Video chapter timeline" aria-valuemin="0" aria-valuemax="130" aria-valuenow="46"></div>
+  <div class="vbar-labels"><span>00:00</span><span>00:24</span><span>01:02</span><span>01:40</span></div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const title = root.querySelector('.vbar-title')
+    const time = root.querySelector('.vbar-time')
+    const track = root.querySelector('.vbar-track')
+    const chapters = [
+      ['01 · Intro', 0, 24],
+      ['02 · Layout Grid', 24, 62],
+      ['03 · Motion Physics', 62, 100],
+      ['04 · Export & Ship', 100, 130]
+    ]
+    const total = 130
+    const segs = chapters.map(([, s, e]) => {
+      const seg = document.createElement('div')
+      seg.className = 'vbar-seg'
+      seg.style.flex = String(e - s)
+      seg.innerHTML = '<i></i>'
+      track.append(seg)
+      return seg
+    })
+    let sec = 46, hoverChap = -1
+    const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0')
+    const paint = () => {
+      const cur = chapters.findIndex(([, s, e], i) => sec >= s && (sec < e || i === chapters.length - 1))
+      const focusChap = hoverChap >= 0 ? hoverChap : cur
+      title.textContent = chapters[focusChap][0]
+      time.textContent = fmt(sec) + ' / ' + fmt(total)
+      track.setAttribute('aria-valuenow', String(Math.round(sec)))
+      chapters.forEach(([, s, e], i) => {
+        const pct = Math.max(0, Math.min(1, (sec - s) / (e - s))) * 100
+        segs[i].firstElementChild.style.width = pct + '%'
+        segs[i].classList.toggle('active', i === focusChap)
+      })
+    }
+    const secFromEvent = e => {
+      const r = track.getBoundingClientRect()
+      return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total
+    }
+    track.onpointerdown = e => { track.setPointerCapture(e.pointerId); sec = secFromEvent(e); paint() }
+    track.onpointermove = e => {
+      const s = secFromEvent(e)
+      hoverChap = chapters.findIndex(([, a, b], i) => s >= a && (s < b || i === chapters.length - 1))
+      if (e.buttons) sec = s
+      paint()
+    }
+    track.onpointerleave = () => { hoverChap = -1; paint() }
+    track.onkeydown = e => {
+      if (e.key === 'ArrowRight') { sec = Math.min(total, sec + 5); paint() }
+      else if (e.key === 'ArrowLeft') { sec = Math.max(0, sec - 5); paint() }
+    }
+    paint()
+  })()
+</script>

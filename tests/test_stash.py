@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates':39, 'SFX':10, 'Animations':21, 'Components':76})
+                         {'Templates':39, 'SFX':10, 'Animations':21, 'Components':92})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -257,7 +257,8 @@ class LibraryTests(unittest.TestCase):
         components = [i for i in c.get('/api/files').json() if i['category'].startswith('Components/')]
         self.assertEqual(Counter(i['category'].split('/')[1] for i in components),
                          {'Logos':6, 'SVG icons':30, 'Navigation':6, 'Type effects':4, 'Galleries':4,
-                          'Sliders':5, 'Loading':5, 'Buttons':7, 'Cursors':3, 'Inputs':3, 'Overlays':3})
+                          'Sliders':5, 'Loading':5, 'Buttons':7, 'Cursors':3, 'Inputs':7, 'Overlays':7,
+                          'Data & Lists':5, 'Media':3})
         for item in components:
             with self.subTest(name=item['name']):
                 data = c.get('/api/files/' + item['id'])
