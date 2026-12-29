@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Borough ’08 — Night shift</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="borough-08.js"></script>
+</head>
+<body>
+<main>
+  <img id="street" src="store.webp" alt="A lit corner shop in the rain">
+  <header>
+    <h1><span class="checks"></span>Borough <em>’08</em></h1>
+    <button id="log" aria-haspopup="dialog"><svg viewBox="0 0 22 19"><path d="M0 2h3m3 0h16M0 9h3m3 0h16M0 16h3m3 0h16"/></svg> Trip log</button>
+  </header>
+  <div class="stop" aria-live="polite">
+    <div><span id="count"></span><span id="route"></span></div>
+    <h2 id="destination"></h2>
+  </div>
+  <section class="meter" aria-label="Taximeter">
+    <div class="brand"><b>METRO</b><span>TAXI</span><i class="checks"></i></div>
+    <div class="screen">
+      <div>Time <output id="time"></output></div>
+      <div>Trip <span>mi</span><output id="miles"></output></div>
+      <div>Fare <span>$</span><output id="fare"></output></div>
+    </div>
+    <div class="keypad">
+      <button data-step="-1" aria-label="Previous trip"><svg viewBox="0 0 20 16"><path d="M3 1v14M17 1 7 8l10 7Z"/></svg></button>
+      <button data-step="1" aria-label="Next trip"><svg viewBox="0 0 20 16"><path d="M17 1v14M3 1l10 7-10 7Z"/></svg></button>
+      <button id="receipt" aria-haspopup="dialog"><svg viewBox="0 0 20 24"><path d="M2 2h16v20l-4-2-4 2-4-2-4 2ZM5 7h10M5 11h10M5 15h5"/></svg> Receipt</button>
+    </div>
+  </section>
+</main>
+<dialog id="trips" aria-labelledby="shift">
+  <div class="top"><h2 id="shift">Night shift</h2><button data-close>Close ×</button></div>
+  <p>Cab 4B08 &nbsp; / &nbsp; Sat, Oct 18, 2008</p>
+  <div id="rides"></div>
+</dialog>
+<dialog id="ticket" aria-label="Trip receipt">
+  <article>
+    <div class="checks"></div>
+    <h2>Metro Taxi</h2>
+    <p>New York &nbsp; • &nbsp; Oct 18, 2008</p>
+    <dl></dl>
+    <blockquote></blockquote>
+    <p>Thank you for riding with us.</p>
+    <div class="checks"></div>
+  </article>
+  <div class="actions"><button data-close>Close ×</button><button id="print">Print receipt</button></div>
+</dialog>
+</body>
+</html>

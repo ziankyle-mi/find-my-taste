@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deadlock — Heroes of the Cursed Apple</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="last-bell.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="wordmark.webp" alt="Deadlock"></h1>
+    <p>Heroes of the Cursed Apple</p>
+  </header>
+  <section id="roster" aria-label="Hero profiles"></section>
+  <footer>
+    <button data-step="-1" aria-label="Previous hero"><svg viewBox="0 0 48 20"><path d="M1 10 16 1l-3 7h33v4H13l3 7Z"/></svg></button>
+    <button id="open">View profile</button>
+    <button data-step="1" aria-label="Next hero"><svg viewBox="0 0 48 20"><path d="M47 10 32 1l3 7H2v4h33l-3 7Z"/></svg></button>
+  </footer>
+  <small>Unofficial hero guide &nbsp; · &nbsp; Art © Valve</small>
+</main>
+<dialog aria-labelledby="name">
+  <div class="sheet">
+    <div class="portrait"><img alt=""></div>
+    <article aria-live="polite">
+      <button id="close" autofocus>× &nbsp; Roster</button>
+      <h2 id="name"></h2>
+      <p id="story"></p>
+      <ol></ol>
+      <nav aria-label="Browse heroes">
+        <button data-step="-1">← Prev</button>
+        <a target="_blank" rel="noopener noreferrer">Wiki ↗</a>
+        <button data-step="1">Next →</button>
+      </nav>
+    </article>
+  </div>
+</dialog>
+</body>
+</html>

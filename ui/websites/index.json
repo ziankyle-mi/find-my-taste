@@ -1,4 +1,8 @@
 {
+  "one-piece": ["One Piece", "Pick a panel on the Straw Hat cover to open the crew’s wanted posters or the Thousand Sunny’s log.", "archivoblack barlowcondensed ebgaramond", ""],
+  "last-bell": ["Deadlock", "A fan guide to six heroes of the Cursed Apple. Open a portrait to browse abilities and character stories.", "barlowcondensed ebgaramond", ""],
+  "borough-08": ["Borough 08", "Ride along on a New York night shift. Switch trips on the taximeter and print each receipt to read a cab driver’s story.", "archivoblack ibmplexmono", ""],
+  "side-b": ["Side B", "Slide through five vintage audio objects. Open each one for a memory or jump straight to it from the index.", "manrope ibmplexmono", ""],
   "slide-table": ["Slide Table", "Arrange four 35mm archival slides on a dimmable illuminated light table, inspect frames with an optical loupe and open the projector.", "", ""],
   "canvas-folio": ["Canvas Folio", "Arrange tactile studio objects on a spatial canvas, switch themes and accents, drop comment pins and browse selected works.", "ibmplexmono", ""],
   "desk-days": ["Desk Days", "Explore an illustrator’s desk. Open the laptop for prints, meet the cat or tap the matcha to get in touch.", "manrope instrumentserif", "sea-line first-snow spin-cycle"],

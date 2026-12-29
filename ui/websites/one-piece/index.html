@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Piece — The Straw Hat Pirates</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="one-piece.js"></script>
+</head>
+<body>
+<main>
+  <section id="cover" aria-label="The Straw Hat Pirates and their ship">
+    <h1>
+      <button class="masthead" aria-label="One Piece — Open crew index" aria-haspopup="dialog">
+        <img src="flag.webp" alt="">
+        <svg viewBox="-16 -16 476 283" aria-hidden="true">
+          <defs>
+            <!-- A two-line block wordmark set specifically for this cover. -->
+            <path id="letters" fill-rule="evenodd" d="
+              M165 0h58q16 0 16 16v76q0 16-16 16h-58q-16 0-16-16V16q0-16 16-16Z
+              M187 29v50h14V29Z
+              M249 0h36v9l10-9h27q17 0 17 16v92h-38V29h-14v79h-38Z
+              M365 0h58q16 0 16 16v48h-52v16h14v-9h38v21q0 16-16 16h-58q-16 0-16-16V16q0-16 16-16Z
+              M387 26v15h14V26Z
+              M0 118h36v9l10-9h27q17 0 17 16v76q0 16-17 16H46l-8-8v33H0Z
+              M38 147v50h14v-50Z
+              M100 118h39v108h-39Z M100 81h39v29h-39Z
+              M165 118h58q16 0 16 16v48h-52v16h14v-9h38v21q0 16-16 16h-58q-16 0-16-16v-76q0-16 16-16Z
+              M187 144v15h14v-15Z
+              M265 118h58q16 0 16 16v29h-38v-16h-14v50h14v-16h38v29q0 16-16 16h-58q-16 0-16-16v-76q0-16 16-16Z
+              M365 118h58q16 0 16 16v48h-52v16h14v-9h38v21q0 16-16 16h-58q-16 0-16-16v-76q0-16 16-16Z
+              M387 144v15h14v-15Z"/>
+          </defs>
+          <use href="#letters" stroke="#050505" stroke-width="30" stroke-linejoin="round"/>
+          <use href="#letters" fill="white" stroke="#faf9f4" stroke-width="3"/>
+          <use href="#letters" fill="#fffefa" stroke="#898782" stroke-width="1.25"/>
+        </svg>
+      </button>
+    </h1>
+  </section>
+  <footer>
+    <strong>Straw Hat Pirates</strong>
+    <span id="hint">Select a panel</span>
+    <button id="index" aria-haspopup="dialog">
+      <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M0 2h4m3 0h15M0 9h4m3 0h15M0 16h4m3 0h15"/></svg>
+      Crew index
+    </button>
+  </footer>
+</main>
+<dialog id="crew" aria-labelledby="title">
+  <header><h2 id="title">Crew index</h2><button data-close>Close ×</button></header>
+  <div id="members"></div>
+  <p>Unofficial fan guide · Post-Wano bounties<br>© Eiichiro Oda / Shueisha, Toei Animation</p>
+</dialog>
+<dialog id="profile" aria-labelledby="name">
+  <header><button id="back">← Crew index</button><button data-close>Close ×</button></header>
+  <article>
+    <div id="headline"></div>
+    <img id="still" alt="">
+    <p id="role"></p>
+    <h2 id="name"></h2>
+    <strong id="amount"></strong>
+    <p id="note"></p>
+  </article>
+  <nav aria-label="Browse profiles">
+    <button data-step="-1">← Prev</button>
+    <output></output>
+    <button data-step="1">Next →</button>
+  </nav>
+</dialog>
+</body>
+</html>
