@@ -149,8 +149,8 @@ test('font specimens provide working local files, pairing suggestions, and type 
   const scope = {get:()=>tester,window:{},document:{createElement:element,querySelectorAll:()=>specimens}}
   runInNewContext(source.slice(source.indexOf('const typeGroups'),source.indexOf('const lightbox')),scope)
   const [faces,local] = runInNewContext('[curatedFonts,localFonts]',scope)
-  assert.equal(faces.length,22)
-  assert.equal(new Set(faces.map(f=>f.file)).size,22)
+  assert.equal(faces.length,27)
+  assert.equal(new Set(faces.map(f=>f.file)).size,27)
   for(const font of faces){
     const path = font.file.replace('/stash/','/ui/').replace(/^\/fonts\//,'/site/fonts/')
     assert.equal(readFileSync(__dirname+'/..'+path).subarray(0,4).toString(),'wOF2')
@@ -160,6 +160,9 @@ test('font specimens provide working local files, pairing suggestions, and type 
   const pixel = element('div')
   scope.renderFonts(pixel,'','Pixel')
   assert.equal(pixel.childElementCount,3)
+  const handwritten = element('div')
+  scope.renderFonts(handwritten,'','Handwritten')
+  assert.equal(handwritten.childElementCount,5)
   for(const font of local) await scope.detectFace(font)
   const list = element('div')
   scope.renderFonts(list,'','Poster')

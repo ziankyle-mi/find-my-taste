@@ -74,7 +74,15 @@ async function loadCatalog() {
   ])
   liveSites = websites
   const category = 'Templates/Design'
-  const catalog = files.filter(f => !designs || f.category!==category || f.preview!=='image/svg+xml')
+  const catalog = files.filter(f => {
+    if(designs && f.category===category && f.preview==='image/svg+xml') return false
+    // A live template can be renamed or revised while the server still has its old ZIP.
+    if(f.category==='Templates/Website' && Object.hasOwn(websites, f.id)){
+      const [title,description] = websites[f.id]
+      return f.name===title+'.zip' && f.description===description
+    }
+    return true
+  })
   const names = new Set(catalog.map(f=>f.category+'/'+f.name.toLowerCase()))
   // The running server may predate the newest website archive.
   for(const [id,[title,description]] of Object.entries(websites).reverse()){
@@ -119,7 +127,7 @@ async function loadCatalog() {
   return catalog
 }
 
-const typeGroups = ['Poster', 'Editorial', 'Interface', 'Mono', 'Pixel', 'On this Mac']
+const typeGroups = ['Poster', 'Editorial', 'Interface', 'Mono', 'Pixel', 'Handwritten', 'On this Mac']
 function bundledFont(name, group, weight, tracking, example, pair, note, size, filename, path='/stash/fonts/'){
   const slug = name.toLowerCase().replaceAll(' ','')
   return {name,group,weight,tracking,example,pair,note,filename:slug+'.woff2',file:path+(filename || slug)+'.woff2',size:size+' KB'}
@@ -169,7 +177,17 @@ const curatedFonts = [
   bundledFont('Doto','Pixel',600,'0.02em','TRACK 02','Inter',
     'Dot-matrix LED display type for transit boards, hardware counters and floor indicators.',4),
   bundledFont('Silkscreen','Pixel',400,'0em','LEVEL 01','IBM Plex Mono',
-    'Crisp low-resolution pixel type for tiny badges, cozy game menus and HUD labels.',3)
+    'Crisp low-resolution pixel type for tiny badges, cozy game menus and HUD labels.',3),
+  bundledFont('Caveat','Handwritten',500,'0em','Notes in the margin','Inter',
+    'Relaxed felt-tip handwriting for margin notes, postcard backs and sketchbook callouts.',50),
+  bundledFont('Reenie Beanie','Handwritten',400,'0.01em','meet me after rain','IBM Plex Mono',
+    'Loose ballpoint-pen scribble for photo captions, polaroid labels and indie zine accents.',18),
+  bundledFont('La Belle Aurore','Handwritten',400,'0em','Dear Manila,','Instrument Serif',
+    'Thin archival fountain-pen script for letters, diary openers and quiet editorial covers.',17),
+  bundledFont('Homemade Apple','Handwritten',400,'0em','signed by hand','Manrope',
+    'Personal ink signature lettering for artist marks, album liners and closing notes.',47),
+  bundledFont('Kalam','Handwritten',400,'0em','Sketch 04 — draft','Space Grotesk',
+    'Upright chisel-pen handwriting for architectural annotations, sticky notes and diagrams.',14)
 ]
 const fonts = Object.fromEntries(curatedFonts.map(f => [f.name, f.weight]))
 // Check exact face names locally, with bundled open-source companions when missing.

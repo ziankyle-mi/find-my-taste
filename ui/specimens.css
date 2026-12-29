@@ -18,6 +18,11 @@
 @font-face{font-family:"Departure Mono";src:url(fonts/departuremono.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Doto";src:url(fonts/doto.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Silkscreen";src:url(fonts/silkscreen.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Caveat";src:url(fonts/caveat.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Reenie Beanie";src:url(fonts/reeniebeanie.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"La Belle Aurore";src:url(fonts/labelleaurore.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Homemade Apple";src:url(fonts/homemadeapple.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kalam";src:url(fonts/kalam.woff2) format("woff2");font-weight:400;font-display:swap}
 
 #tester{margin:0 0 18px;border-bottom:1px solid #827e7a;padding:12px 0;color:var(--paper)}
 #tester::placeholder{color:var(--muted)}
