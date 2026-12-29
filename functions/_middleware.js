@@ -155,7 +155,10 @@ export async function onRequest(context) {
     const res = await env.ASSETS.fetch(
       new Request(new URL('/_vault/stash/' + target, url.origin), { method: request.method }),
     )
-    if (!res.ok) return new Response('Not Found', { status: 404, headers: { 'Cache-Control': 'no-store' } })
+    const ct = res.headers.get('Content-Type') || ''
+    if (!res.ok || (!target.endsWith('.html') && ct.includes('text/html'))) {
+      return new Response('Not Found', { status: 404, headers: { 'Cache-Control': 'no-store' } })
+    }
     return withNoStore(res)
   }
 

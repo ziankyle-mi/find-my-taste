@@ -63,7 +63,7 @@ async function api(url, options={}) {
 async function privateIndex(path, fallback){
   const res = await fetch('/stash/'+path+'/index.json',{cache:'no-store'}).catch(()=>null)
   if(res?.status===401) location.replace('/')
-  return res?.ok ? res.json() : fallback
+  return res?.ok ? res.json().catch(()=>fallback) : fallback
 }
 
 let liveSites = {}

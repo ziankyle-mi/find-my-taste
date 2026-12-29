@@ -57,11 +57,16 @@ def main():
 
     # Public wallpaper gallery at /
     copy_tree(ROOT / 'site', DIST)
+    # Prevent Cloudflare Pages SPA fallback from serving index.html with 200 on missing paths.
+    (DIST / '404.html').write_text('<!doctype html><meta charset="utf-8"><title>Not Found</title><p>Not Found</p>\n', encoding='utf-8')
 
     # Private Vault HTML + ui/ assets (blocked externally at /_vault/* by functions/_middleware.js)
     VAULT.mkdir(parents=True)
     shutil.copy2(ROOT / 'stash.html', VAULT / 'stash.html')
     copy_tree(ROOT / 'ui', VAULT / 'stash', skip=('posters/index.json',))
+    # Provide an empty public-safe index for optional posters so /stash/posters/index.json always returns valid JSON.
+    (VAULT / 'stash' / 'posters').mkdir(parents=True, exist_ok=True)
+    (VAULT / 'stash' / 'posters' / 'index.json').write_text('[]\n', encoding='utf-8')
 
     blobs_dir = VAULT / 'blobs'
     previews_dir = VAULT / 'previews'
