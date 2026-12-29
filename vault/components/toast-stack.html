@@ -1,23 +1,41 @@
 <style>
-  .toast-demo { position:relative; width:100%; height:100%; display:grid; place-items:center }
-  .toast-demo button { min-height:42px; padding:0 16px; border:1px solid #171612; background:#f5f2ea; color:#171612; font:560 13px/1 system-ui,sans-serif; cursor:pointer }
-  .toast-demo button:hover { background:#171612; color:#f5f2ea }
-  .toast-stack { position:fixed; right:12px; bottom:12px; display:grid; gap:6px; pointer-events:none }
-  .toast-stack p { margin:0; padding:9px 13px; background:#171612; color:#f5f3ed; font:500 12.5px/1.2 system-ui,sans-serif; border-radius:2px; box-shadow:0 6px 18px rgba(0,0,0,.22) }
+  .toast-demo { position:relative; width:min(92vw,300px); height:158px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:12px 0 4px; font:500 12.5px/1.2 system-ui,sans-serif; color:#171612 }
+  .toast-btn { height:34px; padding:0 13px; border:1px solid rgba(23,22,18,.16); border-radius:8px; background:#fbf9f4; color:#171612; font:560 12px/1 system-ui,sans-serif; cursor:pointer; box-shadow:0 1px 2px rgba(23,22,18,.06),inset 0 1px 0 rgba(255,255,255,.8); transition:border-color .14s ease,transform .12s cubic-bezier(.22,1,.36,1) }
+  .toast-btn:hover { border-color:rgba(23,22,18,.4) }
+  .toast-btn:active { transform:scale(.97) }
+  .toast-stack { position:relative; width:100%; height:56px }
+  .toast-item { position:absolute; left:0; right:0; bottom:0; padding:10px 12px; border:1px solid rgba(255,255,255,.1); border-radius:9px; background:#191815; color:#fbf9f4; display:flex; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 10px 26px -6px rgba(0,0,0,.34); transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease; animation:t-in .2s cubic-bezier(.22,1,.36,1) }
+  .toast-item span { display:inline-flex; align-items:center; gap:7px; font-size:12px }
+  .toast-item i { width:7px; height:7px; border-radius:50%; background:#4ade80; flex:none }
+  .toast-item button { border:1px solid rgba(251,249,244,.22); border-radius:5px; background:none; color:#fbf9f4; padding:4px 8px; font:550 11px/1 system-ui,sans-serif; cursor:pointer }
+  .toast-item button:hover { background:rgba(251,249,244,.14) }
+  .toast-item[data-pos="1"] { transform:translateY(-8px) scale(.95); opacity:.68; pointer-events:none }
+  @keyframes t-in { from { opacity:0; transform:translateY(10px) scale(.97) } to { opacity:1; transform:translateY(0) scale(1) } }
+  @media (prefers-reduced-motion:reduce) { .toast-btn,.toast-item { transition:none; animation:none } }
 </style>
 <div class="toast-demo">
-  <button type="button">Show toast</button>
+  <button class="toast-btn" type="button">+ Push notification</button>
   <div class="toast-stack" role="status" aria-live="polite"></div>
 </div>
 <script>
-  const root = document.currentScript.previousElementSibling
-  const stack = root.querySelector('.toast-stack')
-  let n = 0
-  root.querySelector('button').onclick = () => {
-    const p = document.createElement('p')
-    p.textContent = 'Saved snapshot #' + (++n)
-    stack.append(p)
-    if (stack.children.length > 2) stack.firstElementChild.remove()
-    setTimeout(() => p.remove(), 2200)
-  }
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const stack = root.querySelector('.toast-stack')
+    let n = 1
+    const layout = () => {
+      const items = [...stack.children]
+      items.forEach((el, idx) => { el.dataset.pos = String(items.length - 1 - idx) })
+    }
+    const push = msg => {
+      const el = document.createElement('div')
+      el.className = 'toast-item'
+      el.innerHTML = `<span><i></i>${msg}</span><button type="button">Undo</button>`
+      el.querySelector('button').onclick = () => { el.remove(); layout() }
+      stack.append(el)
+      while (stack.children.length > 2) stack.firstElementChild.remove()
+      layout()
+    }
+    root.querySelector('.toast-btn').onclick = () => push('Saved snapshot #' + (++n))
+    push('Saved snapshot #1 · 18 KB')
+  })()
 </script>

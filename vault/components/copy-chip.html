@@ -1,24 +1,28 @@
 <style>
-  .copy-chip { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:136px; min-height:44px; padding:0 16px; border:1px solid #171612; background:#f5f2ea; color:#171612; font:560 13px/1 system-ui,sans-serif; cursor:pointer }
-  .copy-chip:hover { background:#171612; color:#f5f2ea }
-  .copy-chip svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
-  .copy-chip .done { display:none }
-  .copy-chip.copied { background:#171612; color:#f5f2ea }
-  .copy-chip.copied .idle { display:none }
-  .copy-chip.copied .done { display:inline }
+  .cchip { height:36px; padding:0 11px 0 12px; border:1px solid rgba(23,22,18,.15); border-radius:999px; background:#fbf9f4; color:#171612; display:inline-flex; align-items:center; gap:9px; font:500 12px/1 ui-monospace,monospace; cursor:pointer; box-shadow:0 1px 2px rgba(23,22,18,.06),inset 0 1px 0 rgba(255,255,255,.85); transition:border-color .14s ease,background .16s ease,color .16s ease,transform .12s cubic-bezier(.22,1,.36,1) }
+  .cchip:hover { border-color:rgba(23,22,18,.4) }
+  .cchip:active { transform:scale(.96) }
+  .cchip i { width:9px; height:9px; border-radius:50%; background:#171612 }
+  .cchip small { padding:3px 6px; border-radius:999px; background:#efebe0; font:600 10px/1 system-ui,sans-serif; color:#171612; transition:background .16s ease,color .16s ease }
+  .cchip.ok small { background:#171612; color:#fbf9f4 }
+  @media (prefers-reduced-motion:reduce) { .cchip,.cchip small { transition:none } }
 </style>
-<button class="copy-chip" type="button" aria-live="polite">
-  <svg class="idle" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-  <svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-  <span>Copy token</span>
+<button class="cchip" type="button" aria-live="polite">
+  <i aria-hidden="true"></i>
+  <span>--ink-900</span>
+  <small>Copy</small>
 </button>
 <script>
-  const btn = document.currentScript.previousElementSibling
-  const label = btn.querySelector('span')
-  let reset
-  btn.onclick = () => {
-    clearTimeout(reset)
-    btn.classList.add('copied'); label.textContent = 'Copied'
-    reset = setTimeout(() => { btn.classList.remove('copied'); label.textContent = 'Copy token' }, 1500)
-  }
+  (() => {
+    const btn = document.currentScript.previousElementSibling
+    const badge = btn.querySelector('small')
+    let timer = 0
+    btn.onclick = () => {
+      navigator.clipboard?.writeText('#171612').catch(() => {})
+      btn.classList.add('ok')
+      badge.textContent = 'Copied ✓'
+      clearTimeout(timer)
+      timer = setTimeout(() => { btn.classList.remove('ok'); badge.textContent = 'Copy' }, 1500)
+    }
+  })()
 </script>

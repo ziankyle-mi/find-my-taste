@@ -1,21 +1,24 @@
 <style>
-  .ctx-stage { position:relative; width:min(90vw,280px); height:136px; border:1px dashed #17161255; background:#f5f2ea; display:grid; place-items:center; text-align:center; padding:12px; font:500 12.5px/1.4 system-ui,sans-serif; color:#17161299; user-select:none }
-  .ctx-stage strong { color:#171612; font-weight:600 }
-  .ctx-menu { position:fixed; margin:0; padding:4px; list-style:none; min-width:144px; border:1px solid #171612; background:#f5f2ea; box-shadow:0 12px 26px rgba(0,0,0,.18); z-index:10; transform-origin:top left; animation:ctx-in .14s cubic-bezier(.22,1,.36,1) }
+  .ctx-stage { position:relative; width:min(90vw,288px); height:146px; border:1px dashed rgba(23,22,18,.22); border-radius:10px; background:radial-gradient(rgba(23,22,18,.12) 1px,transparent 1px) 0 0/14px 14px,#fbf9f4; display:grid; place-items:end start; padding:10px 12px; font:500 11.5px/1.3 system-ui,sans-serif; color:rgba(23,22,18,.62); user-select:none }
+  .ctx-pill { padding:4px 8px; border-radius:5px; background:rgba(251,249,244,.92); border:1px solid rgba(23,22,18,.12); font:500 11px/1 ui-monospace,monospace; color:#171612 }
+  .ctx-menu { position:fixed; margin:0; padding:4px; list-style:none; min-width:168px; border:1px solid rgba(23,22,18,.14); border-radius:9px; background:#fbf9f4; box-shadow:0 4px 12px rgba(23,22,18,.08),0 14px 30px -6px rgba(23,22,18,.22); z-index:10; transform-origin:top left; animation:ctx-in .14s cubic-bezier(.22,1,.36,1) }
   .ctx-menu[hidden] { display:none }
-  .ctx-menu button { width:100%; border:0; background:none; padding:6px 10px; display:flex; justify-content:space-between; font:500 12.5px/1.2 system-ui,sans-serif; color:#171612; cursor:pointer; text-align:left }
-  .ctx-menu button:hover,.ctx-menu button:focus-visible { background:#171612; color:#f5f2ea; outline:none }
-  .ctx-menu hr { border:0; border-top:1px solid #17161224; margin:4px 0 }
+  .ctx-menu button { width:100%; border:0; border-radius:6px; background:none; padding:6px 8px; display:flex; justify-content:space-between; align-items:center; gap:14px; font:500 12px/1.2 system-ui,sans-serif; color:#171612; cursor:pointer; text-align:left }
+  .ctx-menu button small { font:500 10px/1 ui-monospace,monospace; opacity:.55 }
+  .ctx-menu button:hover,.ctx-menu button:focus-visible { background:#171612; color:#fbf9f4; outline:none }
+  .ctx-menu button[data-danger] { color:#b91c1c }
+  .ctx-menu button[data-danger]:hover,.ctx-menu button[data-danger]:focus-visible { background:#c83228; color:#fff }
+  .ctx-menu hr { border:0; border-top:1px solid rgba(23,22,18,.1); margin:4px 2px }
   @keyframes ctx-in { from { opacity:0; transform:scale(.95) } to { opacity:1; transform:scale(1) } }
   @media (prefers-reduced-motion:reduce) { .ctx-menu { animation:none } }
 </style>
 <div class="ctx-stage" tabindex="0" aria-label="Right-click or press Shift+F10 for context menu">
-  <div><strong>Right-click canvas</strong><br><span class="ctx-out">Click or tap works too</span></div>
+  <span class="ctx-pill ctx-out">Right-click canvas</span>
   <menu class="ctx-menu" role="menu" hidden>
-    <li><button type="button" role="menuitem">Inspect frame</button></li>
-    <li><button type="button" role="menuitem">Copy coordinates</button></li>
+    <li><button type="button" role="menuitem">Inspect frame<small>⌘I</small></button></li>
+    <li><button type="button" role="menuitem">Copy coordinates<small>⌘C</small></button></li>
     <li><hr></li>
-    <li><button type="button" role="menuitem">Reset canvas</button></li>
+    <li><button type="button" role="menuitem" data-danger>Reset canvas<small>⌫</small></button></li>
   </menu>
 </div>
 <script>
@@ -28,8 +31,8 @@
     const showAt = (x, y) => {
       menu.hidden = false
       const r = menu.getBoundingClientRect()
-      menu.style.left = Math.min(x, window.innerWidth - r.width - 8) + 'px'
-      menu.style.top = Math.min(y, window.innerHeight - r.height - 8) + 'px'
+      menu.style.left = Math.max(8, Math.min(x, window.innerWidth - r.width - 8)) + 'px'
+      menu.style.top = Math.max(8, Math.min(y, window.innerHeight - r.height - 8)) + 'px'
       items[0].focus()
     }
     stage.oncontextmenu = e => { e.preventDefault(); showAt(e.clientX, e.clientY) }
@@ -38,14 +41,14 @@
       if ((e.shiftKey && e.key === 'F10') || e.key === 'ContextMenu') {
         e.preventDefault()
         const r = stage.getBoundingClientRect()
-        showAt(r.left + r.width / 2, r.top + r.height / 2)
+        showAt(r.left + r.width / 2, r.top + 16)
       }
     }
     menu.onclick = e => {
       const b = e.target.closest('button')
       if (!b) return
       e.stopPropagation()
-      out.textContent = 'Selected: ' + b.textContent
+      out.textContent = 'Selected: ' + b.firstChild.textContent.trim()
       hide()
     }
     menu.onkeydown = e => {

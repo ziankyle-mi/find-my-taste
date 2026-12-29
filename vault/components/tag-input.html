@@ -1,28 +1,40 @@
 <style>
-  .tags { width:min(90vw,270px); display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:8px; border:1px solid #17161244; background:#f5f2ea; font:500 12.5px/1 system-ui,sans-serif }
-  .tags:focus-within { border-color:#171612 }
-  .tags span { display:inline-flex; align-items:center; gap:5px; padding:5px 8px; background:#171612; color:#f5f2ea }
-  .tags span button { border:0; background:none; color:inherit; padding:0; cursor:pointer; font:inherit; opacity:.75 }
-  .tags input { flex:1; min-width:72px; border:0; background:none; padding:4px; font:inherit; color:#171612; outline:none }
+  .tags { width:min(90vw,286px); min-height:42px; padding:6px 8px; border:1px solid rgba(23,22,18,.16); border-radius:9px; background:#fbf9f4; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font:500 12px/1.2 system-ui,sans-serif; color:#171612; box-shadow:0 1px 2px rgba(23,22,18,.05),inset 0 1px 0 rgba(255,255,255,.85); transition:border-color .14s ease,box-shadow .14s ease }
+  .tags:focus-within { border-color:#171612; box-shadow:0 0 0 3px rgba(23,22,18,.08) }
+  .tags span { display:inline-flex; align-items:center; gap:5px; padding:4px 6px 4px 8px; border-radius:5px; background:#171612; color:#fbf9f4; font-size:11.5px }
+  .tags span button { border:0; border-radius:3px; background:none; color:rgba(251,249,244,.75); padding:0 2px; font:600 13px/1 system-ui,sans-serif; cursor:pointer }
+  .tags span button:hover { color:#fff; background:rgba(255,255,255,.16) }
+  .tags input { flex:1 0 64px; min-width:0; border:0; background:none; padding:4px 2px; font:inherit; color:inherit; outline:none }
+  .tags input::placeholder { color:rgba(23,22,18,.48) }
 </style>
-<div class="tags">
+<div class="tags" aria-label="Tag input">
   <span>swiss<button type="button" aria-label="Remove swiss">×</button></span>
-  <span>mono<button type="button" aria-label="Remove mono">×</button></span>
-  <input type="text" placeholder="Add tag…" aria-label="Add tag">
+  <span>editorial<button type="button" aria-label="Remove editorial">×</button></span>
+  <input type="text" placeholder="Add tag..." aria-label="Add tag">
 </div>
 <script>
-  const box = document.currentScript.previousElementSibling
-  const input = box.querySelector('input')
-  box.onclick = e => { const b = e.target.closest('button'); if (b) b.parentElement.remove() }
-  input.onkeydown = e => {
-    if (e.key === 'Enter' && input.value.trim()) {
-      e.preventDefault()
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const input = root.querySelector('input')
+    const add = text => {
+      const clean = text.trim().toLowerCase()
+      if (!clean) return
       const chip = document.createElement('span')
-      chip.textContent = input.value.trim()
-      const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = '×'
-      chip.append(rm); box.insertBefore(chip, input); input.value = ''
-    } else if (e.key === 'Backspace' && !input.value && input.previousElementSibling) {
-      input.previousElementSibling.remove()
+      chip.append(clean)
+      const x = document.createElement('button')
+      x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + clean)
+      x.onclick = () => chip.remove()
+      chip.append(x)
+      root.insertBefore(chip, input)
     }
-  }
+    root.querySelectorAll('span button').forEach(b => b.onclick = () => b.parentElement.remove())
+    input.onkeydown = e => {
+      if ((e.key === 'Enter' || e.key === ',') && input.value.trim()) {
+        e.preventDefault(); add(input.value.replace(/,/g, '')); input.value = ''
+      } else if (e.key === 'Backspace' && !input.value) {
+        const last = input.previousElementSibling
+        if (last) last.remove()
+      }
+    }
+  })()
 </script>

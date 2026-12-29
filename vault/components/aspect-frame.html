@@ -1,0 +1,33 @@
+<style>
+  .aframe { width:min(92vw,306px); display:grid; gap:10px; justify-items:center; font:500 11.5px/1 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums }
+  .aframe-stage { height:102px; width:100%; display:grid; place-items:center }
+  .aframe-box { position:relative; width:168px; height:94px; border-radius:6px; background:linear-gradient(135deg,#171612 0 46%,#c83228 46% 68%,#e8e2d4 68%); box-shadow:0 6px 18px -4px rgba(23,22,18,.28),0 0 0 1px rgba(23,22,18,.18); transition:width .24s cubic-bezier(.22,1,.36,1),height .24s cubic-bezier(.22,1,.36,1) }
+  .aframe-box span { position:absolute; left:7px; bottom:6px; padding:2px 5px; border-radius:3px; background:rgba(251,249,244,.92); font:600 9.5px/1 ui-monospace,monospace; color:#171612 }
+  .aframe-bar { display:inline-flex; gap:3px; padding:3px; border:1px solid rgba(23,22,18,.14); border-radius:8px; background:#fbf9f4 }
+  .aframe-bar button { border:0; border-radius:5px; background:none; padding:5px 9px; font:600 10.5px/1 ui-monospace,monospace; color:rgba(23,22,18,.62); cursor:pointer }
+  .aframe-bar button[aria-pressed="true"] { background:#171612; color:#fbf9f4 }
+  @media (prefers-reduced-motion:reduce) { .aframe-box { transition:none } }
+</style>
+<div class="aframe">
+  <div class="aframe-stage"><div class="aframe-box"><span>1920 × 1080</span></div></div>
+  <div class="aframe-bar" role="group" aria-label="Aspect ratio">
+    <button type="button" data-w="168" data-h="94" data-res="1920 × 1080" aria-pressed="true">16:9</button>
+    <button type="button" data-w="126" data-h="94" data-res="1600 × 1200" aria-pressed="false">4:3</button>
+    <button type="button" data-w="94" data-h="94" data-res="1200 × 1200" aria-pressed="false">1:1</button>
+    <button type="button" data-w="54" data-h="96" data-res="1080 × 1920" aria-pressed="false">9:16</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const box = root.querySelector('.aframe-box')
+    const res = box.querySelector('span')
+    const btns = [...root.querySelectorAll('.aframe-bar button')]
+    btns.forEach(btn => btn.onclick = () => {
+      btns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
+      box.style.width = btn.dataset.w + 'px'
+      box.style.height = btn.dataset.h + 'px'
+      res.textContent = btn.dataset.res
+    })
+  })()
+</script>

@@ -1,21 +1,21 @@
 <style>
-  .cinput { width:min(88vw,268px); display:grid; gap:10px; font:500 13px/1.2 system-ui,sans-serif; color:#171612 }
-  .cinput-bar { display:flex; align-items:center; gap:9px; border-bottom:1.5px solid #17161255; padding:6px 0 }
+  .cinput { width:min(90vw,280px); padding:13px 14px; border:1px solid rgba(23,22,18,.12); border-radius:10px; background:#fbf9f4; display:grid; gap:11px; font:500 13px/1.2 system-ui,sans-serif; color:#171612; box-shadow:0 1px 2px rgba(23,22,18,.04),inset 0 1px 0 rgba(255,255,255,.8) }
+  .cinput-bar { display:flex; align-items:center; gap:9px; border-bottom:1px solid rgba(23,22,18,.14); padding:0 0 9px }
   .cinput-bar:focus-within { border-color:#171612 }
-  .cinput-chip { width:22px; height:22px; border:1px solid #17161233; flex:none; transition:background .16s ease }
-  .cinput-bar input { flex:1; min-width:0; border:0; background:none; font:600 14px/1 ui-monospace,monospace; letter-spacing:.04em; text-transform:uppercase; color:inherit; outline:none }
-  .cinput-bar output { font:500 11px/1 ui-monospace,monospace; font-variant-numeric:tabular-nums; color:#17161299 }
-  .cinput-swatches { display:flex; gap:8px }
-  .cinput-swatches button { width:24px; height:24px; border:1px solid #17161233; padding:0; cursor:pointer; transition:transform .14s cubic-bezier(.22,1,.36,1) }
+  .cinput-chip { width:22px; height:22px; border-radius:6px; box-shadow:inset 0 0 0 1px rgba(23,22,18,.16); flex:none; transition:background .16s ease }
+  .cinput-bar input { flex:1; min-width:0; border:0; background:none; font:600 13.5px/1 ui-monospace,monospace; letter-spacing:.04em; text-transform:uppercase; color:inherit; outline:none }
+  .cinput-bar output { padding:3px 6px; border-radius:4px; background:#efebe0; font:600 10.5px/1 ui-monospace,monospace; font-variant-numeric:tabular-nums; color:#171612 }
+  .cinput-swatches { display:grid; grid-template-columns:repeat(6,1fr); gap:8px }
+  .cinput-swatches button { height:24px; border:0; border-radius:6px; padding:0; cursor:pointer; box-shadow:inset 0 0 0 1px rgba(23,22,18,.16); transition:transform .14s cubic-bezier(.22,1,.36,1),box-shadow .14s ease }
   .cinput-swatches button:hover { transform:translateY(-2px) }
-  .cinput-swatches button[aria-pressed="true"] { outline:2px solid #171612; outline-offset:2px }
+  .cinput-swatches button[aria-pressed="true"] { box-shadow:0 0 0 2px #fbf9f4,0 0 0 3.5px #171612 }
   @media (prefers-reduced-motion:reduce) { .cinput-chip,.cinput-swatches button { transition:none } }
 </style>
 <div class="cinput">
   <div class="cinput-bar">
     <span class="cinput-chip" style="background:#C83228" aria-hidden="true"></span>
     <input type="text" value="#C83228" maxlength="7" aria-label="Hex color value" spellcheck="false">
-    <output aria-live="polite">4.9:1 AA</output>
+    <output aria-live="polite">4.8:1 AA</output>
   </div>
   <div class="cinput-swatches" role="group" aria-label="Preset swatches">
     <button type="button" style="background:#171612" data-hex="#171612" aria-label="Ink black" aria-pressed="false"></button>
@@ -23,6 +23,7 @@
     <button type="button" style="background:#1D4ED8" data-hex="#1D4ED8" aria-label="Cobalt blue" aria-pressed="false"></button>
     <button type="button" style="background:#2F6A4A" data-hex="#2F6A4A" aria-label="Pine green" aria-pressed="false"></button>
     <button type="button" style="background:#B45309" data-hex="#B45309" aria-label="Ochre amber" aria-pressed="false"></button>
+    <button type="button" style="background:#6D28D9" data-hex="#6D28D9" aria-label="Ultraviolet" aria-pressed="false"></button>
   </div>
 </div>
 <script>
@@ -37,7 +38,7 @@
       const [r, g, b] = rgb.map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
       return .2126 * r + .7152 * g + .0722 * b
     }
-    const paperL = lum('#F5F2EA')
+    const paperL = lum('#FBF9F4')
     const apply = hex => {
       const clean = hex.toUpperCase()
       chip.style.background = clean

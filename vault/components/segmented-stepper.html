@@ -1,0 +1,36 @@
+<style>
+  .sstep { width:min(90vw,286px); padding:13px 14px; border:1px solid rgba(23,22,18,.12); border-radius:10px; background:#fbf9f4; display:grid; gap:10px; font:500 12px/1 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums; box-shadow:0 1px 2px rgba(23,22,18,.04),inset 0 1px 0 rgba(255,255,255,.8) }
+  .sstep-head { display:flex; justify-content:space-between; align-items:baseline }
+  .sstep-head span { font:600 10px/1 ui-monospace,monospace; letter-spacing:.07em; text-transform:uppercase; color:rgba(23,22,18,.58) }
+  .sstep-head strong { font:600 11.5px/1 ui-monospace,monospace }
+  .sstep-rail { position:relative; display:grid; grid-template-columns:repeat(4,1fr); padding:3px; border-radius:8px; background:#e7e2d6; box-shadow:inset 0 1px 2px rgba(23,22,18,.08) }
+  .sstep-thumb { position:absolute; top:3px; bottom:3px; left:3px; width:calc((100% - 6px) / 4); border-radius:6px; background:#fbf9f4; box-shadow:0 1px 3px rgba(23,22,18,.16),0 0 0 1px rgba(23,22,18,.06); transition:transform .22s cubic-bezier(.22,1,.36,1) }
+  .sstep-rail button { position:relative; z-index:1; height:30px; border:0; background:none; font:600 11.5px/1 ui-monospace,monospace; color:rgba(23,22,18,.62); cursor:pointer; transition:color .14s ease }
+  .sstep-rail button[aria-pressed="true"] { color:#171612 }
+  @media (prefers-reduced-motion:reduce) { .sstep-thumb,.sstep-rail button { transition:none } }
+</style>
+<div class="sstep">
+  <div class="sstep-head"><span>Export scale</span><strong>1440 × 900 px</strong></div>
+  <div class="sstep-rail" role="group" aria-label="Export scale">
+    <i class="sstep-thumb" aria-hidden="true"></i>
+    <button type="button" data-i="0" data-res="720 × 450 px" aria-pressed="false">1×</button>
+    <button type="button" data-i="1" data-res="1080 × 675 px" aria-pressed="false">1.5×</button>
+    <button type="button" data-i="2" data-res="1440 × 900 px" aria-pressed="true">2×</button>
+    <button type="button" data-i="3" data-res="2160 × 1350 px" aria-pressed="false">3×</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const out = root.querySelector('strong')
+    const thumb = root.querySelector('.sstep-thumb')
+    const btns = [...root.querySelectorAll('button')]
+    const pick = idx => {
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)))
+      thumb.style.transform = `translateX(${idx * 100}%)`
+      out.textContent = btns[idx].dataset.res
+    }
+    btns.forEach((b, i) => b.onclick = () => pick(i))
+    pick(2)
+  })()
+</script>

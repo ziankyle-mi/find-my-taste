@@ -1,32 +1,40 @@
 <style>
-  .dual { width:min(88vw,250px); display:grid; gap:12px; font:500 12px/1 ui-monospace,monospace; color:#171612 }
-  .dual header { display:flex; justify-content:space-between; font-variant-numeric:tabular-nums }
-  .dual .track { position:relative; height:24px; display:flex; align-items:center }
-  .dual .rail { position:absolute; left:0; right:0; height:2px; background:#17161233 }
-  .dual .fill { position:absolute; height:3px; background:#171612 }
-  .dual input { position:absolute; width:100%; margin:0; pointer-events:none; -webkit-appearance:none; appearance:none; background:none }
-  .dual input::-webkit-slider-thumb { pointer-events:auto; -webkit-appearance:none; width:16px; height:16px; border-radius:50%; background:#171612; border:2px solid #eae7df; cursor:pointer }
+  .drange { width:min(90vw,284px); padding:13px 15px; border:1px solid rgba(23,22,18,.12); border-radius:10px; background:#fbf9f4; display:grid; gap:10px; font:500 12px/1 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums; box-shadow:0 1px 2px rgba(23,22,18,.04),inset 0 1px 0 rgba(255,255,255,.8) }
+  .drange-head { display:flex; justify-content:space-between; align-items:baseline }
+  .drange-head span { font:600 10px/1 ui-monospace,monospace; letter-spacing:.07em; text-transform:uppercase; color:rgba(23,22,18,.58) }
+  .drange-head strong { font:600 12.5px/1 ui-monospace,monospace }
+  .drange-rail { position:relative; height:24px; display:flex; align-items:center }
+  .drange-track { position:absolute; left:0; right:0; height:5px; border-radius:99px; background:#e2ddd1; box-shadow:inset 0 1px 2px rgba(23,22,18,.1) }
+  .drange-fill { position:absolute; height:5px; border-radius:99px; background:#171612 }
+  .drange-rail input { position:absolute; left:0; right:0; width:100%; margin:0; background:none; pointer-events:none; -webkit-appearance:none; appearance:none }
+  .drange-rail input::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:#fbf9f4; border:2px solid #171612; box-shadow:0 1px 4px rgba(0,0,0,.22); pointer-events:auto; cursor:ew-resize }
+  .drange-rail input::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:#fbf9f4; border:2px solid #171612; box-shadow:0 1px 4px rgba(0,0,0,.22); pointer-events:auto; cursor:ew-resize }
 </style>
-<div class="dual" role="group" aria-label="Range bounds">
-  <header><span>RANGE</span><output>20 – 80</output></header>
-  <div class="track">
-    <span class="rail"></span><span class="fill"></span>
-    <input type="range" min="0" max="100" value="20" aria-label="Minimum">
-    <input type="range" min="0" max="100" value="80" aria-label="Maximum">
+<div class="drange">
+  <div class="drange-head"><span>Price range</span><strong>$24 – $78</strong></div>
+  <div class="drange-rail">
+    <div class="drange-track"></div>
+    <div class="drange-fill"></div>
+    <input type="range" min="0" max="100" value="24" aria-label="Minimum price">
+    <input type="range" min="0" max="100" value="78" aria-label="Maximum price">
   </div>
 </div>
 <script>
-  const root = document.currentScript.previousElementSibling
-  const [a, b] = root.querySelectorAll('input')
-  const fill = root.querySelector('.fill')
-  const out = root.querySelector('output')
-  const sync = () => {
-    const lo = Math.min(+a.value, +b.value)
-    const hi = Math.max(+a.value, +b.value)
-    fill.style.left = lo + '%'
-    fill.style.width = (hi - lo) + '%'
-    out.textContent = lo + ' – ' + hi
-  }
-  a.oninput = b.oninput = sync
-  sync()
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const [lo, hi] = root.querySelectorAll('input')
+    const fill = root.querySelector('.drange-fill')
+    const out = root.querySelector('strong')
+    const sync = e => {
+      if (Number(lo.value) > Number(hi.value) - 8) {
+        if (e && e.target === lo) lo.value = Number(hi.value) - 8
+        else hi.value = Number(lo.value) + 8
+      }
+      fill.style.left = lo.value + '%'
+      fill.style.right = (100 - hi.value) + '%'
+      out.textContent = `$${lo.value} – $${hi.value}`
+    }
+    lo.oninput = hi.oninput = sync
+    sync()
+  })()
 </script>

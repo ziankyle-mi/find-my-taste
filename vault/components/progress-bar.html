@@ -1,25 +1,43 @@
 <style>
-  .prog { width:min(88vw,250px); display:grid; gap:10px; font:500 12px/1 ui-monospace,monospace; color:#171612 }
-  .prog header { display:flex; justify-content:space-between; align-items:center; font-variant-numeric:tabular-nums }
-  .prog button { border:0; background:none; padding:0; font:inherit; color:inherit; text-decoration:underline; text-underline-offset:4px; cursor:pointer }
-  .prog .bar { height:4px; background:#17161224; overflow:hidden }
-  .prog .bar i { display:block; height:100%; width:64%; background:#171612 }
-  @media (prefers-reduced-motion:no-preference) { .prog .bar i { transition:width .35s cubic-bezier(.22,1,.36,1) } }
+  .pbar { width:min(90vw,286px); padding:14px 16px; border:1px solid rgba(23,22,18,.12); border-radius:10px; background:#fbf9f4; display:grid; gap:10px; font:500 12px/1.2 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums; box-shadow:0 1px 2px rgba(23,22,18,.04),inset 0 1px 0 rgba(255,255,255,.8) }
+  .pbar-top { display:flex; justify-content:space-between; align-items:center; gap:8px }
+  .pbar-top span { font:560 12.5px/1 system-ui,sans-serif }
+  .pbar-top strong { font:600 12px/1 ui-monospace,monospace }
+  .pbar-track { height:6px; border-radius:99px; background:#e5e0d3; overflow:hidden }
+  .pbar-fill { height:100%; width:68%; border-radius:99px; background:#171612; transition:width .36s cubic-bezier(.22,1,.36,1) }
+  .pbar-foot { display:flex; justify-content:space-between; align-items:center }
+  .pbar-foot small { font:400 10.5px/1 ui-monospace,monospace; color:rgba(23,22,18,.58) }
+  .pbar-foot button { border:1px solid rgba(23,22,18,.18); border-radius:5px; background:#fffdf8; color:#171612; padding:4px 9px; font:560 11px/1 system-ui,sans-serif; cursor:pointer }
+  .pbar-foot button:hover { background:#171612; color:#fbf9f4; border-color:#171612 }
+  @media (prefers-reduced-motion:reduce) { .pbar-fill { transition:none } }
 </style>
-<div class="prog">
-  <header><button type="button">Run</button><output>64%</output></header>
-  <div class="bar"><i style="width:64%"></i></div>
+<div class="pbar">
+  <div class="pbar-top"><span>Building archive</span><strong>68%</strong></div>
+  <div class="pbar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><div class="pbar-fill"></div></div>
+  <div class="pbar-foot"><small>17 of 25 plates</small><button type="button">Run</button></div>
 </div>
 <script>
-  const root = document.currentScript.previousElementSibling
-  const btn = root.querySelector('button'), out = root.querySelector('output'), bar = root.querySelector('.bar i')
-  let pct = 64, t
-  btn.onclick = () => {
-    clearInterval(t); pct = 0
-    t = setInterval(() => {
-      pct = Math.min(100, pct + 18)
-      bar.style.width = pct + '%'; out.textContent = pct + '%'
-      if (pct >= 100) clearInterval(t)
-    }, 180)
-  }
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const fill = root.querySelector('.pbar-fill')
+    const track = root.querySelector('.pbar-track')
+    const pct = root.querySelector('strong')
+    const sub = root.querySelector('small')
+    let timer = 0
+    const set = v => {
+      fill.style.width = v + '%'
+      track.setAttribute('aria-valuenow', String(v))
+      pct.textContent = v + '%'
+      sub.textContent = v === 100 ? 'Complete · 25 plates' : `${Math.round(v / 4)} of 25 plates`
+    }
+    root.querySelector('button').onclick = () => {
+      clearInterval(timer)
+      let v = 0; set(0)
+      timer = setInterval(() => {
+        v = Math.min(100, v + 14 + Math.floor(Math.random() * 12))
+        set(v)
+        if (v >= 100) clearInterval(timer)
+      }, 220)
+    }
+  })()
 </script>

@@ -1,15 +1,32 @@
 <style>
-  .viewfinder { position:relative; width:100%; height:160px; overflow:hidden; display:grid; place-items:center; cursor:crosshair; font:16px system-ui,sans-serif; user-select:none }
-  .viewfinder i { position:absolute; left:0; top:0; width:50px; height:50px; pointer-events:none; border:2px solid currentColor; mask:linear-gradient(to right,#000 10px,transparent 10px calc(100% - 10px),#000 0),linear-gradient(to bottom,#000 10px,transparent 10px calc(100% - 10px),#000 0); mask-composite:intersect; transform:translate(16px,16px) }
-  @media (pointer:fine) { .viewfinder { cursor:none } }
+  .vf { position:relative; width:min(90vw,286px); height:148px; border:1px solid rgba(23,22,18,.14); border-radius:10px; background:radial-gradient(rgba(23,22,18,.12) 1px,transparent 1px) 0 0/16px 16px,#fbf9f4; overflow:hidden; cursor:crosshair; user-select:none }
+  .vf-hud { position:absolute; left:10px; right:10px; bottom:8px; display:flex; justify-content:space-between; font:500 10px/1 ui-monospace,monospace; font-variant-numeric:tabular-nums; color:rgba(23,22,18,.58); pointer-events:none }
+  .vf-ret { position:absolute; left:50%; top:46%; width:64px; height:48px; transform:translate(-50%,-50%); pointer-events:none; transition:left .08s ease-out,top .08s ease-out }
+  .vf-ret i { position:absolute; width:10px; height:10px; border-color:#171612; border-style:solid }
+  .vf-ret i:nth-child(1) { left:0; top:0; border-width:1.6px 0 0 1.6px }
+  .vf-ret i:nth-child(2) { right:0; top:0; border-width:1.6px 1.6px 0 0 }
+  .vf-ret i:nth-child(3) { left:0; bottom:0; border-width:0 0 1.6px 1.6px }
+  .vf-ret i:nth-child(4) { right:0; bottom:0; border-width:0 1.6px 1.6px 0 }
+  .vf-ret b { position:absolute; left:50%; top:50%; width:4px; height:4px; border-radius:50%; background:#c83228; transform:translate(-50%,-50%) }
+  @media (prefers-reduced-motion:reduce) { .vf-ret { transition:none } }
 </style>
-<div class="viewfinder"><span>Move or tap</span><i aria-hidden="true"></i></div>
+<div class="vf" aria-label="Move pointer to aim viewfinder">
+  <span class="vf-ret" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+  <div class="vf-hud"><span>AF-S · 35MM</span><span class="vf-xy">X 143 · Y 068</span></div>
+</div>
 <script>
-  {
-    const frame = document.currentScript.previousElementSibling
-    frame.onpointerdown = frame.onpointermove = function (event) {
-      const rect = this.getBoundingClientRect()
-      this.lastElementChild.style.transform = 'translate('+(event.clientX-rect.left-27)+'px,'+(event.clientY-rect.top-27)+'px)'
+  (() => {
+    const vf = document.currentScript.previousElementSibling
+    const ret = vf.querySelector('.vf-ret')
+    const xy = vf.querySelector('.vf-xy')
+    const move = e => {
+      const r = vf.getBoundingClientRect()
+      const x = Math.max(36, Math.min(r.width - 36, e.clientX - r.left))
+      const y = Math.max(28, Math.min(r.height - 34, e.clientY - r.top))
+      ret.style.left = x + 'px'
+      ret.style.top = y + 'px'
+      xy.textContent = `X ${String(Math.round(x)).padStart(3, '0')} · Y ${String(Math.round(y)).padStart(3, '0')}`
     }
-  }
+    vf.onpointermove = vf.onpointerdown = move
+  })()
 </script>

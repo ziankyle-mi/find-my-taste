@@ -1,14 +1,16 @@
 <style>
-  .vbar { width:min(92vw,306px); display:grid; gap:9px; font:500 12px/1.2 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums }
+  .vbar { width:min(92vw,312px); padding:13px 14px; border:1px solid rgba(23,22,18,.12); border-radius:10px; background:#fbf9f4; display:grid; gap:8px; font:500 12px/1.2 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums; box-shadow:0 1px 2px rgba(23,22,18,.04),inset 0 1px 0 rgba(255,255,255,.8) }
   .vbar-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px }
-  .vbar-head strong { font:600 12.5px/1 system-ui,sans-serif }
-  .vbar-head span { font:500 11px/1 ui-monospace,monospace; color:#17161288 }
-  .vbar-track { position:relative; display:flex; align-items:center; gap:3px; height:26px; cursor:ew-resize; touch-action:none; user-select:none }
-  .vbar-seg { position:relative; height:4px; background:#17161229; overflow:hidden; transition:height .14s cubic-bezier(.22,1,.36,1) }
+  .vbar-head strong { font:620 12.5px/1 system-ui,sans-serif; letter-spacing:-.01em }
+  .vbar-head span { font:500 11px/1 ui-monospace,monospace; color:rgba(23,22,18,.62) }
+  .vbar-track { position:relative; display:flex; align-items:center; gap:3px; height:24px; cursor:ew-resize; touch-action:none; user-select:none }
+  .vbar-seg { position:relative; height:4px; border-radius:99px; background:rgba(23,22,18,.14); overflow:hidden; transition:height .14s cubic-bezier(.22,1,.36,1) }
   .vbar-seg i { position:absolute; inset:0 auto 0 0; background:#171612; width:0% }
   .vbar-seg.active { height:7px }
   .vbar-seg.active i { background:#c83228 }
-  .vbar-labels { display:flex; justify-content:space-between; font:500 10px/1 ui-monospace,monospace; color:#17161278 }
+  .vbar-knob { position:absolute; top:50%; width:12px; height:12px; border-radius:50%; background:#fbf9f4; border:2px solid #c83228; box-shadow:0 1px 4px rgba(0,0,0,.22); transform:translate(-50%,-50%); pointer-events:none }
+  .vbar-labels { position:relative; height:12px; font:500 10px/1 ui-monospace,monospace; color:rgba(23,22,18,.55) }
+  .vbar-labels span { position:absolute; top:0 }
   @media (prefers-reduced-motion:reduce) { .vbar-seg { transition:none } }
 </style>
 <div class="vbar">
@@ -16,8 +18,10 @@
     <strong class="vbar-title">02 · Layout Grid</strong>
     <span class="vbar-time">00:46 / 02:10</span>
   </div>
-  <div class="vbar-track" role="slider" tabindex="0" aria-label="Video chapter timeline" aria-valuemin="0" aria-valuemax="130" aria-valuenow="46"></div>
-  <div class="vbar-labels"><span>00:00</span><span>00:24</span><span>01:02</span><span>01:40</span></div>
+  <div class="vbar-track" role="slider" tabindex="0" aria-label="Video chapter timeline" aria-valuemin="0" aria-valuemax="130" aria-valuenow="46">
+    <span class="vbar-knob" aria-hidden="true"></span>
+  </div>
+  <div class="vbar-labels" aria-hidden="true"></div>
 </div>
 <script>
   (() => {
@@ -25,6 +29,8 @@
     const title = root.querySelector('.vbar-title')
     const time = root.querySelector('.vbar-time')
     const track = root.querySelector('.vbar-track')
+    const knob = track.querySelector('.vbar-knob')
+    const labelsEl = root.querySelector('.vbar-labels')
     const chapters = [
       ['01 · Intro', 0, 24],
       ['02 · Layout Grid', 24, 62],
@@ -32,21 +38,26 @@
       ['04 · Export & Ship', 100, 130]
     ]
     const total = 130
+    const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0')
     const segs = chapters.map(([, s, e]) => {
       const seg = document.createElement('div')
       seg.className = 'vbar-seg'
       seg.style.flex = String(e - s)
       seg.innerHTML = '<i></i>'
-      track.append(seg)
+      track.insertBefore(seg, knob)
+      const mark = document.createElement('span')
+      mark.textContent = fmt(s)
+      mark.style.left = (s / total * 100).toFixed(2) + '%'
+      labelsEl.append(mark)
       return seg
     })
     let sec = 46, hoverChap = -1
-    const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0')
     const paint = () => {
       const cur = chapters.findIndex(([, s, e], i) => sec >= s && (sec < e || i === chapters.length - 1))
       const focusChap = hoverChap >= 0 ? hoverChap : cur
       title.textContent = chapters[focusChap][0]
       time.textContent = fmt(sec) + ' / ' + fmt(total)
+      knob.style.left = (sec / total * 100) + '%'
       track.setAttribute('aria-valuenow', String(Math.round(sec)))
       chapters.forEach(([, s, e], i) => {
         const pct = Math.max(0, Math.min(1, (sec - s) / (e - s))) * 100

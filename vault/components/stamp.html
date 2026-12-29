@@ -1,17 +1,25 @@
 <style>
-  .approval-stamp { display:inline-grid; place-items:center; cursor:pointer; background:none; border:2px dashed; padding:12px 21px; color:inherit; font:700 16px/1.2 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em }
-  .approval-stamp span { grid-area:1/1 }
-  .approval-stamp[aria-pressed=true] { border:5px double; padding:9px 18px; color:#a82212; transform:rotate(-7deg) }
-  .approval-stamp[aria-pressed=false] span:last-child,.approval-stamp[aria-pressed=true] span:first-child { visibility:hidden }
-  @media (prefers-reduced-motion:no-preference) {
-    .approval-stamp[aria-pressed=true] { animation:press-proof .22s ease-out }
-    @keyframes press-proof { from { transform:scale(1.24) rotate(-12deg); opacity:.45 } 65% { transform:scale(.94) rotate(-7deg) } }
-  }
+  .hanko { position:relative; border:2px solid #c83228; border-radius:5px; padding:4px; background:transparent; color:#c83228; cursor:pointer; transform:rotate(-3.5deg); transition:transform .18s cubic-bezier(.22,1,.36,1),background .18s ease,color .18s ease }
+  .hanko-in { display:grid; gap:3px; padding:7px 14px; border:1px solid #c83228; border-radius:2px; text-align:center }
+  .hanko strong { font:750 13px/1 system-ui,sans-serif; letter-spacing:.18em; text-indent:.18em; text-transform:uppercase }
+  .hanko small { font:600 9.5px/1 ui-monospace,monospace; letter-spacing:.1em; opacity:.8 }
+  .hanko:hover { transform:rotate(-2deg) scale(1.03) }
+  .hanko:active { transform:rotate(-4deg) scale(.94) }
+  .hanko[aria-pressed="true"] { background:#c83228; color:#fbf9f4; transform:rotate(-1.5deg) }
+  .hanko[aria-pressed="true"] .hanko-in { border-color:rgba(251,249,244,.55) }
+  @media (prefers-reduced-motion:reduce) { .hanko { transition:none } }
 </style>
-<button type="button" class="approval-stamp" aria-pressed="false" aria-label="Approve proof"><span>Approve</span><span>Approved</span></button>
+<button class="hanko" type="button" aria-pressed="false">
+  <span class="hanko-in"><strong>Approved</strong><small>2026 · 12 · PROOF</small></span>
+</button>
 <script>
-  document.currentScript.previousElementSibling.onclick = function () {
-    this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')
-    this.dispatchEvent(new Event('change',{bubbles:true}))
-  }
+  (() => {
+    const btn = document.currentScript.previousElementSibling
+    const title = btn.querySelector('strong')
+    btn.onclick = () => {
+      const next = btn.getAttribute('aria-pressed') !== 'true'
+      btn.setAttribute('aria-pressed', String(next))
+      title.textContent = next ? 'Stamped' : 'Approved'
+    }
+  })()
 </script>

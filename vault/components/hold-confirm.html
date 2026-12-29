@@ -1,23 +1,38 @@
 <style>
-  .hold { position:relative; overflow:hidden; min-width:176px; min-height:44px; padding:0 18px; border:1px solid #b42318; background:transparent; color:#b42318; font:600 13px/1 system-ui,sans-serif; cursor:pointer; user-select:none }
-  .hold i { position:absolute; inset:0; background:#b42318; transform:scaleX(0); transform-origin:left; pointer-events:none }
-  .hold span { position:relative; z-index:1 }
-  .hold.holding i { transform:scaleX(1); transition:transform 900ms linear }
-  .hold.holding,.hold.done { color:#fff }
-  .hold.done i { transform:scaleX(1) }
+  .hbtn { position:relative; overflow:hidden; min-width:186px; height:40px; padding:0 16px; border:1px solid rgba(200,50,40,.35); border-radius:9px; background:#fbf9f4; color:#b91c1c; font:580 12.5px/1 system-ui,sans-serif; display:inline-flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; user-select:none; box-shadow:0 1px 2px rgba(23,22,18,.06); transition:transform .12s cubic-bezier(.22,1,.36,1),border-color .14s ease }
+  .hbtn:active { transform:scale(.98) }
+  .hbtn i { position:absolute; inset:0; background:#c83228; transform:scaleX(0); transform-origin:left center; transition:transform .15s ease-out }
+  .hbtn.holding i { transform:scaleX(1); transition:transform .8s linear }
+  .hbtn.done { border-color:#171612; background:#171612; color:#fbf9f4 }
+  .hbtn.done i { transform:scaleX(0); transition:none }
+  .hbtn span,.hbtn small { position:relative; z-index:1 }
+  .hbtn small { font:500 10px/1 ui-monospace,monospace; opacity:.72 }
+  .hbtn.holding span,.hbtn.holding small { color:#fff }
+  @media (prefers-reduced-motion:reduce) { .hbtn,.hbtn i { transition:none } }
 </style>
-<button class="hold" type="button"><i></i><span>Hold to delete</span></button>
+<button class="hbtn" type="button">
+  <i aria-hidden="true"></i>
+  <span>Hold to purge</span>
+  <small>0.8s</small>
+</button>
 <script>
-  const btn = document.currentScript.previousElementSibling
-  const text = btn.querySelector('span')
-  let timer
-  const start = () => {
-    btn.classList.remove('done'); btn.classList.add('holding')
-    timer = setTimeout(() => { btn.classList.remove('holding'); btn.classList.add('done'); text.textContent = 'Deleted' }, 900)
-  }
-  const stop = () => {
-    clearTimeout(timer); btn.classList.remove('holding')
-    if (btn.classList.contains('done')) setTimeout(() => { btn.classList.remove('done'); text.textContent = 'Hold to delete' }, 1100)
-  }
-  btn.onpointerdown = start; btn.onpointerup = btn.onpointerleave = btn.onpointercancel = stop
+  (() => {
+    const btn = document.currentScript.previousElementSibling
+    const text = btn.querySelector('span')
+    const hint = btn.querySelector('small')
+    let timer = 0
+    const start = () => {
+      if (btn.classList.contains('done')) {
+        btn.classList.remove('done'); text.textContent = 'Hold to purge'; hint.textContent = '0.8s'; return
+      }
+      btn.classList.add('holding')
+      timer = setTimeout(() => {
+        btn.classList.remove('holding'); btn.classList.add('done')
+        text.textContent = 'Purged · reset'; hint.textContent = '✓'
+      }, 800)
+    }
+    const cancel = () => { clearTimeout(timer); btn.classList.remove('holding') }
+    btn.onpointerdown = start
+    btn.onpointerup = btn.onpointerleave = btn.onpointercancel = cancel
+  })()
 </script>

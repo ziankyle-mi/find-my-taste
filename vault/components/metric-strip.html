@@ -1,54 +1,78 @@
 <style>
-  .kpis { width:min(92vw,306px); display:grid; gap:10px; font:500 12px/1.2 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums }
-  .kpis-top { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #17161226; padding-bottom:6px }
-  .kpis-top span { font:500 10.5px/1 ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:#17161288 }
-  .kpis-tabs { display:inline-flex; gap:4px }
-  .kpis-tabs button { border:0; background:none; padding:3px 7px; font:600 10.5px/1 ui-monospace,monospace; color:#17161288; cursor:pointer }
-  .kpis-tabs button[aria-pressed="true"] { background:#171612; color:#f5f2ea }
-  .kpis-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px }
-  .kpis-card { display:grid; gap:4px }
-  .kpis-card small { font:500 10.5px/1 ui-monospace,monospace; color:#17161280 }
-  .kpis-card strong { font:700 20px/1 system-ui,sans-serif; letter-spacing:-.03em }
-  .kpis-card b { font:500 10.5px/1 ui-monospace,monospace; color:#2f6a4a }
-  .kpis svg { width:100%; height:26px; display:block; overflow:visible }
-  .kpis path { fill:none; stroke:#171612; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:d .2s cubic-bezier(.22,1,.36,1) }
+  .kpis { width:min(92vw,312px); padding:11px 13px; border:1px solid rgba(23,22,18,.12); border-radius:10px; background:#fbf9f4; display:grid; gap:9px; font:500 12px/1.2 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums; box-shadow:0 1px 2px rgba(23,22,18,.04),inset 0 1px 0 rgba(255,255,255,.8) }
+  .kpis-top { display:flex; align-items:center; justify-content:space-between }
+  .kpis-top span { font:600 10px/1 ui-monospace,monospace; letter-spacing:.07em; text-transform:uppercase; color:rgba(23,22,18,.55) }
+  .kpis-tabs { display:inline-flex; gap:2px; padding:2px; border-radius:6px; background:#ece7db }
+  .kpis-tabs button { border:0; border-radius:4px; background:none; padding:3px 7px; font:600 10px/1 ui-monospace,monospace; color:rgba(23,22,18,.62); cursor:pointer }
+  .kpis-tabs button[aria-pressed="true"] { background:#171612; color:#fbf9f4 }
+  .kpis-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px }
+  .kpis-card { border:1px solid transparent; border-radius:7px; background:none; padding:6px 7px; text-align:left; display:grid; gap:3px; cursor:pointer; transition:background .14s ease,border-color .14s ease }
+  .kpis-card:hover { background:#f2eee4 }
+  .kpis-card[aria-pressed="true"] { background:#f2eee4; border-color:rgba(23,22,18,.16) }
+  .kpis-card small { font:600 9.5px/1 ui-monospace,monospace; color:rgba(23,22,18,.55) }
+  .kpis-card strong { font:700 17px/1 system-ui,sans-serif; letter-spacing:-.03em; color:#171612 }
+  .kpis-card b { font:600 10px/1 ui-monospace,monospace; color:#2f6a4a }
+  .kpis-chart { position:relative; padding-top:4px; border-top:1px solid rgba(23,22,18,.09) }
+  .kpis-chart svg { width:100%; height:30px; display:block; overflow:visible }
+  .kpis-chart .line { fill:none; stroke:#171612; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+  .kpis-chart .area { fill:rgba(23,22,18,.07) }
+  .kpis-chart circle { fill:#c83228; stroke:#fbf9f4; stroke-width:1.5 }
 </style>
 <div class="kpis">
   <div class="kpis-top">
-    <span>Core vitals</span>
+    <span class="kpis-label">LCP trend · lower is faster</span>
     <div class="kpis-tabs" role="group" aria-label="Timeframe">
       <button type="button" data-range="7d" aria-pressed="true">7D</button>
       <button type="button" data-range="30d" aria-pressed="false">30D</button>
       <button type="button" data-range="all" aria-pressed="false">ALL</button>
     </div>
   </div>
-  <div class="kpis-grid">
-    <div class="kpis-card"><small>LCP</small><strong data-v="0">0.42s</strong><b data-d="0">-18%</b></div>
-    <div class="kpis-card"><small>INP</small><strong data-v="1">28ms</strong><b data-d="1">-9ms</b></div>
-    <div class="kpis-card"><small>CLS</small><strong data-v="2">0.00</strong><b data-d="2">STABLE</b></div>
+  <div class="kpis-grid" role="group" aria-label="Select metric">
+    <button class="kpis-card" type="button" data-m="0" aria-pressed="true"><small>LCP</small><strong data-v="0">0.42s</strong><b data-d="0">-18%</b></button>
+    <button class="kpis-card" type="button" data-m="1" aria-pressed="false"><small>INP</small><strong data-v="1">28ms</strong><b data-d="1">-9ms</b></button>
+    <button class="kpis-card" type="button" data-m="2" aria-pressed="false"><small>CLS</small><strong data-v="2">0.00</strong><b data-d="2">STABLE</b></button>
   </div>
-  <svg viewBox="0 0 280 26" aria-hidden="true"><path d="M0 19 L46 15 L92 17 L140 11 L188 12 L234 6 L280 4"/></svg>
+  <div class="kpis-chart">
+    <svg viewBox="0 0 280 30" aria-hidden="true">
+      <path class="area" d=""/>
+      <path class="line" d=""/>
+      <circle cx="280" cy="22" r="3"/>
+    </svg>
+  </div>
 </div>
 <script>
   (() => {
     const root = document.currentScript.previousElementSibling
     const data = {
-      '7d': { vals: ['0.42s', '28ms', '0.00'], diff: ['-18%', '-9ms', 'STABLE'], line: 'M0 19 L46 15 L92 17 L140 11 L188 12 L234 6 L280 4' },
-      '30d': { vals: ['0.51s', '34ms', '0.01'], diff: ['-12%', '-4ms', 'PASS'], line: 'M0 22 L46 18 L92 19 L140 14 L188 10 L234 9 L280 7' },
-      'all': { vals: ['0.64s', '41ms', '0.01'], diff: ['-31%', '-14ms', 'PASS'], line: 'M0 24 L46 21 L92 16 L140 15 L188 9 L234 7 L280 5' }
+      '7d': { vals: ['0.42s', '28ms', '0.00'], diff: ['-18%', '-9ms', 'STABLE'], pts: [[6,10,12,15,18,21,23], [8,11,14,12,18,20,22], [20,20,21,20,21,21,21]] },
+      '30d': { vals: ['0.51s', '34ms', '0.01'], diff: ['-12%', '-4ms', 'PASS'], pts: [[4,7,9,13,14,17,19], [6,8,10,13,15,16,18], [16,18,17,19,19,20,20]] },
+      'all': { vals: ['0.64s', '41ms', '0.01'], diff: ['-31%', '-14ms', 'PASS'], pts: [[3,5,8,11,15,19,22], [4,7,9,11,16,18,21], [12,15,17,18,20,20,21]] }
     }
-    const btns = [...root.querySelectorAll('.kpis-tabs button')]
-    const path = root.querySelector('path')
-    btns.forEach(btn => {
-      btn.onclick = () => {
-        const entry = data[btn.dataset.range]
-        btns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
-        entry.vals.forEach((v, i) => {
-          root.querySelector(`[data-v="${i}"]`).textContent = v
-          root.querySelector(`[data-d="${i}"]`).textContent = entry.diff[i]
-        })
-        path.setAttribute('d', entry.line)
-      }
-    })
+    const labels = ['LCP trend · lower is faster', 'INP trend · response latency', 'CLS trend · layout stability']
+    const rangeBtns = [...root.querySelectorAll('.kpis-tabs button')]
+    const metricBtns = [...root.querySelectorAll('.kpis-card')]
+    const labelEl = root.querySelector('.kpis-label')
+    const line = root.querySelector('.line'), area = root.querySelector('.area'), dot = root.querySelector('circle')
+    let range = '7d', metric = 0
+    const render = () => {
+      const entry = data[range]
+      rangeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.range === range)))
+      metricBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.m) === metric)))
+      labelEl.textContent = labels[metric]
+      entry.vals.forEach((v, i) => {
+        root.querySelector(`[data-v="${i}"]`).textContent = v
+        root.querySelector(`[data-d="${i}"]`).textContent = entry.diff[i]
+      })
+      const ys = entry.pts[metric]
+      const xs = ys.map((_, i) => Math.round((i / (ys.length - 1)) * 276) + 2)
+      const d = xs.map((x, i) => (i ? 'L' : 'M') + x + ' ' + ys[i]).join(' ')
+      line.setAttribute('d', d)
+      area.setAttribute('d', d + ' L278 29 L2 29 Z')
+      dot.setAttribute('cx', String(xs[xs.length - 1]))
+      dot.setAttribute('cy', String(ys[ys.length - 1]))
+    }
+    rangeBtns.forEach(b => b.onclick = () => { range = b.dataset.range; render() })
+    metricBtns.forEach(b => b.onclick = () => { metric = Number(b.dataset.m); render() })
+    render()
   })()
 </script>

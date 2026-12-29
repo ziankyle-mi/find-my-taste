@@ -1,0 +1,57 @@
+<style>
+  .dstrip { width:min(92vw,302px); padding:11px 12px; border:1px solid rgba(23,22,18,.12); border-radius:10px; background:#fbf9f4; display:grid; gap:9px; font:500 12px/1 system-ui,sans-serif; color:#171612; font-variant-numeric:tabular-nums; box-shadow:0 1px 2px rgba(23,22,18,.04),inset 0 1px 0 rgba(255,255,255,.8) }
+  .dstrip-head { display:flex; justify-content:space-between; align-items:center }
+  .dstrip-head strong { font:620 12px/1 system-ui,sans-serif; letter-spacing:-.01em }
+  .dstrip-nav { display:inline-flex; gap:4px }
+  .dstrip-nav button { width:24px; height:24px; border:1px solid rgba(23,22,18,.14); border-radius:6px; background:#fffdf8; color:#171612; display:grid; place-items:center; padding:0; cursor:pointer }
+  .dstrip-nav button:hover { background:#171612; color:#fbf9f4; border-color:#171612 }
+  .dstrip-days { display:grid; grid-template-columns:repeat(5,1fr); gap:5px }
+  .dstrip-days button { border:1px solid transparent; border-radius:8px; background:none; padding:7px 0; display:grid; justify-items:center; gap:5px; color:#171612; cursor:pointer; transition:background .14s ease,color .14s ease,transform .12s cubic-bezier(.22,1,.36,1) }
+  .dstrip-days button:hover { background:#efebe0 }
+  .dstrip-days button:active { transform:scale(.95) }
+  .dstrip-days small { font:500 9.5px/1 ui-monospace,monospace; text-transform:uppercase; opacity:.58 }
+  .dstrip-days b { font:650 13.5px/1 system-ui,sans-serif }
+  .dstrip-days i { width:4px; height:4px; border-radius:50%; background:transparent }
+  .dstrip-days button[data-dot] i { background:#c83228 }
+  .dstrip-days button[aria-pressed="true"] { background:#171612; color:#fbf9f4 }
+  .dstrip-days button[aria-pressed="true"] small { opacity:.75 }
+  @media (prefers-reduced-motion:reduce) { .dstrip-days button { transition:none } }
+</style>
+<div class="dstrip">
+  <div class="dstrip-head">
+    <strong>Dec 2026</strong>
+    <div class="dstrip-nav">
+      <button type="button" data-step="-5" aria-label="Previous days">‹</button>
+      <button type="button" data-step="5" aria-label="Next days">›</button>
+    </div>
+  </div>
+  <div class="dstrip-days" role="group" aria-label="Select date"></div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const title = root.querySelector('strong')
+    const grid = root.querySelector('.dstrip-days')
+    const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+    let offset = 0, selected = 2
+    const base = new Date(2026, 11, 27)
+    const render = () => {
+      grid.innerHTML = ''
+      const mid = new Date(base); mid.setDate(base.getDate() + offset + 2)
+      title.textContent = months[mid.getMonth()] + ' ' + mid.getFullYear()
+      for (let i = 0; i < 5; i++) {
+        const d = new Date(base); d.setDate(base.getDate() + offset + i)
+        const btn = document.createElement('button')
+        btn.type = 'button'
+        btn.setAttribute('aria-pressed', String(i === selected))
+        if ((d.getDate() % 2) === 1) btn.dataset.dot = '1'
+        btn.innerHTML = `<small>${names[d.getDay()]}</small><b>${d.getDate()}</b><i aria-hidden="true"></i>`
+        btn.onclick = () => { selected = i; render() }
+        grid.append(btn)
+      }
+    }
+    root.querySelectorAll('.dstrip-nav button').forEach(b => b.onclick = () => { offset += Number(b.dataset.step); render() })
+    render()
+  })()
+</script>

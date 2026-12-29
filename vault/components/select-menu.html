@@ -1,35 +1,40 @@
 <style>
-  .sel { position:relative; width:min(86vw,230px); font:500 13px/1.2 system-ui,sans-serif; color:#171612 }
-  .sel-btn { width:100%; min-height:40px; padding:0 12px; border:1px solid #17161255; background:#f5f2ea; color:inherit; display:flex; align-items:center; justify-content:space-between; gap:10px; font:inherit; cursor:pointer; transition:border-color .14s ease,transform .12s cubic-bezier(.22,1,.36,1) }
-  .sel-btn:hover,.sel-btn:focus-visible { border-color:#171612; outline:none }
+  .sel { position:relative; width:min(86vw,232px); align-self:flex-start; margin-top:18px; font:500 12.5px/1.2 system-ui,sans-serif; color:#171612 }
+  .sel-btn { width:100%; height:36px; padding:0 11px; border:1px solid rgba(23,22,18,.16); border-radius:8px; background:#fbf9f4; color:inherit; display:flex; align-items:center; justify-content:space-between; gap:10px; font:inherit; cursor:pointer; box-shadow:0 1px 2px rgba(23,22,18,.06),inset 0 1px 0 rgba(255,255,255,.8); transition:border-color .14s ease,box-shadow .14s ease,transform .12s cubic-bezier(.22,1,.36,1) }
+  .sel-btn:hover,.sel-btn:focus-visible { border-color:rgba(23,22,18,.38); outline:none; box-shadow:0 2px 6px rgba(23,22,18,.08) }
   .sel-btn:active { transform:scale(.985) }
-  .sel-btn svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:1.7; transition:transform .18s cubic-bezier(.22,1,.36,1) }
+  .sel-dot { width:8px; height:8px; border-radius:50%; background:var(--dot,#e8e3d6); border:1px solid rgba(23,22,18,.18); flex:none }
+  .sel-val { display:flex; align-items:center; gap:8px }
+  .sel-btn svg { width:14px; height:14px; stroke:rgba(23,22,18,.55); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .18s cubic-bezier(.22,1,.36,1) }
   .sel-btn[aria-expanded="true"] svg { transform:rotate(180deg) }
-  .sel-list { position:absolute; left:0; right:0; top:calc(100% + 5px); margin:0; padding:4px; list-style:none; border:1px solid #171612; background:#f5f2ea; box-shadow:0 10px 24px rgba(0,0,0,.14); transform-origin:top center; animation:sel-in .15s cubic-bezier(.22,1,.36,1) }
+  .sel-list { position:absolute; left:0; right:0; top:calc(100% + 5px); margin:0; padding:4px; list-style:none; border:1px solid rgba(23,22,18,.14); border-radius:9px; background:#fbf9f4; box-shadow:0 2px 6px rgba(23,22,18,.06),0 12px 28px -6px rgba(23,22,18,.18); transform-origin:top center; animation:sel-in .15s cubic-bezier(.22,1,.36,1) }
   .sel-list[hidden] { display:none }
-  .sel-list li { display:flex; align-items:center; justify-content:space-between; padding:7px 9px; cursor:pointer; user-select:none }
-  .sel-list li[data-active="true"] { background:#171612; color:#f5f2ea }
-  .sel-list li small { font:500 11px/1 ui-monospace,monospace; opacity:.65 }
+  .sel-list li { display:flex; align-items:center; justify-content:space-between; padding:6px 8px; border-radius:6px; cursor:pointer; user-select:none }
+  .sel-list li span { display:flex; align-items:center; gap:8px }
+  .sel-list li[data-active="true"] { background:#171612; color:#fbf9f4 }
+  .sel-list li[data-active="true"] .sel-dot { border-color:rgba(255,255,255,.35) }
+  .sel-list li small { font:600 11px/1 system-ui,sans-serif; opacity:.75 }
   @keyframes sel-in { from { opacity:0; transform:scale(.97) translateY(-3px) } to { opacity:1; transform:scale(1) translateY(0) } }
   @media (prefers-reduced-motion:reduce) { .sel-btn,.sel-btn svg,.sel-list { transition:none; animation:none } }
 </style>
 <div class="sel">
   <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
-    <span>Archival Paper</span>
+    <span class="sel-val"><i class="sel-dot" style="--dot:#e8e3d6"></i><b>Archival Paper</b></span>
     <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>
   </button>
   <ul class="sel-list" role="listbox" tabindex="-1" hidden>
-    <li role="option" aria-selected="true" data-active="true">Archival Paper <small>✓</small></li>
-    <li role="option" aria-selected="false">Matte Charcoal <small></small></li>
-    <li role="option" aria-selected="false">Drafting Grid <small></small></li>
-    <li role="option" aria-selected="false">Signal Red <small></small></li>
+    <li role="option" aria-selected="true" data-active="true" data-dot="#e8e3d6"><span><i class="sel-dot" style="--dot:#e8e3d6"></i>Archival Paper</span><small>✓</small></li>
+    <li role="option" aria-selected="false" data-dot="#1c1c1a"><span><i class="sel-dot" style="--dot:#1c1c1a"></i>Matte Charcoal</span><small></small></li>
+    <li role="option" aria-selected="false" data-dot="#2c5282"><span><i class="sel-dot" style="--dot:#2c5282"></i>Blueprint Ink</span><small></small></li>
+    <li role="option" aria-selected="false" data-dot="#c83228"><span><i class="sel-dot" style="--dot:#c83228"></i>Signal Red</span><small></small></li>
   </ul>
 </div>
 <script>
   (() => {
     const root = document.currentScript.previousElementSibling
     const btn = root.querySelector('.sel-btn')
-    const label = btn.querySelector('span')
+    const valText = btn.querySelector('b')
+    const valDot = btn.querySelector('.sel-dot')
     const list = root.querySelector('.sel-list')
     const opts = [...list.children]
     let hi = 0, sel = 0
@@ -45,7 +50,8 @@
     }
     const pick = i => {
       sel = hi = i
-      label.textContent = opts[i].firstChild.textContent.trim()
+      valText.textContent = opts[i].querySelector('span').textContent.trim()
+      valDot.style.setProperty('--dot', opts[i].dataset.dot)
       paint()
       toggle(false)
     }

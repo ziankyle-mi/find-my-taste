@@ -1,0 +1,42 @@
+<style>
+  .fdock-wrap { width:min(92vw,310px); display:grid; gap:12px; justify-items:center; font:500 12px/1 system-ui,sans-serif; color:#171612 }
+  .fdock-note { font:500 11px/1 ui-monospace,monospace; color:rgba(23,22,18,.58); min-height:13px }
+  .fdock { display:inline-flex; align-items:center; gap:4px; padding:5px 6px 5px 11px; border:1px solid rgba(255,255,255,.12); border-radius:999px; background:#191815; color:#fbf9f4; box-shadow:0 4px 12px rgba(0,0,0,.18),0 14px 32px -8px rgba(0,0,0,.38); animation:fd-in .2s cubic-bezier(.22,1,.36,1) }
+  .fdock-count { display:inline-flex; align-items:center; gap:6px; padding-right:8px; border-right:1px solid rgba(255,255,255,.16); font:600 11.5px/1 ui-monospace,monospace; font-variant-numeric:tabular-nums }
+  .fdock-count i { width:7px; height:7px; border-radius:50%; background:#c83228 }
+  .fdock button { height:28px; padding:0 9px; border:0; border-radius:999px; background:none; color:rgba(251,249,244,.86); font:550 11.5px/1 system-ui,sans-serif; cursor:pointer; transition:background .12s ease,color .12s ease,transform .12s cubic-bezier(.22,1,.36,1) }
+  .fdock button:hover { background:rgba(255,255,255,.14); color:#fff }
+  .fdock button:active { transform:scale(.94) }
+  .fdock .fd-x { width:28px; padding:0; color:rgba(251,249,244,.58) }
+  @keyframes fd-in { from { opacity:0; transform:translateY(8px) scale(.96) } to { opacity:1; transform:translateY(0) scale(1) } }
+  @media (prefers-reduced-motion:reduce) { .fdock,.fdock button { transition:none; animation:none } }
+</style>
+<div class="fdock-wrap">
+  <span class="fdock-note" aria-live="polite">3 plates selected</span>
+  <div class="fdock" role="toolbar" aria-label="Selection actions">
+    <span class="fdock-count"><i></i><b>3</b></span>
+    <button type="button">Move</button>
+    <button type="button">Export</button>
+    <button type="button">Archive</button>
+    <button class="fd-x" type="button" aria-label="Clear selection">×</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling
+    const note = root.querySelector('.fdock-note')
+    const num = root.querySelector('.fdock-count b')
+    let count = 3
+    root.querySelectorAll('.fdock button').forEach(btn => {
+      btn.onclick = () => {
+        if (btn.classList.contains('fd-x')) {
+          count = count ? 0 : 3
+          num.textContent = String(count)
+          note.textContent = count ? '3 plates selected' : 'Cleared · click × to restore'
+          return
+        }
+        note.textContent = `${btn.textContent} queued for ${count || 3} plates`
+      }
+    })
+  })()
+</script>

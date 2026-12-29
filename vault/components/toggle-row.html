@@ -1,25 +1,26 @@
 <style>
-  .switches { width:min(88vw,268px); border-top:1px solid #17161226; font:500 13px/1.2 system-ui,sans-serif; color:#171612 }
-  .sw-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid #17161226 }
-  .sw-row span { display:grid; gap:2px }
-  .sw-row small { font:400 11px/1 ui-monospace,monospace; color:#17161280 }
-  .sw { position:relative; width:42px; height:24px; border:1px solid #17161266; border-radius:999px; background:#e5e0d4; padding:0; cursor:pointer; transition:background .18s cubic-bezier(.22,1,.36,1),border-color .18s ease }
-  .sw::after { content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:999px; background:#171612; transition:transform .2s cubic-bezier(.22,1,.36,1),width .12s ease,background .18s ease }
+  .switches { width:min(90vw,280px); border:1px solid rgba(23,22,18,.12); border-radius:10px; background:#fbf9f4; padding:2px 14px; font:500 13px/1.2 system-ui,sans-serif; color:#171612; box-shadow:0 1px 2px rgba(23,22,18,.04),inset 0 1px 0 rgba(255,255,255,.8) }
+  .sw-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid rgba(23,22,18,.1) }
+  .sw-row:last-child { border-bottom:0 }
+  .sw-row span { display:grid; gap:3px; letter-spacing:-.01em }
+  .sw-row small { font:400 11px/1 ui-monospace,monospace; color:rgba(23,22,18,.56) }
+  .sw { position:relative; width:42px; height:24px; border:1px solid rgba(23,22,18,.14); border-radius:999px; background:#e2ddd1; padding:0; cursor:pointer; box-shadow:inset 0 1px 2px rgba(23,22,18,.12); transition:background .18s cubic-bezier(.22,1,.36,1),border-color .18s ease }
+  .sw::after { content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:999px; background:#fffdf8; box-shadow:0 1px 3px rgba(23,22,18,.26),0 0 0 1px rgba(23,22,18,.06); transition:transform .2s cubic-bezier(.22,1,.36,1),width .12s ease }
   .sw:active::after { width:22px }
-  .sw[aria-checked="true"] { background:#171612; border-color:#171612 }
-  .sw[aria-checked="true"]::after { background:#f5f2ea; transform:translateX(18px) }
+  .sw[aria-checked="true"] { background:#171612; border-color:#171612; box-shadow:inset 0 1px 2px rgba(0,0,0,.3) }
+  .sw[aria-checked="true"]::after { transform:translateX(18px) }
   .sw[aria-checked="true"]:active::after { transform:translateX(14px) }
   .sw:focus-visible { outline:2px solid #171612; outline-offset:3px }
   @media (prefers-reduced-motion:reduce) { .sw,.sw::after { transition:none } }
 </style>
 <div class="switches" role="group" aria-label="Workspace switches">
   <div class="sw-row">
-    <span>Snap to grid<small>ON · 8px</small></span>
-    <button class="sw" type="button" role="switch" aria-checked="true" aria-label="Snap to grid" data-on="ON · 8px" data-off="OFF · free"></button>
+    <span>Snap to grid<small>ON · 8px baseline</small></span>
+    <button class="sw" type="button" role="switch" aria-checked="true" aria-label="Snap to grid" data-on="ON · 8px baseline" data-off="OFF · freeform"></button>
   </div>
   <div class="sw-row">
-    <span>Reduced motion<small>OFF · 60fps</small></span>
-    <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Reduced motion" data-on="ON · instant" data-off="OFF · 60fps"></button>
+    <span>Reduced motion<small>OFF · damped 60fps</small></span>
+    <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Reduced motion" data-on="ON · instant" data-off="OFF · damped 60fps"></button>
   </div>
 </div>
 <script>
