@@ -28,38 +28,219 @@ const works = [
 const get = id => document.getElementById(id)
 const dialog = document.querySelector('dialog')
 const portrait = matchMedia('(orientation: portrait)')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const stage = get('stage')
+const art = get('art')
+const artPrev = get('art-prev')
+const creditBox = document.querySelector('.credit')
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
 let mobile = portrait.matches
 let index = 1
-function select(i) {
+let switchJob = 0
+let idleTimer = 0
+let loadTimer = 0
+let currentSrc = art.getAttribute('src') || ''
+let currentFocus = '68%'
+let currentHorizon = '50%'
+let currentFitted = false
+let artAnim, prevAnim, creditAnim
+
+const decoded = new Set()
+const cache = new Map()
+const MAX_CACHE = 18
+
+function srcFor(i, isMobile = mobile) {
+  const id = works[(i + works.length) % works.length][0]
+  return (isMobile ? 'phone/' : 'art/') + id + '.webp'
+}
+
+function preload(src) {
+  if (decoded.has(src)) return Promise.resolve()
+  const existing = cache.get(src)
+  if (existing) {
+    cache.delete(src)
+    cache.set(src, existing)
+    return existing.ready
+  }
+  const img = new Image()
+  img.decoding = 'async'
+  img.src = src
+  const ready = (img.decode ? img.decode() : new Promise((resolve, reject) => {
+    img.onload = resolve
+    img.onerror = reject
+  })).then(() => {
+    decoded.add(src)
+  }).catch(() => {
+    cache.delete(src)
+  })
+  cache.set(src, { img, ready })
+  if (cache.size > MAX_CACHE) {
+    const keep = new Set([currentSrc, srcFor(index, !mobile)])
+    for (const key of cache.keys()) {
+      if (cache.size <= MAX_CACHE) break
+      if (!keep.has(key)) {
+        cache.delete(key)
+        decoded.delete(key)
+      }
+    }
+  }
+  return ready
+}
+
+function warmAround(i) {
+  clearTimeout(idleTimer)
+  preload(srcFor(i, !mobile))
+  preload(srcFor(i + 1, mobile))
+  preload(srcFor(i - 1, mobile))
+  idleTimer = setTimeout(() => {
+    preload(srcFor(i + 2, mobile))
+    preload(srcFor(i - 2, mobile))
+    preload(srcFor(i + 1, !mobile))
+    preload(srcFor(i - 1, !mobile))
+  }, 140)
+}
+
+function cancelAnims() {
+  if (artAnim) { artAnim.cancel(); artAnim = null }
+  if (prevAnim) { prevAnim.cancel(); prevAnim = null }
+}
+
+function applyArtwork(targetSrc, desc, focusStr, horizonStr, isFitted, dir, formatChanged, initial) {
+  cancelAnims()
+  clearTimeout(loadTimer)
+  stage.classList.remove('loading')
+  const sameSrc = targetSrc === currentSrc && isFitted === currentFitted
+  const prevSrc = currentSrc
+  const prevFocus = currentFocus
+  const prevHorizon = currentHorizon
+
+  stage.style.setProperty('--focus', focusStr)
+  stage.style.setProperty('--horizon', horizonStr)
+  stage.classList.toggle('fitted', isFitted)
+
+  if (initial || sameSrc || reducedMotion.matches) {
+    artPrev.hidden = true
+    art.src = targetSrc
+    art.alt = desc
+  } else if (formatChanged) {
+    artPrev.hidden = true
+    art.src = targetSrc
+    art.alt = desc
+    const from = isFitted
+      ? { opacity: 0, transform: 'scale(0.955) translate3d(0, 6px, 0)' }
+      : { opacity: 0, transform: 'scale(1.03)' }
+    artAnim = art.animate([from, { opacity: 1, transform: 'scale(1) translate3d(0, 0, 0)' }], {
+      duration: 220,
+      easing: EASE
+    })
+  } else {
+    stage.style.setProperty('--focus-prev', prevFocus)
+    stage.style.setProperty('--horizon-prev', prevHorizon)
+    artPrev.src = prevSrc
+    artPrev.hidden = false
+    art.src = targetSrc
+    art.alt = desc
+    const shift = (dir || 1) * 14
+    if (isFitted) {
+      prevAnim = artPrev.animate([
+        { opacity: 1, transform: 'scale(1)' },
+        { opacity: 0, transform: 'scale(0.985)' }
+      ], { duration: 160, easing: EASE, fill: 'forwards' })
+      artAnim = art.animate([
+        { opacity: 0, transform: `translate3d(${shift}px, 0, 0) scale(0.985)` },
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+      ], { duration: 200, easing: EASE })
+    } else {
+      prevAnim = artPrev.animate([
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+        { opacity: 1, transform: `translate3d(${-(dir || 1) * 8}px, 0, 0)` }
+      ], { duration: 200, easing: EASE, fill: 'forwards' })
+      artAnim = art.animate([
+        { opacity: 0, transform: `translate3d(${shift}px, 0, 0) scale(1.015)` },
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+      ], { duration: 200, easing: EASE })
+    }
+    const doneAnim = artAnim
+    doneAnim.onfinish = () => {
+      if (artAnim !== doneAnim) return
+      artPrev.hidden = true
+      if (prevAnim) { prevAnim.cancel(); prevAnim = null }
+      artAnim = null
+    }
+  }
+
+  currentSrc = targetSrc
+  currentFocus = focusStr
+  currentHorizon = horizonStr
+  currentFitted = isFitted
+  warmAround(index)
+}
+
+function select(i, opts = {}) {
+  const prevIndex = index
   index = (i + works.length) % works.length
   const [id,title,desc,focus,shade,base,credit='by Zian Kyle',horizon=50,source] = works[index]
-  const src = 'art/' + id + '.webp'
-  const stage = get('stage')
-  stage.style.setProperty('--backdrop','url('+src+')')
-  stage.style.setProperty('--focus',focus+'%')
-  stage.style.setProperty('--horizon',horizon+'%')
-  stage.style.setProperty('--shade',shade)
-  stage.style.setProperty('--base',base)
-  stage.classList.toggle('fitted',mobile !== portrait.matches)
-  get('desktop').setAttribute('aria-pressed',!mobile)
-  get('phone').setAttribute('aria-pressed',mobile)
-  get('art').src = mobile ? 'phone/'+id+'.webp' : src
-  get('art').alt = desc
+  const targetSrc = (mobile ? 'phone/' : 'art/') + id + '.webp'
+  const isFitted = mobile !== portrait.matches
+  const formatChanged = Boolean(opts.format) || (!opts.initial && isFitted !== currentFitted)
+  let dir = opts.dir
+  if (!dir && !opts.initial && index !== prevIndex) {
+    const raw = index - prevIndex
+    dir = Math.abs(raw) > works.length / 2 ? -Math.sign(raw) : Math.sign(raw)
+  }
+
+  stage.style.setProperty('--backdrop', 'url(thumbs/' + id + '.webp)')
+  stage.style.setProperty('--shade', shade)
+  stage.style.setProperty('--base', base)
+  get('desktop').setAttribute('aria-pressed', !mobile)
+  get('phone').setAttribute('aria-pressed', mobile)
   document.querySelector('h1').textContent = title
-  document.querySelector('.credit').classList.toggle('painting',Boolean(source))
+  creditBox.classList.toggle('painting', Boolean(source))
   const byline = get('byline')
   byline.textContent = credit
-  if(source) byline.href = source
+  if (source) byline.href = source
   else byline.removeAttribute('href')
-  get('download').href = get('art').src
+  if (!opts.initial && !formatChanged && index !== prevIndex && !reducedMotion.matches) {
+    if (creditAnim) creditAnim.cancel()
+    creditAnim = creditBox.animate([
+      { opacity: 0, transform: 'translate3d(0, 4px, 0)' },
+      { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+    ], { duration: 180, easing: EASE })
+  }
+  get('download').href = targetSrc
   get('download').download = id + (mobile ? '-phone' : '-desktop') + '.webp'
-  const start = Math.max(0,Math.min(index-1,works.length-4))
-  works.forEach((_,n)=>{
-    for (const list of [get('strip'),get('collection')]){
+  const start = Math.max(0, Math.min(index - 1, works.length - 4))
+  works.forEach((_, n) => {
+    for (const list of [get('strip'), get('collection')]) {
       const button = list.children[n]
-      button.setAttribute('aria-current',n === index)
-      if(list.id==='strip') button.hidden = n < start || n >= start+4
+      button.setAttribute('aria-current', n === index)
+      if (list.id === 'strip') button.hidden = n < start || n >= start + 4
     }
+  })
+
+  const focusStr = focus + '%'
+  const horizonStr = horizon + '%'
+  const job = ++switchJob
+  clearTimeout(loadTimer)
+
+  if (opts.initial) {
+    if (art.getAttribute('src') === targetSrc && art.complete && art.naturalWidth > 0) decoded.add(targetSrc)
+    else art.addEventListener('load', () => decoded.add(targetSrc), { once: true })
+    applyArtwork(targetSrc, desc, focusStr, horizonStr, isFitted, 0, false, true)
+    return
+  }
+
+  if (decoded.has(targetSrc)) {
+    applyArtwork(targetSrc, desc, focusStr, horizonStr, isFitted, dir, formatChanged, false)
+    return
+  }
+
+  loadTimer = setTimeout(() => {
+    if (job === switchJob) stage.classList.add('loading')
+  }, 90)
+  preload(targetSrc).then(() => {
+    if (job !== switchJob) return
+    applyArtwork(targetSrc, desc, focusStr, horizonStr, isFitted, dir, formatChanged, false)
   })
 }
 works.forEach(([id,title,,,,,artist],i)=>{
@@ -78,23 +259,33 @@ works.forEach(([id,title,,,,,artist],i)=>{
         button.append(name)
       }
     }
+    const warm = () => preload(srcFor(i, mobile))
+    button.addEventListener('pointerenter', warm, { passive: true })
+    button.addEventListener('focus', warm, { passive: true })
     button.onclick = () => {dialog.close();select(i)}
     list.append(button)
   }
 })
-get('desktop').onclick = () => {mobile=false;select(index)}
-get('phone').onclick = () => {mobile=true;select(index)}
+const warmToggle = targetMobile => () => preload(srcFor(index, targetMobile))
+get('desktop').addEventListener('pointerenter', warmToggle(false), { passive: true })
+get('desktop').addEventListener('focus', warmToggle(false), { passive: true })
+get('phone').addEventListener('pointerenter', warmToggle(true), { passive: true })
+get('phone').addEventListener('focus', warmToggle(true), { passive: true })
+get('prev').addEventListener('pointerenter', () => preload(srcFor(index - 1, mobile)), { passive: true })
+get('next').addEventListener('pointerenter', () => preload(srcFor(index + 1, mobile)), { passive: true })
+get('desktop').onclick = () => {if (!mobile) return; mobile=false; select(index, { format: true })}
+get('phone').onclick = () => {if (mobile) return; mobile=true; select(index, { format: true })}
 get('open').onclick = () => dialog.showModal()
 get('close').onclick = () => dialog.close()
-get('prev').onclick = () => select(index-1)
-get('next').onclick = () => select(index+1)
-portrait.onchange = () => select(index)
+get('prev').onclick = () => select(index - 1, { dir: -1 })
+get('next').onclick = () => select(index + 1, { dir: 1 })
+portrait.onchange = () => select(index, { format: true })
 document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]') || e.altKey || e.metaKey || e.ctrlKey)return
-  if(e.key==='ArrowRight')select(index+1)
-  if(e.key==='ArrowLeft')select(index-1)
+  if(e.key==='ArrowRight')select(index + 1, { dir: 1 })
+  if(e.key==='ArrowLeft')select(index - 1, { dir: -1 })
 })
-select(index)
+select(index, { initial: true })
 
 const access = get('access')
 const pin = get('pin')
@@ -161,7 +352,7 @@ get('stage').onpointerdown = e => {
 get('stage').onpointerup = e => {
   if(!startPoint || !e.isPrimary)return
   const dx=e.clientX-startPoint[0], dy=e.clientY-startPoint[1]
-  if(Math.abs(dx)>48 && Math.abs(dx)>1.6*Math.abs(dy))select(index-Math.sign(dx))
+  if(Math.abs(dx)>48 && Math.abs(dx)>1.6*Math.abs(dy))select(index-Math.sign(dx),{dir:-Math.sign(dx)})
   startPoint=null
 }
 get('stage').onpointercancel=()=>{startPoint=null}

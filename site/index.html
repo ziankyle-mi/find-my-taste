@@ -11,12 +11,15 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="fonts/serif.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="gallery.css">
-  <script defer src="gallery.js?v=8"></script>
+  <script defer src="gallery.js?v=9"></script>
 </head>
 <body>
   <main>
     <div id="stage">
-      <img id="art" src="art/last-light.webp" alt="Power lines above a city at sunset" fetchpriority="high">
+      <div id="frame">
+        <img id="art-prev" alt="" aria-hidden="true" hidden>
+        <img id="art" src="art/last-light.webp" alt="Power lines above a city at sunset" fetchpriority="high">
+      </div>
     </div>
     <header>
       <button class="brand" aria-haspopup="dialog">

@@ -59,6 +59,18 @@ def main():
     copy_tree(ROOT / 'site', DIST)
     # Prevent Cloudflare Pages SPA fallback from serving index.html with 200 on missing paths.
     (DIST / '404.html').write_text('<!doctype html><meta charset="utf-8"><title>Not Found</title><p>Not Found</p>\n', encoding='utf-8')
+    # Long-lived cache headers for static wallpaper art, thumbnails, and self-hosted fonts.
+    (DIST / '_headers').write_text(
+        '/art/*\n'
+        '  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000\n'
+        '/phone/*\n'
+        '  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000\n'
+        '/thumbs/*\n'
+        '  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000\n'
+        '/fonts/*\n'
+        '  Cache-Control: public, max-age=31536000, immutable\n',
+        encoding='utf-8',
+    )
 
     # Private Vault HTML + ui/ assets (blocked externally at /_vault/* by functions/_middleware.js)
     VAULT.mkdir(parents=True)

@@ -34,17 +34,22 @@ main{
   padding:max(1.32vw,env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right))
     max(var(--edge),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left))
 }
-#stage,#stage::after,#art,#stage::before{position:absolute;inset:0;width:100%;height:100%}
+#stage,#stage::after,#stage::before,#frame,#art,#art-prev{position:absolute;inset:0;width:100%;height:100%}
 #stage{z-index:-1;overflow:hidden;touch-action:pan-y pinch-zoom;background:#100f10}
-#art{object-fit:cover;object-position:var(--focus,62%) var(--horizon,50%);user-select:none;-webkit-user-drag:none}
+#frame{z-index:0}
+#art,#art-prev{object-fit:cover;object-position:var(--focus,62%) var(--horizon,50%);user-select:none;-webkit-user-drag:none;will-change:transform,opacity}
+#art{z-index:1;transition:opacity .14s var(--ease)}
+#art-prev{z-index:0;object-position:var(--focus-prev,62%) var(--horizon-prev,50%);pointer-events:none}
+#stage.loading #art{opacity:.72}
 #stage::after{
-  content:"";pointer-events:none;
+  content:"";pointer-events:none;z-index:2;
   background:linear-gradient(to bottom,rgba(0,0,0,var(--shade,.23)),transparent 20%),
     linear-gradient(to top,rgba(0,0,0,var(--base,.48)),transparent 31%)
 }
-#stage.fitted::before{content:"";background:var(--backdrop) center / cover;filter:blur(36px) brightness(.32);transform:scale(1.2)}
-#stage.fitted #art{object-fit:contain}
+#stage.fitted::before{content:"";background:var(--backdrop) center / cover;filter:blur(36px) brightness(.32);transform:scale(1.2);animation:backdrop-in .22s var(--ease)}
+#stage.fitted #art,#stage.fitted #art-prev{object-fit:contain}
 #stage.fitted::after{--shade:.68;--base:.74}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
 header,footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-shadow:0 1px 5px #0004}
 .brand,.formats{display:flex;align-items:center;white-space:nowrap}
 .brand{font-size:clamp(23px,2.17vw,52px);letter-spacing:-.04em;font-weight:740;gap:.36em}
@@ -137,7 +142,7 @@ h2{font:italic 400 clamp(48px,5vw,92px)/1 Instrument,serif;letter-spacing:-.03em
   #strip button{width:44px}
   nav{left:6vw}
 }
-@media(prefers-reduced-motion:reduce){* ,*::after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 [hidden]{display:none!important}
 
 /* The opposite format is a print between the controls, centered on the viewport. */
@@ -149,13 +154,24 @@ header{order:-1}
 }
 #stage.fitted::after{display:none}
 #stage.fitted::before{z-index:-1;filter:blur(44px) brightness(.37)}
+#stage.fitted #frame{
+  position:relative;display:flex;justify-content:center;align-items:center;
+  width:100%;height:100%;z-index:auto
+}
+#stage.fitted #art,#stage.fitted #art-prev{
+  width:auto;height:auto;max-width:100%;max-height:100%;object-position:center;
+  border-radius:6px
+}
 #stage.fitted #art{
-  position:static;width:auto;height:auto;max-width:100%;max-height:100%;object-position:center;
-  border-radius:6px;box-shadow:0 16px 48px #0006,0 0 0 1px #fff3
+  position:relative;box-shadow:0 16px 48px #0006,0 0 0 1px #fff3
+}
+#stage.fitted #art-prev{
+  position:absolute;inset:0;margin:auto;box-shadow:none
 }
 main:has(.fitted) nav{left:0}
 @media (orientation:landscape){
-  #stage.fitted #art{border-radius:3.2vh;box-shadow:0 0 0 4px #111,0 0 0 5px #ffffff54,0 16px 64px #0008}
+  #stage.fitted #art,#stage.fitted #art-prev{border-radius:3.2vh}
+  #stage.fitted #art{box-shadow:0 0 0 4px #111,0 0 0 5px #ffffff54,0 16px 64px #0008}
 }
 .brand{justify-self:start}
 #byline{display:inline;min-height:0;cursor:inherit}
