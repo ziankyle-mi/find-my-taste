@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Solstice — Music for slow afternoons</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="solstice-radio.js"></script>
+</head>
+<body>
+  <div class="page">
+    <section class="canvas">
+      <header class="nav">
+        <a class="brand" href="#top">Solstice</a>
+        <nav aria-label="Primary">
+          <button type="button" id="nav-listen">Listen</button>
+          <button type="button" id="nav-archive" aria-haspopup="dialog">Archive</button>
+          <button type="button" id="nav-about" aria-haspopup="dialog">About</button>
+        </nav>
+      </header>
+      <img class="landscape" src="landscape.webp" alt="Pastel landscape of pine trees, green hills, a blue winding river, and a radiant sun above a torn paper edge">
+    </section>
+
+    <section class="band" aria-labelledby="headline">
+      <div class="band-left">
+        <h1 id="headline">Music for slow afternoons.</h1>
+        <p class="now" id="now-playing" hidden aria-live="polite">
+          <i class="dot" aria-hidden="true"></i>
+          <span id="track-label">Afternoon Light</span>
+          <time id="track-time">00:00</time>
+        </p>
+      </div>
+      <button class="cta" id="listen-btn" type="button" aria-pressed="false">Listen live</button>
+    </section>
+  </div>
+
+  <dialog id="archive" aria-labelledby="archive-title">
+    <div class="dlg-head">
+      <h2 id="archive-title">Archive</h2>
+      <button type="button" data-close aria-label="Close archive">×</button>
+    </div>
+    <p class="dlg-sub">Pick an afternoon mix to shift the live room tone.</p>
+    <div class="mix-list">
+      <button type="button" class="mix active" data-mix="Afternoon Light" data-chord="220,261.63,329.63,392">
+        <strong>01 · Afternoon Light</strong>
+        <span>Warm Rhodes drift · 42m</span>
+      </button>
+      <button type="button" class="mix" data-mix="River Mist" data-chord="196,246.94,293.66,369.99">
+        <strong>02 · River Mist</strong>
+        <span>Slow field recordings · 38m</span>
+      </button>
+      <button type="button" class="mix" data-mix="Open Window" data-chord="174.61,220,261.63,329.63">
+        <strong>03 · Open Window</strong>
+        <span>Late sun piano loops · 51m</span>
+      </button>
+    </div>
+  </dialog>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="dlg-head">
+      <h2 id="about-title">About Solstice</h2>
+      <button type="button" data-close aria-label="Close about">×</button>
+    </div>
+    <p class="dlg-copy">Solstice is a small listener-supported radio room playing unhurried ambient chords, field tapes, and warm piano loops with zero interruptions.</p>
+    <p class="dlg-meta">Broadcast offline via Web Audio · No external streams required.</p>
+  </dialog>
+</body>
+</html>

@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates':43, 'SFX':10, 'Animations':21, 'Components':122})
+                         {'Templates':45, 'SFX':10, 'Animations':21, 'Components':122})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -203,9 +203,11 @@ class LibraryTests(unittest.TestCase):
                 image.verify()
 
         sites = {i['id'] for i in items if i['category'] == 'Templates/Website'}
-        self.assertEqual(len(sites), 29)
+        self.assertEqual(len(sites), 31)
         self.assertNotIn('still', sites)
         for slug, art in {
+            'pocket-cinema': ['audience'],
+            'solstice-radio': ['landscape'],
             'one-piece': ['luffy', 'zoro', 'nami', 'usopp', 'sanji', 'chopper', 'robin', 'franky', 'brook', 'jinbe', 'sunny', 'flag'],
             'last-bell': ['wordmark', 'street', 'lash', 'geist', 'celeste', 'ivy', 'victor', 'doorman'],
             'borough-08': ['docks', 'train', 'store', 'bridge'],
