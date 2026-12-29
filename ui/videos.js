@@ -344,8 +344,144 @@ const videoReferences = [
     id:'rVpTLNiTukI', channel:'It\'s Nice That', style:'Explainers',
     title:'The making of DEMO: The world’s largest design and motion festival | Studio Dumbar/DEPT®',
     idea:'Study how motion designers build work that reads cleanly from across a train station—scale, contrast, and rhythm that translate directly to hero web demos.'
+  },
+  {
+    id:'3LiDd6PG_Rc', channel:'Ilja van Eck', style:'Websites & scroll',
+    title:'The New Webflow Interactions by GSAP is here!',
+    idea:'Tie one hero layout shift directly to scroll progress. Let elements settle cleanly on a gentle ease instead of bouncing.'
+  },
+  {
+    id:'ZGnddZGUQ-I', channel:'Hon Tran, Awwwards Jury', style:'Websites & scroll',
+    title:'Mat Voyce website walkthrough — Awwwards Site of the Day',
+    idea:'Walk through one standout site section by section and point out the single scroll or hover move that gives it personality.'
+  },
+  {
+    id:'pLgPFfFdpDs', channel:'Webflow', style:'Websites & scroll',
+    title:'Introducing Webflow',
+    idea:'Cut straight from a visual layout adjustment to the live responsive result. Keep the canvas and output aligned across the edit.'
+  },
+  {
+    id:'lIsHZfRl2zw', channel:'Stripe', style:'Websites & scroll',
+    title:'Stripe Sessions 2026 | Keynote',
+    idea:'Frame big product ideas inside crisp dark-on-light contrast and disciplined grids. Use measured pacing so every stat lands cleanly.'
+  },
+  {
+    id:'UXVIJ2XKdCU', channel:'Orpetron', style:'Websites & scroll',
+    title:'ACTIVE THEORY V6',
+    idea:'Fill the viewport edge-to-edge with interactive motion and zero browser chrome. Let subtle depth and responsive cursor shifts carry the mood.'
+  },
+  {
+    id:'ab5T0-_q08s', channel:'Apple Developer', style:'Mobile app flows',
+    title:'The 2026 Apple Design Award winners are here!',
+    idea:'Highlight each app through one unmistakable interaction in three seconds. Keep hands and screens clean with zero visual clutter.'
+  },
+  {
+    id:'MhHFeKu_KEM', channel:'Cron Calendar', style:'Mobile app flows',
+    title:'Cron is the Productivity App of the Year!',
+    idea:'Focus on keyboard shortcuts and crisp calendar dragging. Let fast, quiet utility feel more impressive than flashy transitions.'
+  },
+  {
+    id:'FHA5YZEAYOc', channel:'The Browser Company', style:'Mobile app flows',
+    title:'Why is Arc Search a better mobile browser?',
+    idea:'Show the everyday problem with thumb reach first, then demonstrate one swipe or tap that removes the extra step.'
+  },
+  {
+    id:'QCd3WlwqMiM', channel:'Raycast', style:'Mobile app flows',
+    title:'Unboxing Raycast for iOS',
+    idea:'Open on the tactile feel of launching the app on a real phone. Keep every command screen dark, sharp, and immediately legible.'
+  },
+  {
+    id:'n17dnMChX14', channel:'Google Design', style:'Design systems & typography',
+    title:'Introducing: Material 3 Expressive',
+    idea:'Show how one shape, color, and motion token scales consistently across buttons, cards, and notifications in real time.'
+  },
+  {
+    id:'Ly67YrHV-pA', channel:'BUCK', style:'Design systems & typography',
+    title:'IBM Design Language - Motion (2018-2019)',
+    idea:'Contrast two distinct motion curves side by side so the viewer can feel the difference between productive and expressive movement.'
+  },
+  {
+    id:'m1diVY4Uzjc', channel:'Google Design', style:'Design systems & typography',
+    title:'Material makes it possible',
+    idea:'Start with a single geometric component and morph it through states to prove the whole system shares one physics rule.'
+  },
+  {
+    id:'MJTCfSFLUGE', channel:'Figma', style:'Design systems & typography',
+    title:'Config 2024: Design systems best practices | Figma',
+    idea:'Tie each principle directly to a component toggle on screen. Keep labels sparse so the visual diff explains the rule.'
+  },
+  {
+    id:'JORXM6YVYYQ', channel:'Friends of Figma, Portugal', style:'Design systems & typography',
+    title:'Apple Human Interface Guidelines | Unboxing Design Systems - Episode 4',
+    idea:'Compare native controls directly against custom UI to show where restraint and platform familiarity speed up comprehension.'
+  },
+  {
+    id:'Jxa8L0EV9F0', channel:'Loom', style:'Onboarding & micro-interactions',
+    title:'Work Faster and Smarter with Loom AI',
+    idea:'Start with a raw recording and cut straight to the cleaned summary. Show the time saved in one clear visual beat.'
+  },
+  {
+    id:'S92KX8-Hmlc', channel:'Notion', style:'Onboarding & micro-interactions',
+    title:'Introducing the new Notion AI',
+    idea:'Demonstrate a single inline prompt turning messy notes into structure without leaving the page or switching tabs.'
+  },
+  {
+    id:'lNmO7fDiyuE', channel:'Vercel', style:'Onboarding & micro-interactions',
+    title:'Vercel Ship 2025: Opening Keynote',
+    idea:'Sequence product drops around tight typographic cards and crisp terminal-to-browser reveals. Keep momentum high with zero dead air.'
+  },
+  {
+    id:'cS_OVR96EZk', channel:'Craft Docs', style:'Onboarding & micro-interactions',
+    title:'Bring Your Ideas to Life with Craft Docs',
+    idea:'Lead with warm paper-like spacing and gentle card transitions so a first-run workspace feels inviting before a single word is typed.'
   }
 ]
+
+const promptTemplates = {
+  'Websites & scroll': 'Focus on scroll-driven pacing, crisp viewport framing, and responsive hover states.',
+  'Mobile app flows': 'Focus on one-thumb reach, native gesture physics, and clear screen-to-screen transitions.',
+  'Design systems & typography': 'Focus on consistent tokens, scale hierarchy, kinetic type, and shared motion curves.',
+  'Onboarding & micro-interactions': 'Focus on first-run clarity, fast inline feedback, and quiet state changes.',
+  'App showcase reels': 'Focus on locked focal framing, tight beat cuts, and live interactive UI states.',
+  'UI walkthroughs': 'Focus on clean cursor pacing, readable zooms, and zero dead air between clicks.',
+  'Launch ads': 'Focus on a sharp hook, restrained copy, and one memorable product reveal.',
+  'Product mockups': 'Focus on lighting, tactile surface detail, and real-world scale cues.',
+  'Short-form & Reels': 'Focus on rhythmic cuts, match-cuts between shots, and bold central composition.',
+  'Explainers': 'Focus on one visual idea per beat, clear comparisons, and readable pacing.',
+  'Brand films': 'Focus on atmosphere, human detail, and an unhurried emotional payoff.',
+  'Cinematic storytelling': 'Focus on sound-led cuts, deliberate framing, and revealing details over time.',
+  'Game trailers': 'Focus on escalating tempo, readable action silhouettes, and audio-synced hits.'
+}
+
+function videoUrl(video){
+  return 'https://www.youtube.com/watch?v='+video.id
+}
+
+function videoPrompt(video){
+  if(video.prompt) return video.prompt
+  const focus = promptTemplates[video.style] || 'Focus on clear visual hierarchy, deliberate pacing, and cohesive motion.'
+  return 'Build a [duration, e.g. 20–45s] design/motion reference for [YOUR APP OR WEBSITE] inspired by "'
+    +video.title+'" ('+video.channel+').\n'
+    +'Direction: '+video.idea+'\n'
+    +focus+'\n'
+    +'Reference link: '+videoUrl(video)
+}
+
+function copyControl(button,idle,getText){
+  button.type = 'button'
+  button.setAttribute('aria-live','polite')
+  let reset
+  button.onclick = async () => {
+    clearTimeout(reset)
+    try {
+      await navigator.clipboard.writeText(getText())
+      button.textContent = 'Copied'
+    } catch {
+      button.textContent = 'Retry'
+    }
+    reset = setTimeout(()=>{ button.textContent = idle },1800)
+  }
+}
 
 function videoStill(id,variant){
   const image = element('img','')
@@ -358,10 +494,12 @@ function videoStill(id,variant){
 }
 
 function videoCard(video){
+  const url = videoUrl(video)
+  const promptText = videoPrompt(video)
   const card = element('div','')
   card.className = 'video-card'
   const link = element('a','')
-  link.href = 'https://www.youtube.com/watch?v='+video.id
+  link.href = url
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
   link.setAttribute('aria-label','Watch '+video.title+' by '+video.channel+' on YouTube (new tab)')
@@ -374,6 +512,25 @@ function videoCard(video){
   link.append(cover,meta,element('h3',video.title))
   const tip = element('p','')
   tip.append(element('strong','Try this  '),video.idea)
+
+  const actions = element('div','')
+  actions.className = 'video-actions'
+  const copyLink = element('button','Copy link')
+  copyLink.setAttribute('aria-label','Copy YouTube link for '+video.title)
+  copyControl(copyLink,'Copy link',()=>url)
+  const copyPrompt = element('button','Copy prompt')
+  copyPrompt.setAttribute('aria-label','Copy prompt for '+video.title)
+  copyControl(copyPrompt,'Copy prompt',()=>promptText)
+  actions.append(copyLink,copyPrompt)
+
+  const promptBox = element('details','')
+  promptBox.className = 'video-prompt'
+  const promptToggle = element('summary','Prompt')
+  promptToggle.setAttribute('aria-label','Prompt for '+video.title)
+  const promptBody = element('p',promptText)
+  promptBody.className = 'video-prompt-text'
+  promptBox.append(promptToggle,promptBody)
+
   const frames = element('details','')
   const toggle = element('summary','Snapshots')
   toggle.setAttribute('aria-label','Snapshots for '+video.title)
@@ -385,7 +542,7 @@ function videoCard(video){
     for(const n of [1,2,3]) strip.append(videoStill(video.id,n))
     frames.append(strip)
   }
-  card.append(link,tip,frames)
+  card.append(link,tip,actions,promptBox,frames)
   return card
 }
 

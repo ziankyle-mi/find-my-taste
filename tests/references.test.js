@@ -24,11 +24,15 @@ function board(term=''){
   return list.children[0]?.children
 }
 
-test('all references link to YouTube with matching thumbnails and lazy stills',()=>{
+test('all references link to YouTube with copyable link, prompt, matching thumbnails and lazy stills',async ()=>{
+  let copied
+  context.navigator = {clipboard:{async writeText(text){copied = text}}}
+  context.clearTimeout = ()=>{}
+  context.setTimeout = ()=>{}
   const [,grid] = board()
   const ids = new Set()
   for(const card of grid.children){
-    const [link,tip,frames] = card.children
+    const [link,tip,actions,promptBox,frames] = card.children
     const id = new URL(link.href).searchParams.get('v')
     ids.add(id)
     assert.equal(link.href,'https://www.youtube.com/watch?v='+id)
@@ -37,6 +41,15 @@ test('all references link to YouTube with matching thumbnails and lazy stills',(
     const base = 'https://i.ytimg.com/vi/'+id+'/'
     assert.equal(link.children[0].children[0].src,base+'hqdefault.jpg')
     assert.ok(tip.children[1].length>20)
+    const [copyLink,copyPrompt] = actions.children
+    await copyLink.onclick()
+    assert.equal(copied,link.href)
+    assert.equal(copyLink.textContent,'Copied')
+    await copyPrompt.onclick()
+    assert.ok(copied.includes(link.href))
+    assert.ok(copied.includes('[YOUR APP OR WEBSITE]'))
+    assert.equal(copyPrompt.textContent,'Copied')
+    assert.equal(promptBox.children[1].textContent,copied)
     assert.equal(frames.childElementCount,1)
     frames.open = true
     frames.ontoggle()
@@ -44,7 +57,7 @@ test('all references link to YouTube with matching thumbnails and lazy stills',(
     assert.equal(frames.childElementCount,2)
     assert.deepEqual(frames.children[1].children.map(i=>i.src),[1,2,3].map(n=>base+n+'.jpg'))
   }
-  assert.equal(grid.childElementCount,69)
+  assert.equal(grid.childElementCount,87)
   assert.equal(ids.size,grid.childElementCount)
   for(const id of ids) assert.match(id,/^[\w-]{11}$/)
   const originals = 'ISYIEmQxs2M bg3iEHHTGtQ 4SCjXcBeW1E SgmuplXU2iY wwIt5ZvROrs mtPqxJBMXCQ KNAGNQeu5J8 oh8AyMFU5S8 k1Y_dohjajA RRj07Hc3ikU fUFePz0A2bs oYTDHC3gqug'
@@ -52,14 +65,15 @@ test('all references link to YouTube with matching thumbnails and lazy stills',(
 })
 
 test('search, style filters and reset',()=>{
-  assert.equal(board('apple')[1].childElementCount,2)
+  assert.equal(board('apple')[1].childElementCount,4)
   assert.equal(board('google vids')[1].childElementCount,1)
   assert.equal(board('no such video'),undefined)
   const [bar,grid] = board()
   const buttons = bar.querySelectorAll('button')
   const totals = {
-    '':69,'Cinematic storytelling':9,'Launch ads':12,'UI walkthroughs':8,'Explainers':6,'Brand films':5,
-    'App showcase reels':11,'Short-form & Reels':7,'Product mockups':6,'Game trailers':5
+    '':87,'Cinematic storytelling':9,'Launch ads':12,'UI walkthroughs':8,'Explainers':6,'Brand films':5,
+    'App showcase reels':11,'Short-form & Reels':7,'Product mockups':6,'Game trailers':5,
+    'Websites & scroll':5,'Mobile app flows':4,'Design systems & typography':5,'Onboarding & micro-interactions':4
   }
   assert.equal(buttons.length,Object.keys(totals).length)
   for(const button of buttons.reverse()){
