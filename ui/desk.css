@@ -16,7 +16,19 @@ header{display:flex;margin:0 var(--margin);padding-top:max(2vw,env(safe-area-ins
 header svg,dialog svg,.query svg,#back svg{width:1.26em;height:1.26em;stroke-width:1.45}
 #home{margin-right:auto;font-size:clamp(29px,3.6vw,80px);font-weight:760;letter-spacing:-.04em;gap:.2em}
 #home span{width:.24em;height:.24em;background:currentColor;transform:translateY(-.2em);box-shadow:.24em -.24em}
-#lock{min-width:0}
+#mute,#lock{min-width:0}
+#mute{position:relative;color:var(--paper);transition:color .2s var(--ease),opacity .2s var(--ease),transform .12s var(--ease)}
+#mute:active{transform:scale(.92)}
+#mute .slash{display:none}
+#mute[data-state=playing] .wave-2{animation:bgm-wave 2.4s ease-in-out infinite}
+#mute[data-state=armed]{color:var(--secondary)}
+#mute[data-state=armed] .wave-2{opacity:.35}
+#mute[aria-pressed=true]{color:var(--muted)}
+#mute[aria-pressed=true] .wave{display:none}
+#mute[aria-pressed=true] .slash{display:block}
+#bgm-host{position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.001;pointer-events:none;z-index:-1;overflow:hidden}
+@keyframes bgm-wave{0%,100%{opacity:1}50%{opacity:.32}}
+@media(prefers-reduced-motion:reduce){#mute[data-state=playing] .wave-2{animation:none}}
 #desk{position:relative;margin:clamp(4.5vw,7svh,9vw) auto 0;padding-bottom:calc(.35 * var(--step) + 20px);isolation:isolate}
 .prints{position:absolute;top:calc(var(--step)*-.43);left:31.5%;width:58%;display:flex;z-index:-1}
 .prints img{object-fit:cover;width:35%;aspect-ratio:1.3;border:.65vw solid #ddd;filter:grayscale(1);transform:rotate(-5deg);box-shadow:0 0 4px #000a}
@@ -106,7 +118,7 @@ select,input[type=file]{border:1px solid #716e6a;padding:12px;background:#191817
   :root{--margin:5vw;--gap:4px;--step:clamp(94px,13svh,31vw)}
   header{padding-top:max(20px,env(safe-area-inset-top))}
   header button:not(#home) span{display:none}
-  #lock{min-width:44px}
+  #mute,#lock{min-width:44px}
   header svg{width:24px;height:24px}
   #home{font-size:clamp(23px,6.8vw,36px)}
   .folder span{left:calc(7vw - var(--outer))}
@@ -147,7 +159,7 @@ select,input[type=file]{border:1px solid #716e6a;padding:12px;background:#191817
 #title{display:inline-block}
 #library #filters [aria-pressed=true]{text-decoration-color:var(--tone)}
 #query{padding:0}
-#lock{min-width:44px}
+#mute,#lock{min-width:44px}
 #files a{transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
 #files a:hover{background-color:#ffffff08}
 #import[open]{animation:enter .19s var(--ease)}

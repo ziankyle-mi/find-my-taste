@@ -74,7 +74,7 @@ const editions = [
   typeNote:'Use wood type for stall names only. Keep prices and ticket counts aligned in mono.',
   materials:['checks','timber','pixels'],grid:8,unit:8,align:'Build on a four-pixel tile. Group the stalls on the right five columns and leave the approach clear.',mobile:'Crop to one stall at a time. Double the sprite scale in whole steps and keep the ticket control below.',
   motion:['Steps',240,'Wood stop','Advance the sign by four discrete steps until it catches.'],
-  links:['lantern','one-up','kitefall'],related:['quiet-garden','municipal'],
+  links:['lantern','kitefall'],related:['quiet-garden','municipal'],
   work:['Harvest night','On the midway','Follow the lanterns past the old cider mill.','Apple stand|Ticket booth|Ferris wheel','Harvest fair','Saturday · Mill Road · 5 pm','Ride tickets','Tickets','1|2|3|4|5|6']
 },
 {

@@ -254,6 +254,96 @@ const videoReferences = [
     id:'E0V2rPVQWfM', channel:'Playdead', style:'Game trailers',
     title:'INSIDE Trailer 2016',
     idea:'Drop all music and let footsteps, breath, and distant machinery build tension. Cut to black right before the danger lands.'
+  },
+  {
+    id:'sIfP9h-H23s', channel:'Ordinary Folk', style:'App showcase reels',
+    title:'Introducing Spline',
+    idea:'Treat software like tactile sculpture instead of flat screenshots. Rotate one 3D form straight into the live tool UI so craft and function feel inseparable.'
+  },
+  {
+    id:'1rsJaEdj5Is', channel:'Rive', style:'App showcase reels',
+    title:'Rive for Product Design Reel 2025',
+    idea:'Show real cursor hovers, drags, and state changes reacting live. Skip pre-rendered mockups so the viewer feels the responsiveness.'
+  },
+  {
+    id:'U5f3iufE-bI', channel:'Wix Studio', style:'App showcase reels',
+    title:'Wix Studio presents | agency showreel',
+    idea:'Cut between contrasting website worlds on scroll momentum—editorial serif into dark WebGL into brutalist grid—so every frame feels distinct.'
+  },
+  {
+    id:'VWoBAXWlkyg', channel:'Active Theory', style:'App showcase reels',
+    title:'Active Theory Experiential Reel 2024',
+    idea:'Let full-bleed browser experiments fill the entire screen with zero laptop bezels. Use sound design to give digital transitions physical weight.'
+  },
+  {
+    id:'2R6o5t0VK_A', channel:'Things', style:'App showcase reels',
+    title:'Meet the all-new Things',
+    idea:'Slow down and leave generous whitespace around a single checkbox or drag gesture. Let calm restraint make the software feel trustworthy.'
+  },
+  {
+    id:'aYoWAJz8LFw', channel:'Nothing', style:'App showcase reels',
+    title:'Introducing Nothing OS 5.0',
+    idea:'Build the entire edit around one signature motif like dot-matrix typography and sharp acoustic clicks. Keep every widget reveal tight and rhythmic.'
+  },
+  {
+    id:'YVOw0TAO9ok', channel:'The Browser Company', style:'Launch ads',
+    title:'Dia Browser | Never Explain Yourself Again',
+    idea:'Lead with an honest human situation before cutting to the browser. Frame the software as quiet relief instead of a list of features.'
+  },
+  {
+    id:'OGe1NYKhZE8', channel:'Dennis Müller', style:'Launch ads',
+    title:'Amie Beta Launch',
+    idea:'Break the polished corporate template with deadpan humor, quick personal cuts, and genuine excitement. Show personality before polish.'
+  },
+  {
+    id:'a12S4ap6bgw', channel:'Notion', style:'Launch ads',
+    title:'New Year. New You. Introducing Notion Faces.',
+    idea:'Use hand-drawn line art and playful frame-by-frame swaps to launch a small feature. Keep the whole film under thirty seconds with zero wasted setup.'
+  },
+  {
+    id:'NHodnYFUT_I', channel:'Figma', style:'Launch ads',
+    title:'All the launches at Config 2025 | Figma',
+    idea:'Pack multiple product updates into one kinetic montage by locking each tool reveal to a recurring grid wipe and crisp typographic title card.'
+  },
+  {
+    id:'KRX1EXj6LaI', channel:'The Browser Company', style:'UI walkthroughs',
+    title:'Our favorite (not-so-obvious) features in Arc Search',
+    idea:'Walk through hidden details in a relaxed, direct voice like showing a friend your phone. Real hands and honest pacing beat scripted voice-over.'
+  },
+  {
+    id:'RoDQpvi8HbA', channel:'Spline', style:'UI walkthroughs',
+    title:'Introducing Timeline - A new way to animate in 3D with Spline',
+    idea:'Pin a keyframe bar at the bottom of the screen while the viewport responds above it. Prove a whole workflow in under forty seconds.'
+  },
+  {
+    id:'KhMb0-t2MyU', channel:'the light phone', style:'Product mockups',
+    title:'Introducing the Light Phone III',
+    idea:'Film matte hardware in natural light with quiet ambient room tone. Let slow, deliberate shots sell calm focus better than fast cuts ever could.'
+  },
+  {
+    id:'VvtQ3yI5SJc', channel:'reMarkable', style:'Product mockups',
+    title:'Introducing reMarkable Paper Pro — our most advanced paper tablet',
+    idea:'Layer close-up stylus-on-paper Foley over tight macro shots of texture and ink. Make the viewer feel the surface before reading a single spec.'
+  },
+  {
+    id:'g9YUmNSGh1A', channel:'DEPT®', style:'Short-form & Reels',
+    title:'Trailer Demo Festival - Studio Dumbar',
+    idea:'Project bold kinetic typography across real architectural screens and commuter spaces. Contrast rigid grid motion against people walking past.'
+  },
+  {
+    id:'8wvjyNFF5hk', channel:'Ravie & Co.', style:'Short-form & Reels',
+    title:'Ravie\'s 5-year Showreel (Design + Animation)',
+    idea:'Chain sharp UI zooms, editorial typography, and smooth match-cuts at high tempo without losing legibility on a single focal element.'
+  },
+  {
+    id:'n79P2olfK2U', channel:'Koto', style:'Short-form & Reels',
+    title:'Koto Reel 2026',
+    idea:'Cut from live web layouts straight to physical print, posters, and street signage. Show how one design system breathes across every medium.'
+  },
+  {
+    id:'rVpTLNiTukI', channel:'It\'s Nice That', style:'Explainers',
+    title:'The making of DEMO: The world’s largest design and motion festival | Studio Dumbar/DEPT®',
+    idea:'Study how motion designers build work that reads cleanly from across a train station—scale, contrast, and rhythm that translate directly to hero web demos.'
   }
 ]
 

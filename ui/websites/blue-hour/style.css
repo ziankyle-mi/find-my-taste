@@ -22,7 +22,7 @@ button svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;
 .dusk .moon{display:block}
 main{position:relative;min-height:max(100svh,350px);display:grid;place-items:center}
 h1,h2,figure,p{margin:0}
-h1{position:relative;font-size:min(18.5vw,33vh);font-weight:350;line-height:.96;letter-spacing:-.034em;word-spacing:.012em;transform:translateY(-5%);white-space:nowrap}
+h1{position:relative;font-size:min(11.6vw,30vh);font-weight:350;line-height:.96;letter-spacing:-.034em;word-spacing:.012em;transform:translateY(-5%);white-space:nowrap}
 h1 span,h2{font:400 1.12em/.9 Instrument,serif;letter-spacing:-.034em}
 .flight{position:absolute;right:1%;top:-31%;width:22%;transform:rotate(-6deg)}
 .open-work{position:absolute;bottom:max(4.5svh,18px);background:#fff;color:#1033a5;gap:1em;padding:.65em 1.15em;border-radius:5em;box-shadow:0 2px 14px #0b226725;font-weight:750}
@@ -54,7 +54,7 @@ figcaption p{margin:.45em 0 0}
   nav button:hover,form button:hover{text-decoration:underline;text-underline-offset:5px}
 }
 @media(max-aspect-ratio:4/5){
-  h1{text-align:center;font-size:30vw;line-height:.95;word-spacing:normal}
+  h1{text-align:center;font-size:19.5vw;line-height:.95;word-spacing:normal}
   h1 span{display:block;font-size:1.36em}
   .flight{width:38%;right:1%;top:-14%}
   .sky{background-size:145% 100%}
@@ -71,7 +71,7 @@ figcaption p{margin:.45em 0 0}
   header{padding-block:4px;grid-template-columns:1fr auto}
   nav{grid-row:1;grid-column:2}
   .local{display:none}
-  h1{font-size:min(17vw,28vh)}
+  h1{font-size:min(11vw,26vh)}
   .open-work{bottom:10px;font-size:12px}
   .flight{width:16%;top:-20%}
   #piece{max-height:48svh}

@@ -52,7 +52,7 @@ async def protect(request: Request, call_next):
         return JSONResponse({"detail": "Locked."}, 401, headers={"Cache-Control":"no-store"})
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin" if path == "/stash" else "no-referrer"
     if private:
         response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Robots-Tag"] = "noindex, nofollow"
@@ -96,6 +96,17 @@ def lock(request: Request):
 @app.get("/stash")
 def stash():
     return FileResponse(ROOT / "stash.html")
+
+
+@app.api_route("/api/bgm", methods=["GET", "HEAD"])
+def bgm():
+    exts = (".mp3", ".m4a", ".wav", ".ogg", ".flac", ".opus")
+    for stem in ("jane", "bgm"):
+        for ext in exts:
+            for candidate in PRIVATE.iterdir() if PRIVATE.is_dir() else ():
+                if candidate.is_file() and candidate.name.lower() == stem + ext:
+                    return FileResponse(candidate)
+    raise HTTPException(404, "No local track.")
 
 
 @app.get("/api/files")

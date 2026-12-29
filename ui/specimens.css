@@ -9,6 +9,15 @@
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:780;font-display:swap}
 @font-face{font-family:"League Gothic";src:url(fonts/leaguegothic.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Smokum";src:url(fonts/smokum.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Shippori Mincho";src:url(fonts/shipporimincho.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/ebgaramond.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(fonts/bigshouldersdisplay.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Syne";src:url(fonts/syne.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Syncopate";src:url(fonts/syncopate.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Departure Mono";src:url(fonts/departuremono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Doto";src:url(fonts/doto.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Silkscreen";src:url(fonts/silkscreen.woff2) format("woff2");font-weight:400;font-display:swap}
 
 #tester{margin:0 0 18px;border-bottom:1px solid #827e7a;padding:12px 0;color:var(--paper)}
 #tester::placeholder{color:var(--muted)}

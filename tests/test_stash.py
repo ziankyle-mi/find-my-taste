@@ -32,7 +32,7 @@ class LibraryTests(unittest.TestCase):
 
     def test_private_files(self):
         c = self.client
-        for path in ['/stash', '/stash/desk.js', '/api/files']:
+        for path in ['/stash', '/stash/desk.js', '/api/files', '/api/bgm']:
             self.assertEqual(c.get(path).status_code, 401)
         self.assertEqual(c.get('/.private/access-code.txt').status_code, 404)
         self.assertEqual(c.post('/api/unlock', json={'pin':'0042'}).status_code, 200)
@@ -116,6 +116,12 @@ class LibraryTests(unittest.TestCase):
         c.post('/api/unlock', json={'pin':'0042'})
         self.assertEqual(c.head('/stash/skills.js').status_code, 200)
         page = c.get('/stash').text
+        self.assertIn('id="mute"', page)
+        self.assertIn('/stash/bgm.js', page)
+        self.assertEqual(c.get('/api/bgm').status_code, 404)
+        (server.PRIVATE / 'jane.mp3').write_bytes(b'ID3demo')
+        self.assertEqual(c.get('/api/bgm').content, b'ID3demo')
+        (server.PRIVATE / 'jane.mp3').unlink()
         for script in paths[:2]:
             self.assertLess(page.index(script), page.index('/stash/desk.js'))
             self.assertIn('no-store', c.get(script).headers['cache-control'])
@@ -144,7 +150,7 @@ class LibraryTests(unittest.TestCase):
         with patch.object(server, 'bundled', {}):
             self.assertEqual(c.get('/api/files').json(), [])
             index = c.get(base+'index.json').json()
-            self.assertEqual(list(index), ['axis','tsuru','one-up','in-bloom','loop-line',
+            self.assertEqual(list(index), ['axis','tsuru','in-bloom','loop-line',
                                            'slipstream','tide-tables','kanto','night-shift'])
             for slug in index:
                 image = c.get(base+slug+'.svg')
@@ -163,7 +169,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         designs = [i for i in items if i['category'] == 'Templates/Design']
         self.assertEqual([i['title'] for i in designs], [
-            'Axis', 'Tsuru', 'One Up', 'In Bloom', 'Loop Line',
+            'Axis', 'Tsuru', 'In Bloom', 'Loop Line',
             'Slipstream', 'Tide Tables', 'Kanto Coffee', 'Night Shift',
         ])
         for design in designs:
@@ -197,9 +203,10 @@ class LibraryTests(unittest.TestCase):
                 image.verify()
 
         sites = {i['id'] for i in items if i['category'] == 'Templates/Website'}
-        self.assertEqual(len(sites), 23)
+        self.assertEqual(len(sites), 24)
         self.assertNotIn('still', sites)
         for slug, art in {
+            'canvas-folio': ['liquid-glass', 'precision-stylus', 'audio-pods', 'optical-prism', 'titanium-watch', 'aluminum-dial'],
             'desk-days': ['desk', 'art/sea-line', 'art/first-snow', 'art/spin-cycle'],
             'blue-hour': ['sky', 'art/undertow', 'art/kingfisher', 'art/bivouac'],
             'night-clerk': ['hotel', 'lift'],

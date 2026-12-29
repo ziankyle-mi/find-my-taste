@@ -1,0 +1,2 @@
+Fraunces — Undercase Type (https://github.com/undercasetype/Fraunces)
+Licensed under the SIL Open Font License, Version 1.1 (http://scripts.sil.org/OFL).

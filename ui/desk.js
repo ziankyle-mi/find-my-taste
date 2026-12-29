@@ -119,7 +119,7 @@ async function loadCatalog() {
   return catalog
 }
 
-const typeGroups = ['Poster', 'Editorial', 'Interface', 'Mono', 'On this Mac']
+const typeGroups = ['Poster', 'Editorial', 'Interface', 'Mono', 'Pixel', 'On this Mac']
 function bundledFont(name, group, weight, tracking, example, pair, note, size, filename, path='/stash/fonts/'){
   const slug = name.toLowerCase().replaceAll(' ','')
   return {name,group,weight,tracking,example,pair,note,filename:slug+'.woff2',file:path+(filename || slug)+'.woff2',size:size+' KB'}
@@ -151,7 +151,25 @@ const curatedFonts = [
   bundledFont('Inter','Interface',710,'-0.03em','Library','Instrument Serif',
     'Use clear labels for an archive or dashboard and a serif for featured titles.',48,'inter','/fonts/'),
   bundledFont('IBM Plex Mono','Mono',400,'0.01em','MNL  03:17','Archivo Black',
-    'Align timestamps, departure codes and frame counts beneath a heavy headline.',16)
+    'Align timestamps, departure codes and frame counts beneath a heavy headline.',16),
+  bundledFont('Shippori Mincho','Editorial',500,'-0.02em','Quiet Garden','IBM Plex Mono',
+    'Japanese literary Mincho for calm titles, botanical notes and archival spreads.',28),
+  bundledFont('EB Garamond','Editorial',400,'-0.015em','Monograph IV','Inter',
+    'Classical book serif for long essays, exhibition catalogues and quiet print layouts.',23),
+  bundledFont('Fraunces','Editorial',400,'-0.025em','Blue Hour','Manrope',
+    'Soft archival serif with warm ink curves for editorial covers and illustrated work.',34),
+  bundledFont('Big Shoulders Display','Poster',800,'-0.01em','LAST TRAIN','IBM Plex Mono',
+    'Tall industrial condensed capitals for urban posters, title cards and night signage.',14),
+  bundledFont('Syne','Poster',700,'-0.04em','AFTERTASTE','IBM Plex Mono',
+    'Wide sculptural grotesk for stark exhibition headlines and print covers.',14),
+  bundledFont('Syncopate','Poster',700,'0.04em','CHASSIS 04','Space Grotesk',
+    'Wide hardware lettering for industrial panels, cassette spines and minimal grids.',10),
+  bundledFont('Departure Mono','Pixel',400,'0em','SIGNAL 03:17','Syne',
+    'Lo-fi pixel monospace built for dark terminals, instrument overlays and retro UI.',22),
+  bundledFont('Doto','Pixel',600,'0.02em','TRACK 02','Inter',
+    'Dot-matrix LED display type for transit boards, hardware counters and floor indicators.',4),
+  bundledFont('Silkscreen','Pixel',400,'0em','LEVEL 01','IBM Plex Mono',
+    'Crisp low-resolution pixel type for tiny badges, cozy game menus and HUD labels.',3)
 ]
 const fonts = Object.fromEntries(curatedFonts.map(f => [f.name, f.weight]))
 // Check exact face names locally, with bundled open-source companions when missing.
@@ -1318,7 +1336,7 @@ form.onsubmit = async event => {
   }
 }
 get('lock').onclick = async () => {
-  try {await api('lock',{method:'POST'}); location.replace('/')}
+  try {window.vaultBgm?.stop(); await api('lock',{method:'POST'}); location.replace('/')}
   catch {browse('');statusLine.textContent='Could not lock. Try again.'}
 }
 document.addEventListener('keydown',e=>{
@@ -1357,5 +1375,5 @@ window.onpageshow = async () => {
   }
   catch {loading=false;browse('');statusLine.textContent='Could not load files. Refresh to try again.'}
 }
-window.onpagehide = () => {art.clear();stopPreview();loading=true;items=[];get('files').replaceChildren();query.value=''}
+window.onpagehide = () => {window.vaultBgm?.stop();art.clear();stopPreview();loading=true;items=[];get('files').replaceChildren();query.value=''}
 drawWave()

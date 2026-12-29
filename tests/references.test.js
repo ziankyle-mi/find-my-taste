@@ -44,7 +44,7 @@ test('all references link to YouTube with matching thumbnails and lazy stills',(
     assert.equal(frames.childElementCount,2)
     assert.deepEqual(frames.children[1].children.map(i=>i.src),[1,2,3].map(n=>base+n+'.jpg'))
   }
-  assert.equal(grid.childElementCount,51)
+  assert.equal(grid.childElementCount,69)
   assert.equal(ids.size,grid.childElementCount)
   for(const id of ids) assert.match(id,/^[\w-]{11}$/)
   const originals = 'ISYIEmQxs2M bg3iEHHTGtQ 4SCjXcBeW1E SgmuplXU2iY wwIt5ZvROrs mtPqxJBMXCQ KNAGNQeu5J8 oh8AyMFU5S8 k1Y_dohjajA RRj07Hc3ikU fUFePz0A2bs oYTDHC3gqug'
@@ -58,8 +58,8 @@ test('search, style filters and reset',()=>{
   const [bar,grid] = board()
   const buttons = bar.querySelectorAll('button')
   const totals = {
-    '':51,'Cinematic storytelling':9,'Launch ads':8,'UI walkthroughs':6,'Explainers':5,'Brand films':5,
-    'App showcase reels':5,'Short-form & Reels':4,'Product mockups':4,'Game trailers':5
+    '':69,'Cinematic storytelling':9,'Launch ads':12,'UI walkthroughs':8,'Explainers':6,'Brand films':5,
+    'App showcase reels':11,'Short-form & Reels':7,'Product mockups':6,'Game trailers':5
   }
   assert.equal(buttons.length,Object.keys(totals).length)
   for(const button of buttons.reverse()){
@@ -99,7 +99,7 @@ test('palettes render unique prints, copy swatches, compute contrast, export CSS
   context.openPalettePreview = (visible, index) => opened.push({visible, index})
   const list = element('div')
   context.renderPalettes(list,'','')
-  assert.equal(list.childElementCount,17)
+  assert.equal(list.childElementCount,30)
   const prints = new Set()
   let copied
   context.navigator = {clipboard:{async writeText(text){copied = text}}}
@@ -133,10 +133,13 @@ test('palettes render unique prints, copy swatches, compute contrast, export CSS
     assert.ok(context.contrastRatio(pal.swatches[2].hex, pal.swatches[0].hex) >= 7)
     assert.match(context.paletteCss(pal),/:root \{[\s\S]*--accent:/)
   }
-  assert.equal(prints.size,17)
+  assert.equal(prints.size,30)
   const filtered = element('div')
   context.renderPalettes(filtered,'','Sanzo Wada')
-  assert.equal(filtered.childElementCount,4)
+  assert.equal(filtered.childElementCount,6)
+  const masters = element('div')
+  context.renderPalettes(masters,'','Design Masters')
+  assert.equal(masters.childElementCount,11)
 })
 
 test('font specimens provide working local files, pairing suggestions, and type filters',async ()=>{
@@ -146,14 +149,17 @@ test('font specimens provide working local files, pairing suggestions, and type 
   const scope = {get:()=>tester,window:{},document:{createElement:element,querySelectorAll:()=>specimens}}
   runInNewContext(source.slice(source.indexOf('const typeGroups'),source.indexOf('const lightbox')),scope)
   const [faces,local] = runInNewContext('[curatedFonts,localFonts]',scope)
-  assert.equal(faces.length,13)
-  assert.equal(new Set(faces.map(f=>f.file)).size,13)
+  assert.equal(faces.length,22)
+  assert.equal(new Set(faces.map(f=>f.file)).size,22)
   for(const font of faces){
     const path = font.file.replace('/stash/','/ui/').replace(/^\/fonts\//,'/site/fonts/')
     assert.equal(readFileSync(__dirname+'/..'+path).subarray(0,4).toString(),'wOF2')
     assert.ok(faces.some(f=>f.name===font.pair))
     assert.ok(font.note && font.example)
   }
+  const pixel = element('div')
+  scope.renderFonts(pixel,'','Pixel')
+  assert.equal(pixel.childElementCount,3)
   for(const font of local) await scope.detectFace(font)
   const list = element('div')
   scope.renderFonts(list,'','Poster')
@@ -180,4 +186,19 @@ test('font specimens provide working local files, pairing suggestions, and type 
   scope.renderFonts(installed,'','On this Mac')
   assert.equal(installed.childElementCount,1)
   assert.equal(installed.children[0].children[1].hidden,true)
+})
+
+test('vault bgm fades in, holds steady, then subtly fades out to stop before the end',()=>{
+  const scope = {}
+  runInNewContext(readFileSync(__dirname+'/../ui/bgm.js','utf8'),scope)
+  const duration = 187
+  const base = runInNewContext('BGM_BASE_VOLUME', scope)
+  assert.ok(scope.bgmFadeGain(0.2, duration) < base)
+  assert.equal(scope.bgmFadeGain(30, duration), base)
+  const near = scope.bgmFadeGain(duration - 8, duration)
+  const nearer = scope.bgmFadeGain(duration - 3, duration)
+  assert.ok(near > 0 && near < base)
+  assert.ok(nearer > 0 && nearer < near)
+  assert.equal(scope.bgmFadeGain(duration - 1.2, duration), 0)
+  assert.equal(scope.bgmFadeGain(duration, duration), 0)
 })

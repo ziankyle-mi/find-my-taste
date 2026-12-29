@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="cobalt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas Folio — Interactive Portfolio Template</title>
+    <link rel="stylesheet" href="style.css" />
+  <script defer src="canvas-folio.js"></script>
+</head>
+<body>
+  <!-- Top HUD -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="hud-pill">
+        <span class="mono" style="font-weight:500;color:var(--text);">Canvas Folio</span>
+        <div class="accent-dots" role="group" aria-label="Accent color">
+          <button class="accent-dot active" data-accent="cobalt" style="background:#2563eb;" title="Cobalt accent"></button>
+          <button class="accent-dot" data-accent="vermilion" style="background:#d94e34;" title="Vermilion accent"></button>
+          <button class="accent-dot" data-accent="sage" style="background:#3d7a5a;" title="Sage accent"></button>
+        </div>
+      </div>
+      <button id="reset-canvas-btn" class="reset-btn" type="button">Reset canvas</button>
+    </div>
+
+    <div class="topbar-right">
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light and dark canvas" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: HOME SPATIAL CANVAS -->
+  <main id="view-home" class="view active">
+    <!-- 6 Draggable Apple-Style Tactile Studio Graphics -->
+    <div class="canvas-object" id="obj-squircle" data-label="liquid-glass.obj">
+      <img src="liquid-glass.webp" alt="Frosted liquid glass squircle" />
+      <span class="obj-tag mono">liquid-glass.obj</span>
+    </div>
+
+    <div class="canvas-object" id="obj-stylus" data-label="precision-stylus.obj">
+      <img src="precision-stylus.webp" alt="Minimalist matte white digital stylus" />
+      <span class="obj-tag mono">precision-stylus.obj</span>
+    </div>
+
+    <div class="canvas-object" id="obj-airpods" data-label="audio-pods.obj">
+      <img src="audio-pods.webp" alt="Glossy pearl white wireless earbuds case" />
+      <span class="obj-tag mono">audio-pods.obj</span>
+    </div>
+
+    <div class="canvas-object" id="obj-prism" data-label="optical-prism.obj">
+      <img src="optical-prism.webp" alt="Translucent glass prism" />
+      <span class="obj-tag mono">optical-prism.obj</span>
+    </div>
+
+    <div class="canvas-object" id="obj-watch" data-label="titanium-watch.obj">
+      <img src="titanium-watch.webp" alt="Brushed titanium smartwatch case" />
+      <span class="obj-tag mono">titanium-watch.obj</span>
+    </div>
+
+    <div class="canvas-object" id="obj-dial" data-label="aluminum-dial.obj">
+      <img src="aluminum-dial.webp" alt="Anodized aluminum rotary dial" />
+      <span class="obj-tag mono">aluminum-dial.obj</span>
+    </div>
+
+    <!-- Pinned Notes Layer -->
+    <div class="pin-layer" id="pin-layer"></div>
+
+    <!-- Central Editorial Bio -->
+    <section class="hero-card" aria-label="Introduction">
+      <div class="avatar-ring" title="Swap with your own portrait">
+        <div class="avatar-monogram" id="avatar-initials">YN</div>
+      </div>
+
+      <div class="intro-line">
+        <span>I'm</span>
+        <span class="select-box" id="name-box" title="Click to edit name">
+          <span class="handle tl"></span>
+          <span class="handle tr"></span>
+          <span class="handle bl"></span>
+          <span class="handle br"></span>
+          <input id="name-input" class="select-input" type="text" value="Your Name" aria-label="Editable display name" />
+          <span class="dim-tag mono" id="name-dims">112 × 30</span>
+        </span>
+      </div>
+
+      <div class="status-row">
+        <span>Currently at</span>
+        <span class="org-pill">
+          <span class="live-dot"></span>
+          <span>Independent Studio</span>
+        </span>
+      </div>
+
+      <h1 class="hero-headline">I design quiet products and ship them end to end.</h1>
+
+      <div class="hero-bio">
+        <p>Product designer and frontend engineer focused on tactile interfaces, fast mobile tools, and calm visual systems.</p>
+        <p>I build apps, websites, design systems, and interactive prototypes from first sketch to release.</p>
+      </div>
+
+      <div class="cta-row">
+        <button id="open-contact-btn" class="btn-pill btn-secondary" type="button">Get in touch</button>
+        <button id="goto-works-btn" class="btn-pill btn-primary" type="button">Works</button>
+      </div>
+
+      <div class="shortcut-hint">
+        <span>Press</span>
+        <span class="kbd mono">C</span>
+        <span>to drop a note anywhere · Drag objects around</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: WORKS -->
+  <section id="view-works" class="view" aria-label="Selected Works">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Selected Works</h2>
+          <p class="section-sub">A clean showcase grid ready to swap in your own case studies.</p>
+        </div>
+        <div class="filter-pills" id="works-filters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="mobile" type="button">Mobile</button>
+          <button class="filter-btn" data-filter="web" type="button">Web</button>
+          <button class="filter-btn" data-filter="system" type="button">Systems</button>
+        </div>
+      </div>
+
+      <div class="works-grid" id="works-grid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: ABOUT -->
+  <section id="view-about" class="view" aria-label="About">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">About</h2>
+          <p class="section-sub">Background, craft principles, and direct contact.</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel">
+          <span class="panel-label mono">Experience</span>
+          <div class="exp-list">
+            <div class="exp-item">
+              <div>
+                <div class="exp-role">Founder &amp; Design Engineer</div>
+                <div class="exp-org">Independent Studio</div>
+              </div>
+              <span class="exp-year mono">2025 — Now</span>
+            </div>
+            <div class="exp-item">
+              <div>
+                <div class="exp-role">Product Designer</div>
+                <div class="exp-org">Sample Product Team</div>
+              </div>
+              <span class="exp-year mono">2023 — 2025</span>
+            </div>
+            <div class="exp-item">
+              <div>
+                <div class="exp-role">Frontend Developer</div>
+                <div class="exp-org">Digital Craft Lab</div>
+              </div>
+              <span class="exp-year mono">2021 — 2023</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="panel-label mono">Capabilities</span>
+          <div class="stack-chips">
+            <span class="chip">Interface Design</span>
+            <span class="chip">Design Systems</span>
+            <span class="chip">Frontend Engineering</span>
+            <span class="chip">Android / Kotlin</span>
+            <span class="chip">Motion &amp; Prototyping</span>
+            <span class="chip">Typography</span>
+          </div>
+          <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <div style="font-size:12px;color:var(--text-faint);">Direct email</div>
+              <div class="mono" style="font-size:13px;">hello@yourstudio.dev</div>
+            </div>
+            <button id="copy-email-btn" class="mini-btn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Cursor Coordinates -->
+  <div class="coords-hud mono" id="coords-hud">X 000 · Y 000</div>
+
+  <!-- Bottom Floating Dock -->
+  <nav class="dock-wrap" aria-label="Primary navigation">
+    <div class="dock">
+      <button class="dock-tab active" data-view="home" type="button">Home</button>
+      <button class="dock-tab" data-view="works" type="button">Works</button>
+      <button class="dock-tab" data-view="about" type="button">About</button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button id="tool-select" class="dock-tool active" type="button" title="Select & Drag (V)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 3l14 9-6.5 1.5L9 20z"></path>
+        </svg>
+        <span class="mono">V</span>
+      </button>
+      <button id="tool-comment" class="dock-tool" type="button" title="Drop Note (C)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span class="pin-badge mono" id="pin-count">1</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Floating Comment Composer -->
+  <div class="pin-composer" id="pin-composer" role="dialog" aria-label="Add canvas note">
+    <textarea id="pin-input" placeholder="Leave a quick note on the canvas..."></textarea>
+    <div class="composer-actions">
+      <button id="pin-cancel" class="mini-btn" type="button">Cancel</button>
+      <button id="pin-save" class="mini-btn primary" type="button">Post</button>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="contact-title" style="font-size:17px;font-weight:600;letter-spacing:-0.02em;">Get in touch</h3>
+        <button class="modal-close" id="close-contact-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="contact-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label for="c-name">Name</label>
+          <input id="c-name" type="text" required placeholder="Alex Rivera" />
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input id="c-email" type="email" required placeholder="alex@studio.com" />
+        </div>
+        <div class="field">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" rows="3" required placeholder="Tell me about your project..."></textarea>
+        </div>
+        <button class="btn-pill btn-primary" type="submit" style="width:100%;">Send message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="mono" id="pm-meta" style="font-size:11px;color:var(--text-faint);"></div>
+          <h3 id="pm-title" style="font-size:18px;font-weight:600;letter-spacing:-0.02em;margin-top:2px;"></h3>
+        </div>
+        <button class="modal-close" id="close-project-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <p id="pm-desc" style="font-size:13.5px;line-height:1.6;color:var(--text-muted);"></p>
+      <div id="pm-tags" class="stack-chips"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  
+</body>
+</html>

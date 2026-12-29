@@ -237,10 +237,192 @@ const palettes = [
       {role: 'Muted', name: 'Warm Slate', hex: '#635957'},
       {role: 'Accent', name: 'Vandyke Red', hex: '#82241F'}
     ]
+  },
+  {
+    id: 'wada-18',
+    name: 'Wada No. 18 · Cypress & Cinnabar',
+    group: 'Sanzo Wada',
+    origin: 'Dictionary of Color · 1933',
+    note: 'Deep nocturnal cypress and sage mist struck by mineral cinnabar from Wada’s 1933 study.',
+    swatches: [
+      {role: 'Ground', name: 'Deep Cypress', hex: '#19241B'},
+      {role: 'Surface', name: 'Dark Moss', hex: '#2B3B2D'},
+      {role: 'Ink', name: 'Ecru Paper', hex: '#F0EAD6'},
+      {role: 'Muted', name: 'Sage Mist', hex: '#8FA088'},
+      {role: 'Accent', name: 'Cinnabar', hex: '#E0563D'}
+    ]
+  },
+  {
+    id: 'wada-24',
+    name: 'Wada No. 24 · Prussian & Sienna',
+    group: 'Sanzo Wada',
+    origin: 'Dictionary of Color · 1933',
+    note: 'Warm buff paper anchored by deep Prussian ink and Meiji woodblock burnt sienna.',
+    swatches: [
+      {role: 'Ground', name: 'Cream Buff', hex: '#F4ECDB'},
+      {role: 'Surface', name: 'Warm Ochre', hex: '#E2CFAA'},
+      {role: 'Ink', name: 'Prussian Deep', hex: '#162436'},
+      {role: 'Muted', name: 'Slate Blue', hex: '#5C6F80'},
+      {role: 'Accent', name: 'Burnt Sienna', hex: '#B85A2A'}
+    ]
+  },
+  {
+    id: 'corbusier-59',
+    name: 'Le Corbusier · Polychromie 59',
+    group: 'Design Masters',
+    origin: 'Le Corbusier · Salubra 1959',
+    note: 'Architectural Blanc Pur and warm concrete grey punctuated by 4320A Rouge Vermillon.',
+    swatches: [
+      {role: 'Ground', name: 'Blanc Pur', hex: '#F2EDE4'},
+      {role: 'Surface', name: 'Gris Clair 31', hex: '#DED7C9'},
+      {role: 'Ink', name: 'Ombre Naturelle', hex: '#2E2B28'},
+      {role: 'Muted', name: 'Terre d’Ombre', hex: '#6E6A63'},
+      {role: 'Accent', name: 'Rouge Vermillon', hex: '#D94E34'}
+    ]
+  },
+  {
+    id: 'corbusier-outremer',
+    name: 'Le Corbusier · Outremer 59',
+    group: 'Design Masters',
+    origin: 'Le Corbusier · Salubra 1959',
+    note: 'Deep architectural ultramarine paired with chalky plaster white and 4320W Le Jaune Vif.',
+    swatches: [
+      {role: 'Ground', name: 'Outremer Deep', hex: '#1B2A4A'},
+      {role: 'Surface', name: 'Outremer Moyen', hex: '#29406E'},
+      {role: 'Ink', name: 'Blanc Pur', hex: '#F2EDE4'},
+      {role: 'Muted', name: 'Bleu Céruléen', hex: '#93A8C7'},
+      {role: 'Accent', name: 'Le Jaune Vif', hex: '#F2BB1E'}
+    ]
+  },
+  {
+    id: 'albers-homage',
+    name: 'Josef Albers · Homage to the Square',
+    group: 'Design Masters',
+    origin: 'Josef Albers · 1950–1976',
+    note: 'Luminous Naples ground, earthy Mars ochre and cadmium red tuned for chromatic relativity.',
+    swatches: [
+      {role: 'Ground', name: 'Naples Ground', hex: '#F7F2EC'},
+      {role: 'Surface', name: 'Ochre Margin', hex: '#E5D2B5'},
+      {role: 'Ink', name: 'Umber Ink', hex: '#2A1F19'},
+      {role: 'Muted', name: 'Mars Ochre', hex: '#91662E'},
+      {role: 'Accent', name: 'Cadmium Red', hex: '#C22B23'}
+    ]
+  },
+  {
+    id: 'albers-teal',
+    name: 'Josef Albers · Study in Cool',
+    group: 'Design Masters',
+    origin: 'Josef Albers · Interaction of Color',
+    note: 'Receding viridian and deep teal grounds that make luminous mint advance cleanly.',
+    swatches: [
+      {role: 'Ground', name: 'Deep Viridian', hex: '#122624'},
+      {role: 'Surface', name: 'Deep Teal', hex: '#21423F'},
+      {role: 'Ink', name: 'Optical White', hex: '#EAF4EE'},
+      {role: 'Muted', name: 'Cobalt Green', hex: '#6EA59B'},
+      {role: 'Accent', name: 'Luminous Mint', hex: '#83CFA8'}
+    ]
+  },
+  {
+    id: 'ikko-tanaka',
+    name: 'Ikko Tanaka · Nihon Buyo',
+    group: 'Design Masters',
+    origin: 'Ikko Tanaka · Tokyo 1981',
+    note: 'Modular Japanese print geometry built from warm washi, dense sumi and Kabuki vermilion.',
+    swatches: [
+      {role: 'Ground', name: 'Warm Washi', hex: '#EDE7DC'},
+      {role: 'Surface', name: 'Rice Stock', hex: '#D9D0C1'},
+      {role: 'Ink', name: 'Sumi Hair', hex: '#232120'},
+      {role: 'Muted', name: 'Ash Ink', hex: '#5C5752'},
+      {role: 'Accent', name: 'Kabuki Vermilion', hex: '#D9381E'}
+    ]
+  },
+  {
+    id: 'muller-brockmann',
+    name: 'Müller-Brockmann · Musica Viva',
+    group: 'Design Masters',
+    origin: 'Josef Müller-Brockmann · 1958',
+    note: 'Strict Zurich concert-poster paper, process black ink and one disciplined Tonhalle red strike.',
+    swatches: [
+      {role: 'Ground', name: 'Zurich Stock', hex: '#F4F4F0'},
+      {role: 'Surface', name: 'Grid Tone', hex: '#E2E1DA'},
+      {role: 'Ink', name: 'Process Black', hex: '#141414'},
+      {role: 'Muted', name: 'Lead Grey', hex: '#666560'},
+      {role: 'Accent', name: 'Tonhalle Red', hex: '#D92920'}
+    ]
+  },
+  {
+    id: 'vignelli-transit',
+    name: 'Massimo Vignelli · Unimark 72',
+    group: 'Design Masters',
+    origin: 'Massimo Vignelli · NYC 1972',
+    note: 'Subway tile off-white, Helvetica black and Unimark signal red built for instant wayfinding.',
+    swatches: [
+      {role: 'Ground', name: 'Station Tile', hex: '#F7F6F2'},
+      {role: 'Surface', name: 'Mezzanine', hex: '#E4E3DD'},
+      {role: 'Ink', name: 'Helvetica Black', hex: '#111111'},
+      {role: 'Muted', name: 'Shuttle Grey', hex: '#6B6C6F'},
+      {role: 'Accent', name: 'Line Red', hex: '#EE352E'}
+    ]
+  },
+  {
+    id: 'aicher-munich',
+    name: 'Otl Aicher · Munich 72',
+    group: 'Design Masters',
+    origin: 'Otl Aicher · Ulm / Munich 1972',
+    note: 'Daylight alpine white, cool silver sky and crisp Olympic blue stripped of heavy black contrast.',
+    swatches: [
+      {role: 'Ground', name: 'Alpine White', hex: '#F5F7F8'},
+      {role: 'Surface', name: 'Silver Sky', hex: '#DCE6EC'},
+      {role: 'Ink', name: 'Rotis Slate', hex: '#152028'},
+      {role: 'Muted', name: 'Ulm Grey', hex: '#5E717E'},
+      {role: 'Accent', name: 'Olympic Blue', hex: '#0077C2'}
+    ]
+  },
+  {
+    id: 'saul-bass',
+    name: 'Saul Bass · Cut-Paper 59',
+    group: 'Design Masters',
+    origin: 'Saul Bass · Hollywood 1959',
+    note: 'Stark theater black, warm newsprint card stock and vivid mid-century title-sequence vermilion.',
+    swatches: [
+      {role: 'Ground', name: 'Cinema Black', hex: '#161514'},
+      {role: 'Surface', name: 'Screen Slate', hex: '#292623'},
+      {role: 'Ink', name: 'Title Card', hex: '#F4EFE4'},
+      {role: 'Muted', name: 'Newsprint', hex: '#9A9082'},
+      {role: 'Accent', name: 'Vertigo Red', hex: '#E6482E'}
+    ]
+  },
+  {
+    id: 'barragan-gilardi',
+    name: 'Luis Barragán · Casa Gilardi',
+    group: 'Design Masters',
+    origin: 'Luis Barragán · Mexico City 1976',
+    note: 'Sun-bleached plaster, deep courtyard shadow and emotional Mexican terracotta red.',
+    swatches: [
+      {role: 'Ground', name: 'Sun Plaster', hex: '#F6EFE7'},
+      {role: 'Surface', name: 'Adobe Stucco', hex: '#E7D9CB'},
+      {role: 'Ink', name: 'Shadow Umber', hex: '#261E1B'},
+      {role: 'Muted', name: 'Warm Earth', hex: '#75645B'},
+      {role: 'Accent', name: 'Rojo Barragán', hex: '#BE4043'}
+    ]
+  },
+  {
+    id: 'kenya-hara',
+    name: 'Kenya Hara · Emptiness',
+    group: 'Design Masters',
+    origin: 'Kenya Hara · Tokyo / MUJI',
+    note: 'Extreme material restraint—bleached washi, raw kraft and one quiet cedar seal mark.',
+    swatches: [
+      {role: 'Ground', name: 'Bleached Washi', hex: '#F8F7F3'},
+      {role: 'Surface', name: 'Raw Kraft', hex: '#EAE7DF'},
+      {role: 'Ink', name: 'Graphite Ink', hex: '#1C1B19'},
+      {role: 'Muted', name: 'Dry Clay', hex: '#7A766E'},
+      {role: 'Accent', name: 'Cedar Seal', hex: '#8B3A2B'}
+    ]
   }
 ]
 
-const paletteGroups = ['Dark UI', 'Editorial Light', 'Print & Poster', 'Sanzo Wada']
+const paletteGroups = ['Dark UI', 'Editorial Light', 'Print & Poster', 'Design Masters', 'Sanzo Wada']
 
 function hexLuminance(hex) {
   const n = hex.replace('#', '')
@@ -296,7 +478,20 @@ function palettePrint(palette){
     'wada-02':()=>disc(316,129,96,spot)+path('M210 240 421 105V240Z',panel)+path('M200 240 421 165V240Z',ink),
     'wada-06':()=>repeat(6,i=>disc(304+68*Math.sin(i*Math.PI/3),121+68*Math.cos(i*Math.PI/3),42,spot))+disc(304,121,42,ink),
     'wada-11':()=>rect(190,0,230,240,panel)+disc(361,65,41,ink)+path('M110 240 279 39 442 240Z',spot)+path('M215 240 347 127 442 240Z',grey),
-    'wada-16':()=>repeat(7,i=>arc(365,230,23+26*i,21,[panel,spot,ink][i%3]))
+    'wada-16':()=>repeat(7,i=>arc(365,230,23+26*i,21,[panel,spot,ink][i%3])),
+    'wada-18':()=>disc(318,220,132,panel)+disc(318,220,96,grey)+disc(318,220,62,spot)+disc(318,220,28,ink)+rect(186,218,234,22,paper),
+    'wada-24':()=>rect(200,0,220,240,panel)+path('M170 240L248 118L332 162L420 74V240Z',grey)+path('M210 240L308 134L374 176L420 130V240Z',ink)+rect(200,192,220,18,spot),
+    'corbusier-59':()=>rect(204,24,192,192,ink)+rect(210,30,84,54,panel)+rect(300,30,90,54,paper)+rect(210,90,54,120,spot)+rect(270,90,120,56,grey)+rect(270,152,58,58,panel)+rect(334,152,56,58,paper),
+    'corbusier-outremer':()=>rect(202,0,218,240,panel)+rect(226,28,46,24,ink)+rect(294,40,22,66,spot)+rect(342,24,52,38,grey)+rect(220,92,52,52,grey)+rect(332,96,64,28,ink)+rect(236,166,74,40,spot)+rect(338,154,48,60,paper),
+    'albers-homage':()=>rect(206,22,196,196,panel)+rect(230,52,148,148,grey)+rect(254,82,100,100,ink)+rect(278,112,52,52,spot),
+    'albers-teal':()=>rect(198,28,104,184,panel)+rect(302,28,104,184,ink)+rect(232,94,36,52,spot)+rect(336,94,36,52,spot)+rect(198,196,208,16,grey),
+    'ikko-tanaka':()=>rect(218,24,168,192,panel)+path('M218 24h168v72a84 84 0 0 1-168 0Z',ink)+disc(302,126,46,paper)+rect(256,126,92,90,grey)+path('M302 128l22 18-22 18-22-18Z',spot),
+    'muller-brockmann':()=>repeat(6,i=>`<g transform="translate(${224+i*31} ${194-i*27}) rotate(45)">`+rect(-18-i*3,-18-i*3,36+i*6,36+i*6,[panel,grey,ink,ink,spot,ink][i])+'</g>'),
+    'vignelli-transit':()=>path('M196 240V146L282 60H420',ink).replace('fill="','fill="none" stroke-width="14" stroke="')+path('M222 240V158L294 86H420',grey).replace('fill="','fill="none" stroke-width="14" stroke="')+path('M248 240V170L306 112H420',spot).replace('fill="','fill="none" stroke-width="14" stroke="')+disc(282,60,7,paper)+disc(354,86,7,paper)+disc(306,112,7,paper),
+    'aicher-munich':()=>repeat(12,i=>`<g transform="rotate(${i*30} 312 120)">`+rect(312+22,115,62-(i%3)*14,10,[panel,grey,ink,spot][i%4])+'</g>')+disc(312,120,14,spot),
+    'saul-bass':()=>path('M206 30L334 18L318 96L196 86Z',panel)+path('M272 78L406 62L392 154L258 140Z',spot)+path('M216 146L364 134L352 218L204 206Z',ink)+path('M298 112L356 106L348 164L290 158Z',grey),
+    'barragan-gilardi':()=>rect(198,0,222,240,panel)+rect(236,0,58,240,spot)+path('M294 0L396 240H294Z',ink)+rect(356,0,24,240,paper)+rect(392,0,12,240,grey),
+    'kenya-hara':()=>rect(210,0,210,146,panel)+rect(0,146,420,1.5,grey)+rect(334,116,30,30,spot)+rect(334,160,30,2,ink)
   }
   const print = element('span','')
   print.className = 'palette-print'

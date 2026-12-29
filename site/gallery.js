@@ -136,7 +136,7 @@ pin.oninput = async () => {
       method:'POST', headers:{'Content-Type':'application/json','X-Gallery':'1'},
       body:JSON.stringify({pin:pin.value})
     })
-    if(result.ok && access.open){location.replace('/stash'+(vaultLinks.includes(location.hash)?location.hash:''));return}
+    if(result.ok && access.open){try{sessionStorage.setItem('aftertaste_bgm','1')}catch{}location.replace('/stash'+(vaultLinks.includes(location.hash)?location.hash:''));return}
     message.textContent = (await result.json()).detail
   } catch {
     message.textContent = 'Could not connect. Try again.'
