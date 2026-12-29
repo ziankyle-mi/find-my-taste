@@ -49,9 +49,11 @@ const decoded = new Set()
 const cache = new Map()
 const MAX_CACHE = 18
 
+const ASSET_V = '?v=4k'
+
 function srcFor(i, isMobile = mobile) {
   const id = works[(i + works.length) % works.length][0]
-  return (isMobile ? 'phone/' : 'art/') + id + '.webp'
+  return (isMobile ? 'phone/' : 'art/') + id + '.webp' + ASSET_V
 }
 
 function preload(src) {
@@ -180,7 +182,7 @@ function select(i, opts = {}) {
   const prevIndex = index
   index = (i + works.length) % works.length
   const [id,title,desc,focus,shade,base,credit='by Zian Kyle',horizon=50,source] = works[index]
-  const targetSrc = (mobile ? 'phone/' : 'art/') + id + '.webp'
+  const targetSrc = (mobile ? 'phone/' : 'art/') + id + '.webp' + ASSET_V
   const isFitted = mobile !== portrait.matches
   const formatChanged = Boolean(opts.format) || (!opts.initial && isFitted !== currentFitted)
   let dir = opts.dir
@@ -189,7 +191,7 @@ function select(i, opts = {}) {
     dir = Math.abs(raw) > works.length / 2 ? -Math.sign(raw) : Math.sign(raw)
   }
 
-  stage.style.setProperty('--backdrop', 'url(thumbs/' + id + '.webp)')
+  stage.style.setProperty('--backdrop', 'url(thumbs/' + id + '.webp' + ASSET_V + ')')
   stage.style.setProperty('--shade', shade)
   stage.style.setProperty('--base', base)
   get('desktop').setAttribute('aria-pressed', !mobile)
@@ -248,7 +250,7 @@ works.forEach(([id,title,,,,,artist],i)=>{
     const button = document.createElement('button')
     button.setAttribute('aria-label',title)
     const img = new Image()
-    img.src = 'thumbs/'+id+'.webp'
+    img.src = 'thumbs/'+id+'.webp'+ASSET_V
     img.alt = ''
     button.append(img)
     if(list.id==='collection'){

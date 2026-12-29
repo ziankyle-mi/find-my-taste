@@ -10,11 +10,13 @@ site = here.parent / 'site'
 def export(target):
     html = (site/'index.html').read_text().split('  <dialog id="access"')[0] + '</body>\n</html>\n'
     html = re.sub(r'gallery\.js\?v=\d+', 'gallery.js', html)
+    html = html.replace('?v=4k', '')
     html = re.sub(r'  <link rel="preload".*?\n', '', html)
     html = html.replace('<button class="brand" aria-haspopup="dialog">', '<a class="brand" href="./index.html">').replace('</button>', '</a>', 1)
     css = (site/'gallery.css').read_text().split('#access{')[0]
     js = (site/'gallery.js').read_text()
     js = js[:js.index('const access =')] + js[js.index('let startPoint'):]
+    js = js.replace("const ASSET_V = '?v=4k'", "const ASSET_V = ''")
     for token in ('/api/', '/stash', 'access-code', 'id="pin"'):
         assert token not in html + css + js
     with ZipFile(target, 'w', ZIP_DEFLATED) as out:
