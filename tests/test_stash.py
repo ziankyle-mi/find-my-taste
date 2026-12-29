@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates':48, 'SFX':10, 'Animations':21, 'Components':122})
+                         {'Templates':51, 'SFX':10, 'Animations':21, 'Components':122})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -203,9 +203,16 @@ class LibraryTests(unittest.TestCase):
                 image.verify()
 
         sites = {i['id'] for i in items if i['category'] == 'Templates/Website'}
-        self.assertEqual(len(sites), 34)
+        self.assertEqual(len(sites), 37)
+        self.assertTrue({'spiral', 'storybook'} <= sites)
+        for single_slug, count in (('spiral', 6), ('storybook', 6)):
+            with ZipFile(io.BytesIO(c.get('/api/files/' + single_slug).content)) as site:
+                names = set(site.namelist())
+                self.assertIn('index.html', names)
+                self.assertEqual(sum(name.startswith('assets/') for name in names), count)
         self.assertNotIn('still', sites)
         for slug, art in {
+            'stillwater': ['cove-hero', 'work-kestrel', 'work-taller'],
             'solar-atlas': ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'stars', 'sun'],
             'below': ['surface', 'jelly', 'turtle', 'squid', 'angler', 'octopus', 'snailfish', 'floor'],
             'pocket-playground': ['title', 'avatar', 'flower', 'marble', 'cherries', 'spring', 'die', 'yarn', 'clip', 'plane'],
@@ -234,6 +241,8 @@ class LibraryTests(unittest.TestCase):
                 names = set(site.namelist())
                 self.assertTrue({'index.html', 'style.css', slug + '.js'} <= names)
                 self.assertTrue({name + '.webp' for name in art} <= names)
+                if slug == 'stillwater':
+                    self.assertTrue({'work-verbena.svg', 'work-monad.svg', 'work-meridian.svg', 'work-lumen.svg', 'fonts/kalam.woff2', 'fonts/ibmplexmono.woff2'} <= names)
                 if slug == 'lantern':
                     self.assertIn('sfx/Rain on glass.wav', names)
                 if slug == 'flyway':

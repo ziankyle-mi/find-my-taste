@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="v-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4ec"/>
+      <stop offset="100%" stop-color="#ece6d8"/>
+    </linearGradient>
+    <linearGradient id="v-photo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d7d2c4"/>
+      <stop offset="100%" stop-color="#b9b2a1"/>
+    </linearGradient>
+    <linearGradient id="v-pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e9e2d2"/>
+      <stop offset="55%" stop-color="#d3cab6"/>
+      <stop offset="100%" stop-color="#b4aa95"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#v-bg)"/>
+  <!-- Minimal Storefront Header -->
+  <line x1="36" y1="54" x2="764" y2="54" stroke="#cfc8b8" stroke-width="1"/>
+  <text x="36" y="36" fill="#1e2a22" font-family="Georgia, serif" font-size="20" letter-spacing="2">VERBENA</text>
+  <g fill="#5b635a" font-family="-apple-system, Helvetica, sans-serif" font-size="12">
+    <text x="530" y="35">Seeds</text>
+    <text x="592" y="35">Vessels</text>
+    <text x="662" y="35">Almanac</text>
+    <text x="734" y="35">Bag (2)</text>
+  </g>
+  <!-- Left Editorial Column -->
+  <text x="36" y="138" fill="#1f2d24" font-family="Georgia, serif" font-size="42">Autumn sowing</text>
+  <text x="36" y="182" fill="#1f2d24" font-family="Georgia, serif" font-size="42">&amp; raw stoneware</text>
+  <text x="36" y="222" fill="#525a52" font-family="-apple-system, Helvetica, sans-serif" font-size="14">Heirloom coastal varieties harvested in small</text>
+  <text x="36" y="242" fill="#525a52" font-family="-apple-system, Helvetica, sans-serif" font-size="14">batches and wheel-thrown greenhouse pots.</text>
+  <rect x="36" y="274" width="152" height="38" rx="19" fill="#234234"/>
+  <text x="64" y="298" fill="#f7f4ec" font-family="-apple-system, Helvetica, sans-serif" font-size="13" font-weight="600">Explore catalog</text>
+  <!-- Bottom Product Mini-Cards -->
+  <g transform="translate(36, 356)">
+    <rect width="160" height="108" rx="6" fill="#fbf9f3" stroke="#dad3c3"/>
+    <circle cx="34" cy="40" r="16" fill="#2f5241"/>
+    <text x="16" y="80" fill="#1e2a22" font-family="-apple-system, Helvetica, sans-serif" font-size="13" font-weight="600">Pacific Fennel</text>
+    <text x="16" y="96" fill="#687066" font-family="-apple-system, Helvetica, sans-serif" font-size="12">Zone 7–10 · $6</text>
+  </g>
+  <g transform="translate(212, 356)">
+    <rect width="160" height="108" rx="6" fill="#fbf9f3" stroke="#dad3c3"/>
+    <circle cx="34" cy="40" r="16" fill="#8b6f4e"/>
+    <text x="16" y="80" fill="#1e2a22" font-family="-apple-system, Helvetica, sans-serif" font-size="13" font-weight="600">Kiln Planter 04</text>
+    <text x="16" y="96" fill="#687066" font-family="-apple-system, Helvetica, sans-serif" font-size="12">Raw clay · $48</text>
+  </g>
+  <!-- Right Daylight Still-Life Stage -->
+  <g transform="translate(414, 76)">
+    <rect width="350" height="388" rx="8" fill="url(#v-photo)"/>
+    <!-- Window light shadow -->
+    <polygon points="0,0 190,0 350,240 350,388 120,388 0,210" fill="rgba(255,252,242,0.22)"/>
+    <!-- Table horizon -->
+    <rect y="286" width="350" height="102" rx="0" fill="#c7bfb0"/>
+    <ellipse cx="176" cy="322" rx="86" ry="16" fill="rgba(42,38,30,0.16)"/>
+    <!-- Botanical sprigs -->
+    <path d="M174 220 C166 164 142 124 114 82" stroke="#2c4937" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M178 220 C184 156 206 112 246 72" stroke="#395c46" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M176 220 C176 162 178 118 184 60" stroke="#253f2f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="134" cy="126" rx="18" ry="7" transform="rotate(-34 134 126)" fill="#456b52"/>
+    <ellipse cx="152" cy="158" rx="16" ry="6.5" transform="rotate(24 152 158)" fill="#365742"/>
+    <ellipse cx="216" cy="116" rx="19" ry="7" transform="rotate(28 216 116)" fill="#4b7258"/>
+    <ellipse cx="204" cy="152" rx="15" ry="6" transform="rotate(-22 204 152)" fill="#2d4c39"/>
+    <ellipse cx="183" cy="90" rx="14" ry="6" transform="rotate(8 183 90)" fill="#567e63"/>
+    <!-- Ceramic Vessel -->
+    <path d="M126 218 Q112 280 132 320 L220 320 Q240 280 226 218 Z" fill="url(#v-pot)"/>
+    <ellipse cx="176" cy="218" rx="50" ry="11" fill="#bfb6a2"/>
+    <ellipse cx="176" cy="218" rx="38" ry="7" fill="#5e574a"/>
+  </g>
+</svg>

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-mood="twilight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#121315">
+  <meta name="description" content="Ziankyle Piangco — Interactive desktop OS portfolio with live liquid water reflection, animated studio companions, draggable macOS windows, and offline Tide FM audio.">
+  <title>Ziankyle Piangco | Stillwater</title>
+  <link rel="preload" href="../../fonts/kalam.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/ibmplexmono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="cove-hero.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="stillwater.js"></script>
+</head>
+<body>
+  <a href="#archive" class="skip-link">Skip to archive</a>
+
+  <!-- Fixed atmospheric cove backdrop -->
+  <div class="cove-backdrop" id="cove-backdrop" aria-hidden="true">
+    <img src="cove-hero.webp" alt="" class="cove-photo" id="cove-photo" decoding="sync" fetchpriority="high">
+    <div class="cove-tint" id="cove-tint"></div>
+    <div class="cove-shimmer"></div>
+    <div class="cove-dim" id="cove-dim"></div>
+  </div>
+
+  <!-- Living Cursor Companion Sprite (Desktop, respects reduced motion) -->
+  <div class="cursor-sprite" id="cursor-sprite" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+      <path class="sprite-tail" d="M22 46 C 14 54, 8 52, 6 45 C 12 45, 16 42, 20 36" stroke="#fff9eb" stroke-width="5" stroke-linecap="round"/>
+      <path d="M20 38 C 19 23, 28 14, 38 15 C 48 16, 52 25, 49 36 C 46 46, 35 49, 25 46 C 21 44, 20 41, 20 38 Z" fill="#fffaf0" stroke="#1b2630" stroke-width="2.2"/>
+      <circle cx="33" cy="28" r="2.6" fill="#15191f"/>
+      <circle cx="42" cy="29" r="2.6" fill="#15191f"/>
+      <circle cx="33.8" cy="27.2" r="0.9" fill="#ffffff"/>
+      <circle cx="42.8" cy="28.2" r="0.9" fill="#ffffff"/>
+      <path d="M35.5 34 Q 37.8 36.2 40 34" stroke="#15191f" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="29" cy="32.5" rx="2.4" ry="1.4" fill="#f0a354" opacity="0.65"/>
+      <ellipse cx="45" cy="33.5" rx="2.4" ry="1.4" fill="#f0a354" opacity="0.65"/>
+    </svg>
+  </div>
+
+  <!-- Desktop Type-Anywhere Sky Overlay -->
+  <div class="sky-typing" id="sky-typing" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Fixed OS Menu Bar (macOS on desktop, iOS status bar on mobile) -->
+  <header class="menubar" id="menubar">
+    <div class="menubar-left">
+      <span class="ios-clock" id="ios-clock" aria-hidden="true">18:52</span>
+      <button type="button" class="brand-mark" id="brand-mark" aria-label="Scroll to top">
+        <strong id="active-app">Ziankyle Piangco</strong>
+      </button>
+
+      <nav class="os-menus" id="os-menus" aria-label="Desktop menu">
+        <div class="menu-group">
+          <button type="button" class="menu-trigger" aria-expanded="false" aria-controls="menu-file">File</button>
+          <div class="menu-drop" id="menu-file" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="open:finder">Open Finder</button>
+            <button type="button" role="menuitem" data-action="open:studio">Open Studio</button>
+            <button type="button" role="menuitem" data-action="open:ai">Open AI &amp; Stack</button>
+            <button type="button" role="menuitem" data-action="open:console">Open Ask Me</button>
+            <hr>
+            <button type="button" role="menuitem" data-action="copy-email">Copy email address</button>
+          </div>
+        </div>
+        <div class="menu-group">
+          <button type="button" class="menu-trigger" aria-expanded="false" aria-controls="menu-go">Go</button>
+          <div class="menu-drop" id="menu-go" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="scroll:#stage">Desktop</button>
+            <button type="button" role="menuitem" data-action="scroll:#bio">About</button>
+            <button type="button" role="menuitem" data-action="scroll:#orbit">Milestones</button>
+            <button type="button" role="menuitem" data-action="scroll:#work">Selected work</button>
+            <button type="button" role="menuitem" data-action="scroll:#labs">Independent labs</button>
+            <button type="button" role="menuitem" data-action="scroll:#guides">Field notes</button>
+            <button type="button" role="menuitem" data-action="scroll:#contact">Contact</button>
+          </div>
+        </div>
+        <div class="menu-group">
+          <button type="button" class="menu-trigger" aria-expanded="false" aria-controls="menu-view">View</button>
+          <div class="menu-drop" id="menu-view" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="mood:twilight">Sky: Twilight</button>
+            <button type="button" role="menuitem" data-action="mood:mist">Sky: Coastal mist</button>
+            <button type="button" role="menuitem" data-action="mood:midnight">Sky: Midnight</button>
+            <hr>
+            <button type="button" role="menuitem" data-action="reset-note">Reset desk note</button>
+          </div>
+        </div>
+        <div class="menu-group">
+          <button type="button" class="menu-trigger" aria-expanded="false" aria-controls="menu-help">Help</button>
+          <div class="menu-drop" id="menu-help" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="open:console">Ask a question</button>
+            <button type="button" role="menuitem" data-action="open:contact">Direct contact</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="menubar-right">
+      <button type="button" class="mood-toggle" id="mood-toggle" aria-label="Cycle sky atmosphere">
+        <span class="mood-dot" aria-hidden="true"></span>
+        <span id="mood-label">Twilight</span>
+      </button>
+
+      <button type="button" class="bar-icon-btn" id="bar-audio-btn" aria-label="Toggle Tide FM player">
+        <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 11V7M6.5 13V5M10 14.5V3.5M13.5 12V6M16.5 10V8"/>
+        </svg>
+      </button>
+
+      <span class="bar-status-icons" aria-hidden="true">
+        <svg viewBox="0 0 18 14" width="15" height="12" fill="currentColor">
+          <path d="M9 11.4a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Zm-3.6-2.2a5.2 5.2 0 0 1 7.2 0 .9.9 0 0 1-1.26 1.28 3.4 3.4 0 0 0-4.68 0A.9.9 0 0 1 5.4 9.2Zm-2.7-2.7a9 9 0 0 1 12.6 0 .9.9 0 0 1-1.27 1.27 7.2 7.2 0 0 0-10.06 0 .9.9 0 0 1-1.27-1.27Z"/>
+        </svg>
+        <svg viewBox="0 0 24 12" width="21" height="11" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="1" y="1.5" width="19" height="9" rx="2.2"/>
+          <rect x="3" y="3.5" width="13.5" height="5" rx="1" fill="currentColor" stroke="none"/>
+          <path d="M22 4.2v3.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+
+      <time class="desktop-clock" id="desktop-clock">Tue 29 Dec 18:52</time>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ACT 1: Interactive Scenic Desktop Canvas -->
+    <section class="stage" id="stage" aria-label="Interactive desktop">
+      <div class="hero-viewport">
+        <!-- Staggered Right-Side Desktop Icons -->
+        <ul class="desktop-icons" id="desktop-icons" aria-label="Desktop folders">
+          <li>
+            <button type="button" class="desk-item" data-open-finder="repos">
+              <span class="desk-glyph folder" aria-hidden="true"></span>
+              <span class="desk-name">Repos</span>
+            </button>
+          </li>
+          <li class="nudged">
+            <button type="button" class="desk-item" data-open-finder="work">
+              <span class="desk-glyph folder" aria-hidden="true"></span>
+              <span class="desk-name">Work</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="desk-item" data-open-finder="guides">
+              <span class="desk-glyph folder" aria-hidden="true"></span>
+              <span class="desk-name">Notes</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="desk-item" data-open-finder="about">
+              <span class="desk-glyph doc" aria-hidden="true"></span>
+              <span class="desk-name">About.md</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Animated Interactive Desktop Cloud-Terminal Buddy -->
+        <button type="button" class="desk-buddy" id="desk-buddy" data-action="open:console" aria-label="Open Ask Me terminal with studio buddy">
+          <span class="buddy-bubble" aria-hidden="true">Ask me!</span>
+          <svg class="buddy-svg" viewBox="0 0 88 88" width="76" height="76" fill="none" aria-hidden="true">
+            <ellipse cx="44" cy="80" rx="20" ry="4.5" fill="rgba(10,14,20,0.38)"/>
+            <!-- Cloud head silhouette -->
+            <path d="M22 47 C13 47 10 38 15 31 C15 21 25 15 35 18 C40 10 54 11 58 19 C68 17 76 25 74 34 C79 40 75 50 66 51 L24 51 Z" fill="#5b7cff" stroke="#10172b" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M22 46 C16 45 14 38 18 33 C18 25 26 20 34 22 C39 15 51 16 55 23 C63 22 69 27 68 34" stroke="#99b1ff" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+            <!-- Terminal visor -->
+            <rect x="24" y="25" width="40" height="24" rx="7" fill="#111829" stroke="#10172b" stroke-width="2.6"/>
+            <g class="buddy-eyes">
+              <path d="M32 33 L38 37 L32 41" stroke="#f0a354" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M44 41 H55" stroke="#fff7e8" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- Body + little legs -->
+            <rect x="30" y="51" width="28" height="17" rx="6" fill="#4f6ef0" stroke="#10172b" stroke-width="3"/>
+            <path d="M38 58 L41 60.5 L38 63 M44 63 H49" stroke="#dbe5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="22" y="54" width="8" height="11" rx="4" fill="#6b88ff" stroke="#10172b" stroke-width="2.6"/>
+            <rect x="58" y="54" width="8" height="11" rx="4" fill="#6b88ff" stroke="#10172b" stroke-width="2.6"/>
+            <rect x="33" y="67" width="8" height="9" rx="3" fill="#2b3d7a" stroke="#10172b" stroke-width="2.6"/>
+            <rect x="47" y="67" width="8" height="9" rx="3" fill="#2b3d7a" stroke="#10172b" stroke-width="2.6"/>
+          </svg>
+        </button>
+
+        <!-- Original 20% Feature: Draggable Tactile Sticky Note -->
+        <aside class="sticky-note" id="sticky-note" aria-label="Draggable desk note">
+          <div class="sticky-bar" id="sticky-handle">
+            <span>Desk note</span>
+            <button type="button" class="sticky-reset" id="sticky-reset" aria-label="Reset note text">Reset</button>
+          </div>
+          <label for="sticky-input" class="visually-hidden">Desk note text</label>
+          <textarea id="sticky-input" rows="4" spellcheck="false">Building quiet web apps, tactile UI, and creative tools. Drag me anywhere or type on the desktop.</textarea>
+        </aside>
+
+        <!-- Centered Floating Role Plaque + Single Primary CTA -->
+        <div class="hero-center">
+          <div class="hero-plaque">
+            <p class="plaque-role">CREATIVE DEVELOPER &amp; INTERFACE DESIGNER</p>
+            <p class="plaque-sub">I design and build tactile web apps, audio tools, and calm digital spaces.</p>
+          </div>
+          <button type="button" class="start-cta" id="start-cta">
+            Start here <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+        <!-- Monumental Tilted Wordmark + Liquid Water-Ripple Reflection Canvas -->
+        <div class="horizon-mark">
+          <h1 class="hero-wordmark" id="hero-wordmark">ZIANKYLE PIANGCO</h1>
+          <canvas class="ripple-canvas" id="ripple-canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <!-- Winding S-Curve Ribbon Trail with Scroll-Revealed Stops -->
+      <div class="ribbon-stage" id="ribbon-stage">
+        <svg class="ribbon-svg" viewBox="0 0 1200 2850" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="ribbon-blur" x="-10%" y="-4%" width="120%" height="108%">
+              <feGaussianBlur stdDeviation="11"/>
+            </filter>
+            <linearGradient id="ribbon-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d8d6da"/>
+              <stop offset="48%" stop-color="#f2f0f4"/>
+              <stop offset="100%" stop-color="#d3d1d6"/>
+            </linearGradient>
+          </defs>
+          <path class="ribbon-shadow" d="M 600 0 C 980 260, 1020 560, 520 790 C 120 970, 140 1320, 660 1560 C 1060 1750, 1020 2120, 500 2360 C 210 2500, 320 2720, 610 2850" fill="none" stroke="rgba(10,12,14,0.38)" stroke-width="64" stroke-linecap="round" filter="url(#ribbon-blur)"/>
+          <path class="ribbon-band" d="M 600 0 C 980 260, 1020 560, 520 790 C 120 970, 140 1320, 660 1560 C 1060 1750, 1020 2120, 500 2360 C 210 2500, 320 2720, 610 2850" fill="none" stroke="url(#ribbon-grad)" stroke-width="44" stroke-linecap="round"/>
+        </svg>
+
+        <ol class="ribbon-stops" id="ribbon-stops" aria-label="Scroll tour stops"></ol>
+      </div>
+
+      <!-- Organic Coastline Silhouette Transition -->
+      <div class="shoreline" aria-hidden="true">
+        <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+          <path fill="#121315" d="M0,150 L0,96 C88,82 146,114 234,92 C320,70 402,38 518,66 C616,90 694,108 796,74 C894,42 982,22 1088,58 C1194,94 1286,74 1368,54 L1440,68 L1440,150 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ACT 2: Warm Obsidian Editorial Archive -->
+    <div class="archive" id="archive">
+      <div class="archive-inner">
+        <!-- 1. Community & Collaborator Notes -->
+        <section class="arch-section" id="notes">
+          <h2>What people say</h2>
+          <ul class="notes-grid" id="notes-grid" role="list"></ul>
+        </section>
+
+        <!-- 2. Concise Bio -->
+        <section class="arch-section bio-section" id="bio">
+          <h2>Ziankyle Piangco</h2>
+          <p class="bio-copy" id="bio-copy"></p>
+        </section>
+
+        <!-- 3. Radial Orbit Milestones -->
+        <section class="arch-section orbit-section" id="orbit">
+          <div class="orbit-stage" id="orbit-stage">
+            <div class="orbit-center">
+              <svg class="orbit-emblem" viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="32" cy="32" r="24" stroke-dasharray="3 4"/>
+                <path d="M32 10v44M10 32h44"/>
+                <circle cx="32" cy="32" r="7" fill="currentColor"/>
+              </svg>
+              <h2>Milestones</h2>
+            </div>
+            <ul class="orbit-list" id="orbit-list" role="list"></ul>
+          </div>
+        </section>
+
+        <!-- 4. Selected Work (3-Column Zigzag Circular Discs) -->
+        <section class="arch-section" id="work">
+          <h2>Selected work</h2>
+          <ul class="zigzag-grid work-grid" id="work-grid" role="list"></ul>
+        </section>
+
+        <!-- 5. Independent Labs (3-Column Zigzag CSS Phone Frames) -->
+        <section class="arch-section" id="labs">
+          <h2>Independent labs</h2>
+          <ul class="zigzag-grid labs-grid" id="labs-grid" role="list"></ul>
+        </section>
+
+        <!-- 6. Questions -->
+        <section class="arch-section" id="faq">
+          <h2>Questions</h2>
+          <ul class="info-grid" id="faq-grid" role="list"></ul>
+        </section>
+
+        <!-- 7. Field Notes -->
+        <section class="arch-section" id="guides">
+          <h2>Field notes</h2>
+          <ul class="info-grid guides-grid" id="guides-grid" role="list"></ul>
+        </section>
+
+        <!-- 8. Open Source Repos -->
+        <section class="arch-section" id="repos">
+          <h2>Open source</h2>
+          <ul class="info-grid repos-grid" id="repos-grid" role="list"></ul>
+        </section>
+
+        <!-- 9. Closing Contact -->
+        <footer class="arch-section contact-footer" id="contact">
+          <h2>Contact</h2>
+          <p class="contact-lead">Write with a product brief, a prototype idea, or a straightforward question.</p>
+          <div class="contact-links" id="contact-links"></div>
+          <p class="colophon">Stillwater template by Ziankyle Piangco. Edit <code>SITE_DATA</code> in <code>stillwater.js</code> to customize.</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Window Layer (macOS windows on desktop, iOS bottom sheets on mobile) -->
+  <div class="window-layer" id="window-layer" hidden>
+    <div class="sheet-scrim" id="sheet-scrim" aria-hidden="true"></div>
+    <section class="os-window" id="os-window" role="dialog" aria-labelledby="win-title" tabindex="-1">
+      <div class="win-titlebar" id="win-titlebar">
+        <div class="win-lights">
+          <button type="button" class="light close" id="win-close" aria-label="Close window"></button>
+          <span class="light min" aria-hidden="true"></span>
+          <span class="light max" aria-hidden="true"></span>
+        </div>
+        <span class="win-title" id="win-title">Finder</span>
+        <button type="button" class="sheet-close" id="sheet-close" aria-label="Close sheet">×</button>
+      </div>
+      <div class="win-body" id="win-body"></div>
+    </section>
+  </div>
+
+  <!-- Fixed Bottom Dock + Floating Tide FM Mini-Player -->
+  <div class="dock-shell" id="dock-shell">
+    <!-- Floating Offline Web Audio Player Pill (with bespoke illustrated album cover) -->
+    <aside class="audio-pill" id="audio-pill" aria-label="Tide FM ambient player">
+      <div class="audio-cover" id="audio-cover" aria-hidden="true">
+        <svg viewBox="0 0 44 44" width="38" height="38" fill="none">
+          <rect width="44" height="44" rx="7" fill="#c9853b"/>
+          <path d="M0 30 Q11 22 22 27 T44 24 V44 H0 Z" fill="#1c2734"/>
+          <circle cx="31" cy="13" r="6" fill="#fff4d6"/>
+          <path d="M8 34 Q18 30 28 34 T44 33" stroke="#f0a354" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M4 39 Q16 36 26 39 T42 38" stroke="#fff7e8" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+        </svg>
+      </div>
+      <div class="audio-meta">
+        <strong id="audio-track">Low Tide</strong>
+        <span id="audio-station">Ziankyle · Tide FM</span>
+      </div>
+      <div class="audio-bars" id="audio-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <button type="button" class="audio-play" id="audio-play">
+        <span class="visually-hidden" id="audio-play-label">Play ambient audio</span>
+        <svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M4.5 2.8 13.4 8l-8.9 5.2V2.8Z"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true" hidden>
+          <rect x="3.5" y="2.8" width="3.2" height="10.4" rx="0.8"/>
+          <rect x="9.3" y="2.8" width="3.2" height="10.4" rx="0.8"/>
+        </svg>
+      </button>
+      <button type="button" class="audio-next" id="audio-next" aria-label="Next station">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M2.5 3.2 9.5 8l-7 4.8V3.2Zm8.5.3h2.2v9H11v-9Z"/>
+        </svg>
+      </button>
+      <button type="button" class="audio-close" id="audio-close" aria-label="Hide player">×</button>
+      <div class="audio-progress"><span id="audio-progress-bar"></span></div>
+    </aside>
+
+    <!-- Dock Hover Tooltip -->
+    <div class="dock-tooltip" id="dock-tooltip" aria-hidden="true"></div>
+
+    <!-- Frosted Glass Dock -->
+    <nav class="dock" id="dock" aria-label="Application dock"></nav>
+
+    <!-- Mobile iOS Home Bar -->
+    <div class="ios-homebar" aria-hidden="true"></div>
+  </div>
+
+  <!-- Polite Screen-Reader Status Announcer -->
+  <div class="visually-hidden" id="live-status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

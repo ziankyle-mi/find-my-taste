@@ -124,8 +124,12 @@ def export_site(slug, target):
                 for prefix in ('../../ui/', '../../site/', '../../vault/'):
                     text = text.replace(prefix, '')
                 out.writestr(source.name, text)
-            elif source.suffix == '.webp' or source.name in ('inter.woff2', 'inter.txt', 'reference.png', 'cover.jpg'):
+            elif source.suffix in ('.webp', '.svg', '.jpg', '.jpeg', '.png', '.json') or source.name in ('inter.woff2', 'inter.txt', 'reference.png', 'cover.jpg'):
                 out.write(source, source.name)
+            elif source.is_dir() and source.name == 'assets':
+                for asset in sorted(source.iterdir()):
+                    if asset.is_file() and not asset.is_symlink():
+                        out.write(asset, f'assets/{asset.name}')
         for font in fonts.split():
             for ext in ('woff2', 'txt'):
                 name = f'fonts/{font}.{ext}'

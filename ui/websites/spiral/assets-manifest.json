@@ -1,0 +1,68 @@
+[
+  {
+    "id": "at-lime-01",
+    "title": "Acid Lime Chrome",
+    "category": "chrome",
+    "format": "jpg · 1152 × 864",
+    "usage": "hero 3d loop",
+    "year": "2026",
+    "accent": "#b4ff21",
+    "file": "assets/acid-lime-chrome.jpg",
+    "swatches": ["#a8f01f", "#d9e0df", "#0a0a0a"]
+  },
+  {
+    "id": "at-tangerine-02",
+    "title": "Tangerine Cobalt",
+    "category": "glass",
+    "format": "jpg · 1152 × 864",
+    "usage": "acrylic refraction",
+    "year": "2026",
+    "accent": "#ff7a1f",
+    "file": "assets/tangerine-cobalt.jpg",
+    "swatches": ["#ff6a13", "#246bff", "#141920"]
+  },
+  {
+    "id": "at-ribbon-03",
+    "title": "Mint Citrus Wave",
+    "category": "kinetic",
+    "format": "jpg · 1152 × 864",
+    "usage": "spline motion study",
+    "year": "2026",
+    "accent": "#21ffc0",
+    "file": "assets/mint-citrus-wave.jpg",
+    "swatches": ["#21ffc0", "#e5f238", "#171717"]
+  },
+  {
+    "id": "at-sphere-04",
+    "title": "Chromatik Orb",
+    "category": "refraction",
+    "format": "jpg · 1152 × 864",
+    "usage": "audio reactive centerpiece",
+    "year": "2026",
+    "accent": "#21e6ff",
+    "file": "assets/chromatik-orb.jpg",
+    "swatches": ["#21e6ff", "#ff4d1a", "#7dff21"]
+  },
+  {
+    "id": "at-tubes-05",
+    "title": "Cobalt Emerald Knot",
+    "category": "glass",
+    "format": "jpg · 1152 × 864",
+    "usage": "glowing tube shader",
+    "year": "2026",
+    "accent": "#21ffc0",
+    "file": "assets/cobalt-emerald-knot.jpg",
+    "swatches": ["#246bff", "#21ffc0", "#0a0a0a"]
+  },
+  {
+    "id": "at-domino-06",
+    "title": "Citrus Domino Wave",
+    "category": "kinetic",
+    "format": "jpg · 1152 × 864",
+    "usage": "procedural grid motion",
+    "year": "2026",
+    "accent": "#ffe824",
+    "file": "assets/citrus-domino-wave.jpg",
+    "swatches": ["#ffe824", "#21ffc0", "#121212"]
+  }
+]
