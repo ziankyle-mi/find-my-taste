@@ -114,6 +114,7 @@ def export_site(slug, target):
                 text = source.read_text()
                 if slug in LIVE_SITES:
                     text = text.replace('../../fonts/', 'fonts/').replace('../../paper.webp', 'paper.webp')
+                    text = text.replace('../../../art/', 'art/')
                 for prefix in ('../../ui/', '../../site/', '../../vault/'):
                     text = text.replace(prefix, '')
                 out.writestr(source.name, text)

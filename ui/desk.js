@@ -119,68 +119,45 @@ async function loadCatalog() {
   return catalog
 }
 
+const typeGroups = ['Poster', 'Editorial', 'Interface', 'Mono', 'On this Mac']
+function bundledFont(name, group, weight, tracking, example, pair, note, size, filename, path='/stash/fonts/'){
+  const slug = name.toLowerCase().replaceAll(' ','')
+  return {name,group,weight,tracking,example,pair,note,filename:slug+'.woff2',file:path+(filename || slug)+'.woff2',size:size+' KB'}
+}
+
 const curatedFonts = [
-  {
-    id: 'inter',
-    name: 'Inter',
-    weight: 710,
-    tag: 'SANS · 710',
-    tracking: '-0.03em',
-    file: '/fonts/inter.woff2',
-    filename: 'inter.woff2',
-    size: '48 KB',
-    note: 'Default neo-grotesque for clean UI, dashboards, galleries, and readable body copy.'
-  },
-  {
-    id: 'instrument-serif',
-    name: 'Instrument Serif',
-    weight: 400,
-    tag: 'SERIF · 400',
-    tracking: '-0.02em',
-    file: '/stash/fonts/instrumentserif.woff2',
-    filename: 'instrumentserif.woff2',
-    size: '22 KB',
-    note: 'Quiet editorial serif for essays, architecture portfolios, and reading rooms.'
-  },
-  {
-    id: 'barlow-condensed',
-    name: 'Barlow Condensed',
-    weight: 700,
-    tag: 'CONDENSED · 700',
-    tracking: '-0.025em',
-    file: '/stash/fonts/barlowcondensed.woff2',
-    filename: 'barlowcondensed.woff2',
-    size: '23 KB',
-    note: 'Tall condensed grotesque for brutalist posters, exhibition titles, and bold banners.'
-  },
-  {
-    id: 'archivo',
-    name: 'Archivo',
-    weight: 780,
-    tag: 'SWISS · 780',
-    tracking: '-0.03em',
-    file: '/stash/fonts/archivo.woff2',
-    filename: 'archivo.woff2',
-    size: '103 KB',
-    note: 'Heavy Swiss neo-grotesque for stark headlines, spatial layouts, and tight grids.'
-  },
-  {
-    id: 'ibm-plex-mono',
-    name: 'IBM Plex Mono',
-    weight: 400,
-    tag: 'MONO · 400',
-    tracking: '0.01em',
-    file: '/stash/fonts/ibmplexmono.woff2',
-    filename: 'ibmplexmono.woff2',
-    size: '16 KB',
-    note: 'Crisp monospace for captions, coordinates, terminal states, and tabular numbers.'
-  }
+  bundledFont('League Gothic','Poster',400,'0.005em','HIGH WATER','IBM Plex Mono',
+    'Use tall capitals for a film title. Set the screening time in mono below it.',10),
+  bundledFont('Bodoni Moda','Editorial',470,'-0.06em','Night Clerk','IBM Plex Mono',
+    'Set a hotel name in tight mixed case. Keep room numbers small and evenly spaced.',49),
+  bundledFont('Archivo Black','Poster',400,'-0.06em','exposure.','Space Grotesk',
+    'Give a photo archive a heavy lowercase masthead. Keep the captions light.',24),
+  bundledFont('Instrument Serif Italic','Editorial',400,'-0.035em','Stride','IBM Plex Mono',
+    'Use italic lettering for a sense of motion, then line up frame numbers below.',21,'serif','/fonts/'),
+  bundledFont('Space Grotesk','Interface',560,'-0.045em','Metro Line 02','IBM Plex Mono',
+    'Use the distinctive numerals for line names and a monospaced face for arrival times.',23),
+  bundledFont('Newsreader','Editorial',450,'-0.02em','The Last Page','Inter',
+    'Set the opening of an essay in serif type. Use Inter for the reading controls.',144),
+  bundledFont('Manrope','Interface',640,'-0.04em','lowstream','IBM Plex Mono',
+    'Try this on a dark player with small, aligned timecodes.',27),
+  bundledFont('Smokum','Poster',400,'0.025em','Midnight Rodeo','Archivo',
+    'Use decorative wood type on a single line. Keep the date and venue simple.',18),
+  bundledFont('Barlow Condensed','Poster',700,'-0.025em','NO ANSWER','IBM Plex Mono',
+    'Fit a long headline into a narrow poster. Give the remaining space to the image.',23),
+  bundledFont('Instrument Serif','Editorial',400,'-0.02em','Still Life','Manrope',
+    'Pair a delicate exhibition title with a small sans serif for the artist and year.',22),
+  bundledFont('Archivo','Interface',780,'-0.03em','Aftertaste','Newsreader',
+    'Anchor a Swiss grid with a bold name and use a quieter serif for descriptions.',103),
+  bundledFont('Inter','Interface',710,'-0.03em','Library','Instrument Serif',
+    'Use clear labels for an archive or dashboard and a serif for featured titles.',48,'inter','/fonts/'),
+  bundledFont('IBM Plex Mono','Mono',400,'0.01em','MNL  03:17','Archivo Black',
+    'Align timestamps, departure codes and frame counts beneath a heavy headline.',16)
 ]
 const fonts = Object.fromEntries(curatedFonts.map(f => [f.name, f.weight]))
 // Check exact face names locally, with bundled open-source companions when missing.
 const localFonts = [
   {
-    name:'DIN 1451 Condensed Bold', weight:700, tracking:'-0.01em',
+    name:'DIN 1451 Condensed Bold', group:'Poster', example:'MONUMENTO', pair:'Inter', weight:700, tracking:'-0.01em',
     faces:['DIN 1451 Condensed Bold','DIN1451-CondensedBold','DIN1451Condensed-Bold'],
     related:['DIN Condensed Bold','DINCondensed-Bold'],
     fallback:{family:'Barlow Condensed', weight:700},
@@ -188,19 +165,30 @@ const localFonts = [
     provider:'DIN 1451 family', url:'https://www.myfonts.com/collections/din-1451-font-linotype'
   },
   {
-    name:'Garage Gothic', weight:400, tracking:'0.01em',
+    name:'Garage Gothic', group:'Poster', example:'LAST SHOW', pair:'IBM Plex Mono', weight:400, tracking:'0.01em',
     faces:['Garage Gothic Regular','GarageGothic-Regular','Garage Gothic','GarageGothic','GarageGothic-Reg','Garage Gothic Bold','GarageGothic-Bold','Garage Gothic Black','GarageGothic-Black'],
     fallback:{family:'League Gothic', weight:400},
     note:'Compact display type for ticket stubs, gig posters and industrial labels.',
     provider:'Adobe Fonts', url:'https://fonts.adobe.com/fonts/garage-gothic'
   },
   {
-    name:'Mesquite', weight:400, tracking:'0.015em',
+    name:'Mesquite', group:'Poster', example:'Out West', pair:'Archivo', weight:400, tracking:'0.015em',
     faces:['Mesquite Std','MesquiteStd','Mesquite Std Regular','MesquiteStd-Regular','Mesquite','Mesquite Regular'],
     fallback:{family:'Smokum', weight:400},
     note:'Decorative wood type for western titles and large printed headlines.',
     provider:'Adobe Fonts', url:'https://fonts.adobe.com/fonts/mesquite'
-  }
+  },
+  ...[
+    ['DIN Alternate Bold','Poster',700,'GATE 03','Inter','Wayfinding for station signs and boarding passes.',['DINAlternate-Bold']],
+    ['Didot','Editorial',400,'After Hours','Manrope','A high-contrast cover title for an evening photo series.',['Didot Regular']],
+    ['Futura Medium','Interface',500,'Platform 08','IBM Plex Mono','Geometric letters for transit maps and modernist wayfinding.',['Futura-Medium']],
+    ['American Typewriter','Editorial',400,'Guest Register','League Gothic','Give a mystery story a typed note or a hotel receipt.',['AmericanTypewriter']],
+    ['Rockwell Bold','Poster',700,'Night Shift','Inter','Set a short slab serif headline above a stark silhouette.',['Rockwell-Bold']],
+    ['Menlo','Mono',400,'LOG  04:50','Space Grotesk','Compact text for terminal output, timecodes and system logs.',['Menlo Regular','Menlo-Regular']]
+  ].map(([name,group,weight,example,pair,note,aliases])=>({
+    name,group,weight,example,pair,note,faces:[name,...aliases],system:true,
+    tracking:group==='Mono' ? '0em' : '-0.035em'
+  }))
 ]
 
 async function detectFace(font){
@@ -229,6 +217,11 @@ async function detectFace(font){
 }
 
 function fontAction(link,font){
+  link.hidden = Boolean(font.system)
+  if(font.system){
+    for(const key of ['href','download','target','rel','aria-label']) link.removeAttribute(key)
+    return
+  }
   if(font.file){
     link.removeAttribute('target')
     link.removeAttribute('rel')
@@ -246,9 +239,11 @@ function fontAction(link,font){
   }
 }
 
-function renderFonts(list,term){
-  const visible = [...localFonts,...curatedFonts].filter(font=>
-    [font.name,font.previewName,font.provider,font.tag,font.note,'typography font find my taste',font.file?'woff2':'local'].join(' ').toLowerCase().includes(term))
+function renderFonts(list,term,group){
+  const visible = [...curatedFonts,...localFonts].filter(font=>
+    (!font.system || font.family) &&
+    (!group || (group==='On this Mac' ? font.family && !font.openFallback : font.group===group)) &&
+    [font.name,font.previewName,font.provider,font.group,font.example,font.pair,font.note,'typography font find my taste',font.file?'woff2':'local'].join(' ').toLowerCase().includes(term))
   const available = visible.filter(f=>f.file || f.family || f.fallback)
   for(const font of visible){
     const row = document.createElement('article')
@@ -256,20 +251,21 @@ function renderFonts(list,term){
     const heading = element('h3',font.name)
     const dl = element('a','')
     fontAction(dl,font)
-    row.append(heading,dl)
+    const caption = element('small',font.group+' · '+font.weight)
+    row.append(heading,dl,caption)
     const activeFamily = font.family || font.fallback?.family
     const previewLabel = font.previewName || font.fallback?.family
     if(!font.file){
       const status = !activeFamily ? 'No local preview. Activate the font and refresh.' :
         previewLabel===font.name ? 'Installed locally' :
         font.openFallback || !font.family ? 'Related open preview · '+previewLabel : 'Related local preview · '+previewLabel
-      row.append(element('small',status))
+      caption.textContent += ' · '+status
     }
     if(font.file || activeFamily){
       const button = element('button','')
       button.className = 'type-preview-btn'
       button.setAttribute('aria-label','Preview '+(previewLabel || font.name))
-      const spec = sample(activeFamily || font.name)
+      const spec = sample(activeFamily || font.name,font.example)
       spec.style.letterSpacing = font.tracking
       button.append(spec)
       button.onclick = () => {
@@ -285,9 +281,9 @@ function renderFonts(list,term){
 
 const tester = get('tester')
 tester.oninput = () => {
-  const value = tester.value.trim() || 'Find My Taste'
+  const value = tester.value.trim()
   for(const preview of document.querySelectorAll('#files [data-sample]')){
-    preview.textContent = value
+    preview.textContent = value || preview.dataset.sample
   }
 }
 function setFace(node,family){
@@ -319,7 +315,11 @@ let current = 0
 let motionTimer = null
 let motionTimerKind = null
 let skillCopyTimer = null
-let paletteCopyTimer = null
+const paletteCopyTimers = new Map()
+function resetPaletteCopy(){
+  for(const timer of paletteCopyTimers.values()) clearTimeout(timer)
+  paletteCopyTimers.clear()
+}
 
 const textMotions = {
   'typewriter-loop': 'design quietly.',
@@ -503,11 +503,16 @@ function updateTypeStage(font){
   setFace(live, font.family || font.name)
   setFace(glyphs, font.family || font.name)
   live.style.letterSpacing = font.tracking
+  get('type-note').textContent = font.note
+  const pairing = get('type-pair')
+  pairing.textContent = 'Pair with '+font.pair
+  setFace(pairing,font.pair)
+  get('type-kind').textContent = font.group+'  /  '+font.weight+(font.system ? '  /  On this Mac' : '')
   glyphs.textContent = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789'
   const caseBtn = get('type-case')
   caseBtn.setAttribute('aria-pressed', String(typeUpper))
   caseBtn.textContent = typeUpper ? 'Normal case' : 'Uppercase'
-  get('type-reset').hidden = live.value === 'Find My Taste'
+  get('type-reset').hidden = live.value === font.example
 }
 
 function inspectFont(index){
@@ -534,7 +539,8 @@ function inspectFont(index){
   dl.hidden = false
   fontAction(dl,font)
   const live = get('type-live')
-  if (!lightbox.open) live.value = tester.value.trim() || 'Find My Taste'
+  if (!lightbox.open) live.dataset.custom = tester.value.trim()
+  live.value = live.dataset.custom || font.example
   updateTypeStage(font)
   if(!lightbox.open) lightbox.showModal()
 }
@@ -615,7 +621,7 @@ function inspectPalette(index){
   stopPreview()
   clearMotionTimer()
   clearTimeout(skillCopyTimer)
-  clearTimeout(paletteCopyTimer)
+  resetPaletteCopy()
   lightbox.classList.add('is-skill')
   previewKind = 'palette'
   current = (index + paletteItems.length) % paletteItems.length
@@ -636,21 +642,12 @@ function inspectPalette(index){
   get('palette-summary').textContent = palette.note
   get('palette-badge').textContent = palette.group + ' · ' + palette.origin
 
-  const [ground, surface, ink, muted, accent] = palette.swatches
-  const spec = get('palette-specimen')
-  spec.style.background = ground.hex
-  spec.style.borderColor = surface.hex
-  spec.style.color = ink.hex
-  get('palette-spec-kicker').textContent = palette.group.toUpperCase()
-  get('palette-spec-kicker').style.color = accent.hex
-  get('palette-spec-body').style.color = muted.hex
-  const cta = get('palette-spec-cta')
-  cta.style.background = accent.hex
-  cta.style.color = contrastRatio(accent.hex, '#101010') >= contrastRatio(accent.hex, '#ffffff') ? '#101010' : '#ffffff'
-
+  const [ground, , ink, , accent] = palette.swatches
+  get('palette-specimen').replaceChildren(palettePrint(palette))
+  get('palette-code').parentElement.open = false
   const inkRatio = contrastRatio(ink.hex, ground.hex)
   const accRatio = contrastRatio(accent.hex, ground.hex)
-  const grade = r => r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'AA Large'
+  const grade = r => r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA Large' : 'Low'
   get('palette-contrast').textContent = `Ink / Ground ${inkRatio.toFixed(1)}:1 (${grade(inkRatio)}) · Accent ${accRatio.toFixed(1)}:1`
 
   const swatchBox = get('palette-swatches')
@@ -669,15 +666,8 @@ function inspectPalette(index){
     const code = element('span', s.hex)
     code.className = 'swatch-hex'
     btn.append(block, meta, code)
-    let timer
-    btn.onclick = async () => {
-      clearTimeout(timer)
-      try {
-        await navigator.clipboard.writeText(s.hex)
-        code.textContent = 'Copied'
-        timer = setTimeout(() => { code.textContent = s.hex }, 1500)
-      } catch { /* ignore */ }
-    }
+    code.setAttribute('aria-live','polite')
+    copyColor(btn,code,s.hex)
     swatchBox.append(btn)
   }
 
@@ -698,7 +688,7 @@ function openPalettePreview(list, index){
 
 function inspect(index){
   clearTimeout(skillCopyTimer)
-  clearTimeout(paletteCopyTimer)
+  resetPaletteCopy()
   lightbox.classList.remove('is-skill')
   previewKind = 'image'
   get('full').hidden = false
@@ -746,6 +736,7 @@ get('motion-pace').onclick = ()=>{
   if (previewKind === 'motion' && motionItems[current]) playStageMotion(motionItems[current])
 }
 get('type-live').oninput = ()=>{
+  get('type-live').dataset.custom = get('type-live').value
   if (previewKind === 'font' && fontItems[current]) updateTypeStage(fontItems[current])
 }
 get('type-case').onclick = ()=>{
@@ -753,7 +744,8 @@ get('type-case').onclick = ()=>{
   if (previewKind === 'font' && fontItems[current]) updateTypeStage(fontItems[current])
 }
 get('type-reset').onclick = ()=>{
-  get('type-live').value = 'Find My Taste'
+  get('type-live').dataset.custom = ''
+  get('type-live').value = fontItems[current].example
   if (previewKind === 'font' && fontItems[current]) updateTypeStage(fontItems[current])
 }
 get('skill-copy').onclick = async ()=>{
@@ -777,26 +769,26 @@ get('skill-copy').onclick = async ()=>{
 get('palette-copy-css').onclick = async ()=>{
   if (previewKind !== 'palette' || !paletteItems[current]) return
   const btn = get('palette-copy-css')
-  clearTimeout(paletteCopyTimer)
+  clearTimeout(paletteCopyTimers.get(btn))
   try {
     await navigator.clipboard.writeText(paletteCss(paletteItems[current]))
     btn.textContent = 'Copied CSS'
   } catch {
     btn.textContent = 'Copy failed'
   }
-  paletteCopyTimer = setTimeout(()=>{ btn.textContent = 'Copy CSS' }, 2000)
+  paletteCopyTimers.set(btn, setTimeout(()=>{ btn.textContent = 'Copy CSS' }, 2000))
 }
 get('palette-copy-hex').onclick = async ()=>{
   if (previewKind !== 'palette' || !paletteItems[current]) return
   const btn = get('palette-copy-hex')
-  clearTimeout(paletteCopyTimer)
+  clearTimeout(paletteCopyTimers.get(btn))
   try {
     await navigator.clipboard.writeText(paletteItems[current].swatches.map(s => s.hex).join(', '))
     btn.textContent = 'Copied hex'
   } catch {
     btn.textContent = 'Copy failed'
   }
-  paletteCopyTimer = setTimeout(()=>{ btn.textContent = 'Copy hex list' }, 2000)
+  paletteCopyTimers.set(btn, setTimeout(()=>{ btn.textContent = 'Copy hex list' }, 2000))
 }
 lightbox.onkeydown = e=>{
   if(e.target.matches('input')) return
@@ -811,7 +803,7 @@ get('dismiss').onclick = ()=>lightbox.close()
 lightbox.onclose = ()=>{
   clearMotionTimer()
   clearTimeout(skillCopyTimer)
-  clearTimeout(paletteCopyTimer)
+  resetPaletteCopy()
   lightbox.classList.remove('is-skill')
   covers = []
   motionItems = []
@@ -1014,6 +1006,8 @@ function render() {
     }
   }
   list.classList.toggle('templates',collection==='Templates' || !collection && filter==='Templates')
+  list.classList.toggle('type-library',collection==='Typography' || !collection && filter==='Typography')
+  list.classList.toggle('palette-library',collection==='Palettes' || !collection && filter==='Palettes')
   list.classList.toggle('posters',collection==='Templates' && filter==='Posters')
   list.classList.toggle('designs',collection==='Templates' && filter==='Design')
   const showSkills = collection==='Skills' || (!collection && (!filter || filter==='Skills'))
@@ -1149,11 +1143,12 @@ function render() {
     bucket.count.textContent = String(bucket.n)
     list.append(bucket.section)
   }
+  if(!collection && !filter && term) art.results(list,term)
   if(showSkills) renderSkills(list,term,collection==='Skills' ? filter : '',inSuiteFolder)
   const showPalettes = collection==='Palettes' || (!collection && (!filter || filter==='Palettes'))
   if(showPalettes) renderPalettes(list,term,collection==='Palettes' ? filter : '')
   const showFonts = collection==='Typography' || (!collection && (!filter || filter==='Typography'))
-  if(showFonts) renderFonts(list,term)
+  if(showFonts) renderFonts(list,term,collection==='Typography' ? filter : '')
   tester.hidden = !list.querySelector('[data-sample]')
   statusLine.textContent = list.childElementCount ? '' : loading ? 'Loading…' : term ? 'No matching files.' : 'No files here yet.'
   get('first-file').hidden = Boolean(loading || list.childElementCount || term)
@@ -1161,6 +1156,15 @@ function render() {
 
 function browse(key,subtype='',inSuite=false) {
   if (!get('desk').hidden) deskScroll = window.scrollY
+  if(key==='Art Direction'){
+    stopPreview()
+    get('library').hidden = get('desk').hidden = true
+    get('files').replaceChildren()
+    collection=filter=''
+    art.enter()
+    return
+  }
+  art.leave()
   const source = document.querySelector('.folder[data-folder="'+key+'"]')
   get('library').style.setProperty('--tone', source ? getComputedStyle(source).getPropertyValue('--tone') : '#fff0df')
   get('desk').hidden = true
@@ -1172,12 +1176,13 @@ function browse(key,subtype='',inSuite=false) {
   const back = get('back')
   back.lastChild.textContent = skillFolder ? 'Skills' : 'Folders'
   query.value = ''
-  query.placeholder = skillFolder ? 'Search Zian Kyle Design' : key ? 'Search '+label(key) : 'Search your library'
+  query.placeholder = key==='Palettes' ? 'Search by name, color or hex' : key==='Typography' ? 'Search fonts or uses' : skillFolder ? 'Search Zian Kyle Design' : key ? 'Search '+label(key) : 'Search your library'
   const tabs = get('filters')
   tabs.replaceChildren()
-  const options = key==='Skills' ? skillTopics : key==='Palettes' ? paletteGroups : key ? categories[key] : Object.keys(categories)
+  const options = key==='Skills' ? skillTopics : key==='Palettes' ? paletteGroups : key==='Typography' ? typeGroups : key ? categories[key] : Object.keys(categories)
   tabs.hidden = skillFolder || options.length===0
   for(const type of ['', ...options]){
+    if(type==='On this Mac' && !localFonts.some(font=>font.family && !font.openFallback)) continue
     const button = document.createElement('button')
     button.textContent = label(type) || 'All'
     button.setAttribute('aria-pressed', type===filter)
@@ -1203,6 +1208,7 @@ function home() {
   stopPreview()
   if (!get('desk').hidden) return
   changeView(()=>{
+    art.leave()
     get('desk').hidden = false
     get('library').hidden = true
     get('files').replaceChildren()
@@ -1228,7 +1234,7 @@ for(const folder of document.querySelectorAll('.folder')){
 }
 get('back').onclick = () => skillFolder ? browse('Skills') : home()
 get('home').onclick = () => {deskScroll=0;markFolder(get('home'));home()}
-get('search').onclick = () => {markFolder(get('search')); browse('')}
+get('search').onclick = () => {if(art.active())return art.search();markFolder(get('search')); browse('')}
 query.oninput = render
 get('first-file').onclick = () => get('add').click()
 const fields = get('details')
@@ -1262,7 +1268,7 @@ function describe(){
 }
 picker.onchange = category.onchange = describe
 get('add').onclick = () => {
-  const dest = collection==='Skills' ? 'Skills' : collection && filter ? collection+'/'+filter : collection || filter
+  const dest = ['Skills','Typography','Palettes'].includes(collection) ? collection : collection && filter ? collection+'/'+filter : collection || filter
   category.value = get('library').hidden ? 'Templates' : dest || 'Other'
   notice.textContent = ''
   describe()
@@ -1316,7 +1322,7 @@ get('lock').onclick = async () => {
   catch {browse('');statusLine.textContent='Could not lock. Try again.'}
 }
 document.addEventListener('keydown',e=>{
-  if(drawer.open || lightbox.open || e.ctrlKey || e.altKey || e.metaKey)return
+  if(art.active() || drawer.open || lightbox.open || e.ctrlKey || e.altKey || e.metaKey)return
   if(e.key==='Escape' && !get('library').hidden)home()
   if(e.key==='/' && !e.target.matches('input,textarea')){e.preventDefault(); get('search').click()}
 })
@@ -1325,6 +1331,7 @@ const vaultViews = {
   '#videos':['Templates','Video'], '#websites':['Templates','Website']
 }
 function openLinkedFolder(){
+  if(art.route())return true
   const view = vaultViews[location.hash]
   if(!view)return false
   markFolder(document.querySelector('.folder[data-folder="'+view[0]+'"]'))
@@ -1350,5 +1357,5 @@ window.onpageshow = async () => {
   }
   catch {loading=false;browse('');statusLine.textContent='Could not load files. Refresh to try again.'}
 }
-window.onpagehide = () => {stopPreview();loading=true;items=[];get('files').replaceChildren();query.value=''}
+window.onpagehide = () => {art.clear();stopPreview();loading=true;items=[];get('files').replaceChildren();query.value=''}
 drawWave()

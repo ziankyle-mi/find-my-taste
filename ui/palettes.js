@@ -263,32 +263,96 @@ function paletteCss(palette) {
   return `/* ${palette.name} — ${palette.origin} */\n:root {\n${lines.join('\n')}\n}`
 }
 
-function paletteRow(palette, onPreview) {
-  const row = document.createElement('article')
-  row.className = 'palette-row'
+// The prints use only the five colors in the selected palette. Shapes are drawn
+// in a common 420 × 240 space so the gallery and the detail view match.
+function palettePrint(palette){
+  const [paper, panel, ink, grey, spot] = palette.swatches.map(s=>s.hex)
+  const rect = (x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`
+  const disc = (x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`
+  const path = (d,fill)=>`<path d="${d}" fill="${fill}"/>`
+  const repeat = (n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
+  const arc = (x,y,r,w,stroke)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${stroke}" stroke-width="${w}"/>`
+  const number = String(palettes.indexOf(palette)+1).padStart(2,'0')
+  const art = {
+    'vesper':()=>disc(308,117,90,spot)+disc(275,95,87,paper)+
+      repeat(11,i=>rect(0,176+i*6,420,2+i*.35,paper))+rect(0,219,420,21,panel)+disc(389,46,2,ink),
+    'flexoki-dark':()=>repeat(8,i=>`<g transform="translate(${210+i*18} ${148-i*4}) rotate(${-23+i*6})">`+
+      rect(-45,-112,90,224,paper)+rect(-43,-110,86,220,[grey,panel,ink,spot][i%4])+'</g>'),
+    'kanagawa-wave':()=>disc(319,69,51,spot)+path('M120 240 265 93 280 108 301 95 444 240Z',grey)+
+      path('M217 141 265 93 280 108 301 95 346 141 301 120 276 136 254 121Z',ink)+
+      path('M0 206 Q155 84 272 182 T450 148 V240 H0Z',panel)+path('M0 214 Q122 130 248 211 T420 187 V240 H0Z',paper),
+    'rose-pine':()=>repeat(13,i=>arc(306,131,16+i*11,4,[grey,ink,spot][Math.floor(i/5)]))+disc(306,131,30,spot),
+    'gruvbox-hard':()=>repeat(6,i=>path(`M${204+i*39} -20h28l-112 280h-28z`,[panel,grey,ink,spot,spot,spot][i])),
+    'flexoki-paper':()=>rect(245,0,175,240,panel)+repeat(11,i=>rect(166+i*17,90-i*5,8,150+i*5,ink))+disc(357,66,40,spot),
+    'braun-studio':()=>rect(200,0,220,240,panel)+repeat(120,i=>disc(230+i%12*14,36+Math.floor(i/12)*13,3,ink))+disc(376,199,21,spot),
+    'kobo-stone':()=>rect(181,0,239,240,panel)+path('M222 240V117a84 84 0 0 1 168 0v123Z',spot)+
+      path('M250 240V126a66 66 0 0 1 132 0v114Z',ink)+path('M305 240V148a41 41 0 0 1 82 0v92Z',paper),
+    'alabaster-ink':()=>repeat(7,i=>`<g transform="rotate(${i*8-25} 319 114)">`+rect(222,61,190,116,i%2?ink:spot)+'</g>'),
+    'swiss-international':()=>disc(322,28,115,spot)+disc(322,196,53,ink)+rect(0,141,420,2,ink),
+    'aftertaste-obsidian':()=>repeat(5,i=>path(`M${191+i*14} ${67+i*24}h76l13-17h150v150H${191+i*14}Z`,[grey,ink,panel,paper,spot][i])),
+    'liberty-3am':()=>disc(320,86,68,spot)+repeat(10,i=>rect(128+i*32,180-(i*41)%95,31,185,panel))+
+      repeat(50,i=>rect(134+i%10*32,189-(i%10*41)%95+Math.floor(i/10)*12,12,3,i%7?grey:ink)),
+    'teenage-field':()=>repeat(6,i=>arc(320,119,20+i*21,7,i%2?ink:grey))+disc(320,119,18,spot),
+    'wada-02':()=>disc(316,129,96,spot)+path('M210 240 421 105V240Z',panel)+path('M200 240 421 165V240Z',ink),
+    'wada-06':()=>repeat(6,i=>disc(304+68*Math.sin(i*Math.PI/3),121+68*Math.cos(i*Math.PI/3),42,spot))+disc(304,121,42,ink),
+    'wada-11':()=>rect(190,0,230,240,panel)+disc(361,65,41,ink)+path('M110 240 279 39 442 240Z',spot)+path('M215 240 347 127 442 240Z',grey),
+    'wada-16':()=>repeat(7,i=>arc(365,230,23+26*i,21,[panel,spot,ink][i%3]))
+  }
+  const print = element('span','')
+  print.className = 'palette-print'
+  print.setAttribute('aria-hidden','true')
+  print.style.backgroundColor = paper
+  print.style.color = ink
+  print.innerHTML = `<svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">${art[palette.id]?.() || disc(320,120,90,spot)}</svg>`
+  print.append(element('span',number),element('strong',palette.name.replace(/^Wada No\. \d+ · /,'')))
+  print.setAttribute('data-print',palette.id)
+  return print
+}
 
-  const strip = element('button', '')
+function copyColor(button, label, value){
+  let reset
+  button.onclick = async () => {
+    clearTimeout(reset)
+    try {
+      await navigator.clipboard.writeText(value)
+      label.textContent = 'Copied'
+    } catch {
+      label.textContent = 'Retry'
+    }
+    reset = setTimeout(()=>{ label.textContent = value },1500)
+  }
+}
+
+function paletteRow(palette, onPreview) {
+  const row = element('article','')
+  row.className = 'palette-row'
+  const cover = element('button','')
+  cover.className = 'palette-cover'
+  cover.setAttribute('aria-label','Preview '+palette.name)
+  cover.append(palettePrint(palette))
+  cover.onclick = onPreview
+
+  const strip = element('section','')
   strip.className = 'palette-strip'
-  strip.setAttribute('aria-label', 'Preview ' + palette.name)
-  for (const s of palette.swatches) {
-    const chip = element('i', '')
-    chip.style.background = s.hex
+  strip.setAttribute('aria-label','Copy a color')
+  for(const s of palette.swatches){
+    const chip = element('button','')
+    chip.style.backgroundColor = s.hex
+    chip.style.color = contrastRatio(s.hex,'#101010') >= contrastRatio(s.hex,'#ffffff') ? '#101010' : '#ffffff'
+    chip.setAttribute('aria-label','Copy '+s.name+' '+s.hex)
+    chip.title = s.role+' · '+s.name
+    const value = element('span',s.hex)
+    value.setAttribute('aria-live','polite')
+    chip.append(value)
+    copyColor(chip,value,s.hex)
     strip.append(chip)
   }
-  strip.onclick = onPreview
-
-  const intro = element('div', '')
-  const hexes = palette.swatches.map(s => s.hex).join(' · ')
-  intro.append(
-    element('h3', palette.name),
-    element('p', palette.note),
-    element('small', palette.group + ' · ' + palette.origin + ' · ' + hexes)
-  )
-  intro.onclick = onPreview
-
-  const copy = element('button', 'Copy CSS')
+  const title = element('button',palette.name+' ↗')
+  title.className = 'palette-title'
+  title.onclick = onPreview
+  const copy = element('button','Copy CSS')
   copy.className = 'palette-copy'
-  copy.setAttribute('aria-live', 'polite')
+  copy.setAttribute('aria-live','polite')
   let reset
   copy.onclick = async () => {
     clearTimeout(reset)
@@ -299,10 +363,9 @@ function paletteRow(palette, onPreview) {
       onPreview()
       return
     }
-    reset = setTimeout(() => { copy.textContent = 'Copy CSS' }, 1800)
+    reset = setTimeout(()=>{ copy.textContent = 'Copy CSS' },1800)
   }
-
-  row.append(strip, intro, copy)
+  row.append(cover,strip,title,copy)
   return row
 }
 

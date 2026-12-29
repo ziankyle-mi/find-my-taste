@@ -6,7 +6,8 @@ const {runInNewContext} = require('node:vm')
 // Small DOM stand-in. Never fetch a thumbnail or visit YouTube during tests.
 function element(tag, textContent=''){
   return {
-    tag, textContent, children:[], attrs:{}, style:{},
+    tag, textContent, children:[], attrs:{}, style:{}, dataset:{},
+    removeAttribute(name){delete this.attrs[name]},
     get childElementCount(){ return this.children.length },
     append(...nodes){ this.children.push(...nodes) },
     setAttribute(name,value){ this.attrs[name]=String(value) },
@@ -93,24 +94,90 @@ test('skill previews open modal with setup guide and sample prompt without image
   })
 })
 
-test('palettes render 5-swatch strips, compute contrast, export CSS, and open preview',()=>{
+test('palettes render unique prints, copy swatches, compute contrast, export CSS and open previews',async ()=>{
   const opened = []
   context.openPalettePreview = (visible, index) => opened.push({visible, index})
   const list = element('div')
   context.renderPalettes(list,'','')
   assert.equal(list.childElementCount,17)
-  list.children.forEach((row, index)=>{
-    const strip = row.children[0]
+  const prints = new Set()
+  let copied
+  context.navigator = {clipboard:{async writeText(text){copied = text}}}
+  context.clearTimeout = ()=>{}
+  context.setTimeout = ()=>{}
+  for(const [index,row] of list.children.entries()){
+    const [cover,strip,title,css] = row.children
     assert.equal(strip.childElementCount,5)
-    strip.onclick()
+    const print = cover.children[0]
+    prints.add(print.innerHTML)
+    assert.match(print.innerHTML,/^<svg/)
+    cover.onclick()
     const call = opened.at(-1)
     assert.equal(call.index,index)
     const pal = call.visible[index]
-    for(const s of pal.swatches) assert.match(s.hex,/^#[0-9A-F]{6}$/)
+    assert.equal(print.style.backgroundColor,pal.swatches[0].hex)
+    assert.equal(print.style.color,pal.swatches[2].hex)
+    assert.ok(print.innerHTML.includes(pal.swatches[4].hex))
+    title.onclick()
+    assert.equal(opened.at(-1).index,index)
+    for(const [i,s] of pal.swatches.entries()){
+      assert.match(s.hex,/^#[0-9A-F]{6}$/)
+      const chip = strip.children[i]
+      assert.equal(chip.style.backgroundColor,s.hex)
+      assert.ok(context.contrastRatio(s.hex,chip.style.color)>=4.5)
+      await chip.onclick()
+      assert.equal(copied,s.hex)
+    }
+    await css.onclick()
+    assert.equal(copied,context.paletteCss(pal))
     assert.ok(context.contrastRatio(pal.swatches[2].hex, pal.swatches[0].hex) >= 7)
     assert.match(context.paletteCss(pal),/:root \{[\s\S]*--accent:/)
-  })
+  }
+  assert.equal(prints.size,17)
   const filtered = element('div')
   context.renderPalettes(filtered,'','Sanzo Wada')
   assert.equal(filtered.childElementCount,4)
+})
+
+test('font specimens provide working local files, pairing suggestions, and type filters',async ()=>{
+  const source = readFileSync(__dirname+'/../ui/desk.js','utf8')
+  const tester = {value:''}
+  const specimens = []
+  const scope = {get:()=>tester,window:{},document:{createElement:element,querySelectorAll:()=>specimens}}
+  runInNewContext(source.slice(source.indexOf('const typeGroups'),source.indexOf('const lightbox')),scope)
+  const [faces,local] = runInNewContext('[curatedFonts,localFonts]',scope)
+  assert.equal(faces.length,13)
+  assert.equal(new Set(faces.map(f=>f.file)).size,13)
+  for(const font of faces){
+    const path = font.file.replace('/stash/','/ui/').replace(/^\/fonts\//,'/site/fonts/')
+    assert.equal(readFileSync(__dirname+'/..'+path).subarray(0,4).toString(),'wOF2')
+    assert.ok(faces.some(f=>f.name===font.pair))
+    assert.ok(font.note && font.example)
+  }
+  for(const font of local) await scope.detectFace(font)
+  const list = element('div')
+  scope.renderFonts(list,'','Poster')
+  assert.ok(list.children.length>=5)
+  for(const row of list.children){
+    assert.match(row.children[2].textContent,/^Poster/)
+    specimens.push(row.children[3].children[0])
+  }
+  tester.value = 'Room 202'
+  tester.oninput()
+  assert.ok(specimens.every(el=>el.textContent==='Room 202'))
+  tester.value=''
+  tester.oninput()
+  assert.equal(specimens[0].textContent,'HIGH WATER')
+  const found = element('div')
+  scope.renderFonts(found,'night clerk','Editorial')
+  assert.equal(found.children[0].children[0].textContent,'Bodoni Moda')
+  const installed = element('div')
+  scope.renderFonts(installed,'','On this Mac')
+  assert.equal(installed.childElementCount,0)
+  scope.FontFace = scope.window.FontFace = class { async load(){return this} }
+  scope.document.fonts = {add(){}}
+  await scope.detectFace(local.find(f=>f.name==='Menlo'))
+  scope.renderFonts(installed,'','On this Mac')
+  assert.equal(installed.childElementCount,1)
+  assert.equal(installed.children[0].children[1].hidden,true)
 })

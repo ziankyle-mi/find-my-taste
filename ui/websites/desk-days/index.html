@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk Days — Mika Sato</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="desk-days.js"></script>
+</head>
+<body>
+  <main>
+    <section id="desk" aria-label="Mika’s desk">
+      <header>
+        <h1><svg viewBox="0 0 38 34" aria-hidden="true">
+          <path fill="#ff8127" d="M3 15 4 3Q5 0 14 8Q19 7 24 8Q33 0 34 3L35 15C44 38-6 38 3 15Z"/>
+          <path d="M12 17v2m14-2v2m-9 2 2 1 2-1" stroke="#261a10" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>Mika Sato</h1>
+        <nav aria-label="Portfolio">
+          <a href="#work">Work</a>
+          <button data-panel="about">About</button>
+          <button data-panel="contact">Email ↗</button>
+        </nav>
+      </header>
+
+      <div class="scene">
+        <img src="desk.webp" alt="A laptop filled with seaside clippings, an orange toy cat, prints, iced matcha and a camera">
+        <a class="laptop" href="#work"><span>Selected work</span></a>
+        <button class="cat" data-panel="about"><span>About me</span></button>
+        <button class="prints" data-project="0"><span>Coastal prints</span></button>
+        <button class="tea" data-panel="contact"><span>Let's talk</span></button>
+        <button class="camera" data-project="2"><span>Night studies</span></button>
+      </div>
+      <a class="prompt" href="#work">Tap my laptop or scroll to see my work
+        <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 2v13m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+    </section>
+
+    <section id="work" tabindex="-1" aria-label="Selected work">
+      <header><h2>Selected work</h2><a href="#desk">Back to desk ↑</a></header>
+      <figure>
+        <img id="art" src="../../../art/sea-line.webp" alt="A local train by the sea">
+        <figcaption>
+          <div aria-live="polite" aria-atomic="true">
+            <small id="edition"></small>
+            <h3></h3>
+            <p id="note"></p>
+          </div>
+          <div class="controls">
+            <button aria-label="Previous project">←</button>
+            <span id="count"></span>
+            <button aria-label="Next project">→</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+  <dialog id="about" aria-labelledby="bio">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="bio">Hi, I’m Mika.</h2>
+    <p>I draw the places I pass on the train between home and my studio in Kamakura. Most of my prints start on the back of a ticket.</p>
+    <p>The little orange cat is Yuzu. She’s been on my desk since my first print run.</p>
+    <button data-panel="contact">Get in touch ↗</button>
+  </dialog>
+  <dialog id="contact" aria-labelledby="hello">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="hello">Matcha sometime?</h2>
+    <p>For print orders or illustration commissions, send me a note with your dates and what you have in mind.</p>
+    <a href="mailto:mika@example.com">mika@example.com ↗</a>
+  </dialog>
+</body>
+</html>

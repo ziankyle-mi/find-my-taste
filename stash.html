@@ -12,6 +12,11 @@
   <script defer src="/stash/skills.js"></script>
   <script defer src="/stash/videos.js"></script>
   <script defer src="/stash/palettes.js"></script>
+  <link rel="stylesheet" href="/stash/art/art.css">
+  <script defer src="/stash/art/collections.js"></script>
+  <script defer src="/stash/art/resources.js"></script>
+  <script defer src="/stash/art/examples.js"></script>
+  <script defer src="/stash/art/art.js"></script>
   <script defer src="/stash/desk.js"></script>
 </head>
 <body>
@@ -81,7 +86,16 @@
       <i class="specimen" aria-hidden="true">Aa</i>
       <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
     </button>
+    <button class="folder" data-folder="Art Direction">
+      <span>Art Direction</span>
+      <svg class="volumes" viewBox="0 0 148 60" aria-hidden="true">
+        <path d="M2 2h16v56H2zM23 2h28v56H23zM56 2h16v56H56zM78 2h12v56H78zM95 9l20-7 19 49-20 7zM23 12h28M23 49h28"/>
+      </svg>
+      <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
   </section>
+  <section id="direction" aria-label="Art Direction" hidden></section>
+  <dialog id="art-view" aria-label="Artwork preview"></dialog>
   <section id="library" hidden>
     <button id="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Folders</button>
     <h1><span id="title"></span></h1>
@@ -103,7 +117,10 @@
     </figure>
     <figure id="type-preview" hidden>
       <section id="type-stage" class="type-stage" aria-label="Font specimen">
-        <input id="type-live" class="type-stage-display" type="text" value="Find My Taste" maxlength="64" aria-label="Edit specimen text">
+        <span id="type-kind"></span>
+        <input id="type-live" class="type-stage-display" type="text" value="" maxlength="96" aria-label="Edit specimen text">
+        <p id="type-note"></p>
+        <span id="type-pair"></span>
         <p id="type-glyphs" class="type-stage-glyphs"></p>
       </section>
     </figure>
@@ -138,24 +155,15 @@
     </figure>
     <figure id="palette-preview" hidden>
       <aside class="palette-rail" aria-label="Palette specimen">
-        <section class="skill-rail-head">
-          <h3 id="palette-name"></h3>
-          <p id="palette-summary" class="skill-tagline"></p>
-        </section>
-        <section id="palette-specimen" class="palette-specimen" aria-label="Live color sample">
-          <span id="palette-spec-kicker" class="palette-spec-kicker"></span>
-          <strong id="palette-spec-head" class="palette-spec-head">Find My Taste</strong>
-          <p id="palette-spec-body" class="palette-spec-body">Quiet contrast check on real ground and surface tokens.</p>
-          <span id="palette-spec-cta" class="palette-spec-cta">Primary action</span>
-        </section>
-        <section class="skill-rail-foot">
-          <strong id="palette-badge"></strong>
-          <p id="palette-contrast"></p>
-        </section>
+        <section id="palette-specimen" aria-label="Color composition"></section>
+        <h3 id="palette-name"></h3>
+        <p id="palette-summary"></p>
+        <span id="palette-badge"></span>
       </aside>
       <section class="palette-main" aria-label="Color swatches and CSS">
         <section id="palette-swatches" class="palette-swatches"></section>
-        <pre id="palette-code" class="palette-code"></pre>
+        <p id="palette-contrast"></p>
+        <details><summary>CSS variables</summary><pre id="palette-code" class="palette-code"></pre></details>
       </section>
     </figure>
     <div class="preview-bar">

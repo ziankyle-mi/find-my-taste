@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue Hour — Luna Reyes</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="blue-hour.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <header>
+    <strong>Luna REYES</strong>
+    <nav aria-label="Portfolio">
+      <button data-open="projects">Projects <sup>03</sup></button>
+      <button data-open="about">About</button>
+      <button data-open="contact">Contact ↗</button>
+    </nav>
+    <div class="local">
+      <span>Manila <time></time></span>
+      <button id="light" aria-label="Dusk mode" aria-pressed="false" title="Switch between day and dusk">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></g>
+          <path class="moon" d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <h1><span>Luna</span> REYES
+      <svg class="flight" viewBox="0 0 290 90" aria-hidden="true">
+        <path d="M1 85C91 78 147 11 106 18S87 123 243 25" fill="none" stroke="white" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M240 17 288 1 260 21ZM262 23 288 1 273 35ZM259 24 265 31 258 36Z" fill="white"/>
+      </svg>
+    </h1>
+    <button class="open-work" data-open="projects">
+      <span class="stack" aria-hidden="true">
+        <img src="../../../art/undertow.webp" alt="">
+        <img src="../../../art/kingfisher.webp" alt="">
+        <img src="../../../art/bivouac.webp" alt="">
+      </span>
+      Selected work
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-7-7 7 7-7 7"/></svg>
+    </button>
+  </main>
+  <dialog id="projects" aria-labelledby="project-title">
+    <form method="dialog"><button aria-label="Close projects">Close ×</button></form>
+    <figure>
+      <img id="piece" alt="">
+      <figcaption>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="project-title"></h2>
+          <p id="medium"></p>
+        </div>
+        <div class="pager">
+          <button aria-label="Previous project">←</button>
+          <span id="number"></span>
+          <button aria-label="Next project">→</button>
+        </div>
+      </figcaption>
+    </figure>
+  </dialog>
+  <dialog id="about" aria-labelledby="bio">
+    <form method="dialog"><button aria-label="Close about">Close ×</button></form>
+    <h2 id="bio">Luna Reyes</h2>
+    <p>I’m an illustrator and printmaker in Manila. My work starts with a color I can’t shake, like the blue just before a storm hits the bay.</p>
+    <p>I make book covers, gig posters and small editions of my own prints.</p>
+    <button data-open="contact">Contact ↗</button>
+  </dialog>
+  <dialog id="contact" aria-labelledby="hello">
+    <form method="dialog"><button aria-label="Close contact">Close ×</button></form>
+    <h2 id="hello">Write to me</h2>
+    <p>For commissions, include your brief, budget and deadline. For prints, tell me which piece caught your eye.</p>
+    <a href="mailto:luna@example.com">luna@example.com ↗</a>
+  </dialog>
+</body>
+</html>
