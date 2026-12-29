@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060709">
+  <title>Solar Atlas — The eight planets</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="stars.webp">
+  <script defer src="globe.js"></script>
+  <script defer src="textures.js"></script>
+  <script defer src="solar-atlas.js"></script>
+</head>
+<body>
+  <header>
+    <button id="brand" aria-label="About Solar Atlas" aria-haspopup="dialog">
+      <svg viewBox="0 0 44 44" aria-hidden="true" class="mark">
+        <circle cx="22" cy="22" r="16" stroke-width="3"/>
+        <path d="M7.8 23C-10 43 21 28 28 23S53 3 34 10" stroke-width="2.6"/>
+        <circle cx="22" cy="22" r="4.6" fill="currentColor"/>
+      </svg>
+      Solar Atlas
+    </button>
+    <div class="tools">
+      <button id="view" aria-controls="system" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="10.5"/><circle cx="18.5" cy="3.8" r="1.7" fill="currentColor"/><circle cx="7.5" cy="16" r="1.1" fill="currentColor"/></svg>
+        <span>System view</span>
+      </button>
+      <button id="screen" aria-label="Enter fullscreen" title="Fullscreen (F)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section id="feature" aria-label="Planet viewer">
+      <div id="viewer">
+        <canvas id="globe" tabindex="0" role="img" aria-describedby="hint"></canvas>
+        <button id="hint" title="Reset rotation and zoom">
+          <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M13 15C-4 15-1 7 16 7s20 8 3 8m3-3-3 3 3 3"/><path d="M8.5 9a8 8 0 0 1 15 0M9 16.5a8 8 0 0 0 14 0"/></svg>
+          <span>Drag to rotate</span>
+        </button>
+      </div>
+      <div id="story">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="kicker"><span id="order"></span><span id="kind"></span></div>
+          <h1></h1>
+          <p id="lead"></p>
+        </div>
+        <button id="explore" aria-haspopup="dialog">Explore planet
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M14 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="system" aria-label="Select a planet in the solar system" hidden>
+      <div class="orbits"><div id="sun"></div></div>
+      <p>Choose a planet <span>•</span> Sizes and distances are illustrative</p>
+    </section>
+  </main>
+  <nav aria-label="Planet selection">
+    <button id="prev" class="step" aria-label="Previous planet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+    <div id="strip"></div>
+    <button id="next" class="step" aria-label="Next planet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+  </nav>
+  <dialog aria-labelledby="paneltitle">
+    <article>
+      <button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></svg></button>
+      <div id="article"></div>
+    </article>
+  </dialog>
+</body>
+</html>

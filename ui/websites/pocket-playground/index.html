@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pocket Playground · Aftertaste</title>
+  <link rel="icon" href="flower.webp" type="image/webp">
+  <link rel="preload" as="image" href="title.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pocket-playground.js"></script>
+</head>
+<body>
+  <main id="playground" aria-label="Pocket Playground">
+    <div class="brand">Aftertaste</div>
+    <section class="intro">
+      <h1><img src="title.webp" width="969" height="433" alt="Pocket Playground"></h1>
+      <p id="instruction">A handful of little things to play with.<br>Grab one and see what happens.</p>
+    </section>
+    <div class="byline">
+      <img src="avatar.webp" width="364" height="318" alt="">
+      <span>Made by <strong>ziankyle</strong></span>
+    </div>
+    <div id="toys" role="group" aria-label="Things to play with" aria-describedby="help"></div>
+    <svg class="hint" viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
+      <path stroke-dasharray="12 8" d="M230 12C145 18 190 105 40 94"/>
+      <g transform="translate(24 96) rotate(-24)" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="white" d="M-20 -4Q-25 -13 -18 -14L-10 -7V-26Q-7 -33 -2 -26V-12V-20Q2 -26 6 -20V-11V-16Q10 -21 14 -16V-8V-12Q18 -16 21 -11V4Q21 10 16 17H-6Z"/>
+      </g>
+    </svg>
+    <div id="tools" role="group" aria-label="Playground tools">
+      <span class="grip" aria-hidden="true" title="Drag toolbar"></span>
+      <button id="hand" aria-label="Grab and toss" title="Grab and toss (G)" aria-pressed="true">
+        <svg viewBox="0 0 28 28"><path d="M7 14V7a2 2 0 0 1 4 0v5-8a2 2 0 0 1 4 0v8-7a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v8c0 6-3 10-9 10-4 0-6-2-8-5l-4-7c-1-2 1-4 3-2l2 2Z"/></svg>
+      </button>
+      <button id="magnet" aria-label="Magnet" title="Magnet (M)" aria-pressed="false">
+        <svg viewBox="0 0 28 28"><g transform="rotate(36 14 14)"><path d="M5 4h6v12a3 3 0 1 0 6 0V4h6v12a9 9 0 0 1-18 0Z"/><path d="M5 10h6m6 0h6"/></g></svg>
+      </button>
+      <button id="shuffle" aria-label="Shuffle" title="Shuffle (S)">
+        <svg viewBox="0 0 28 28"><path d="M3 7h3c7 0 9 14 16 14h3m-4-4 4 4-4 4M3 21h3c2 0 3-1 5-4m5-6c2-3 4-4 6-4h3m-4-4 4 4-4 4"/></svg>
+      </button>
+      <button id="reset" aria-label="Reset" title="Reset (R)">
+        <svg viewBox="0 0 28 28"><path d="M24 4v7h-7M24 11a10 10 0 1 0-.6 8"/></svg>
+      </button>
+    </div>
+    <div id="help" class="sr">Drag and release to throw an object. Use the arrow keys to move a focused object, or press Enter to toss it. Press M for magnet, G for grab, S to shuffle and R to reset.</div>
+    <div id="status" class="sr" role="status"></div>
+  </main>
+</body>
+</html>
