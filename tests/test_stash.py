@@ -238,8 +238,8 @@ class LibraryTests(unittest.TestCase):
             script = gallery.read('gallery.js').decode()
             self.assertNotIn('AI-generated', script)
             for folder in ('art', 'phone', 'thumbs'):
-                self.assertEqual(sum(name.startswith(folder+'/') for name in gallery.namelist()), 21)
-                for slug in ('spin-cycle', 'bivouac', 'kingfisher'):
+                self.assertEqual(sum(name.startswith(folder+'/') for name in gallery.namelist()), 25)
+                for slug in ('spin-cycle', 'bivouac', 'kingfisher', 'persimmon', 'solstice', 'breakwater', 'refraction'):
                     name = f'{folder}/{slug}.webp'
                     self.assertRegex(script, f"'{slug}'.*'ziankyle'")
                     asset = c.get('/'+name)

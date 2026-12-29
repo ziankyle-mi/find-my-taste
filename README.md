@@ -4,7 +4,7 @@ A quiet wallpaper gallery up front, and a PIN-locked vault called Aftertaste beh
 
 ## Public gallery
 
-Browse 21 wallpapers in desktop and phone formats with keyboard arrows, thumbnails, swipe gestures, or the All works index. Downloads match the format on screen. Last Light, Spin Cycle, Kingfisher and Bivouac have dedicated portrait compositions. Four historical paintings link to their Wikimedia Commons records. Last Watch and the three new works use generated artwork.
+Browse 25 wallpapers in desktop and phone formats with keyboard arrows, thumbnails, swipe gestures, or the All works index. Downloads match the format on screen. Last Light, Spin Cycle, Kingfisher and Bivouac have dedicated portrait compositions. Four historical paintings link to their Wikimedia Commons records. Last Watch and the newer originals use generated artwork.
 
 To export the public gallery on its own without the private entry, run:
 

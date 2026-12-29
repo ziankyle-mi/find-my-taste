@@ -36,7 +36,7 @@ SITES = {
     'carbon-copy': ('Carbon Copy', 'Layer type into a two-tone poster and save a PNG.', 'archivoblack ibmplexmono', ''),
     'open-channel': ('Open Channel', 'Loop rain on glass or listen to your own audio.', 'instrumentserif ibmplexmono', 'understory'),
     'white-canvas': ('White Canvas', 'Arrange and inspect objects on a movable board.', '', ''),
-    'gallery': ('Find My Taste', 'Browse 21 desktop and phone wallpapers in a full-screen gallery.', '', ''),
+    'gallery': ('Find My Taste', 'Browse 25 desktop and phone wallpapers in a full-screen gallery.', '', ''),
 }
 DESIGN_DIR = ROOT/'ui'/'designs'
 DESIGNS = json.loads((DESIGN_DIR/'index.json').read_text(encoding='utf-8'))
