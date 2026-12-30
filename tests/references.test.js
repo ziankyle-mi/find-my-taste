@@ -57,7 +57,7 @@ test('all references link to YouTube with copyable link, prompt, matching thumbn
     assert.equal(frames.childElementCount,2)
     assert.deepEqual(frames.children[1].children.map(i=>i.src),[1,2,3].map(n=>base+n+'.jpg'))
   }
-  assert.equal(grid.childElementCount,87)
+  assert.equal(grid.childElementCount,145)
   assert.equal(ids.size,grid.childElementCount)
   for(const id of ids) assert.match(id,/^[\w-]{11}$/)
   const originals = 'ISYIEmQxs2M bg3iEHHTGtQ 4SCjXcBeW1E SgmuplXU2iY wwIt5ZvROrs mtPqxJBMXCQ KNAGNQeu5J8 oh8AyMFU5S8 k1Y_dohjajA RRj07Hc3ikU fUFePz0A2bs oYTDHC3gqug'
@@ -65,13 +65,25 @@ test('all references link to YouTube with copyable link, prompt, matching thumbn
 })
 
 test('search, style filters and reset',()=>{
-  assert.equal(board('apple')[1].childElementCount,4)
+  assert.equal(board('apple')[1].childElementCount,5)
+  assert.equal(board('national geographic')[1].childElementCount,13)
+  assert.equal(board('cartoon & playful motion')[1].childElementCount,8)
   assert.equal(board('google vids')[1].childElementCount,1)
   assert.equal(board('no such video'),undefined)
   const [bar,grid] = board()
   const buttons = bar.querySelectorAll('button')
   const totals = {
-    '':87,'Cinematic storytelling':9,'Launch ads':12,'UI walkthroughs':8,'Explainers':6,'Brand films':5,
+    '':145,
+    "Cartoon & playful motion":8,
+    "Stylized animation & worlds":6,
+    "Stop-motion & tactile":6,
+    "Nature documentary":6,
+    "Ocean & underwater":7,
+    "Space & science visualization":6,
+    "Macro & time-lapse":6,
+    "Editorial & title design":5,
+    "Craft & architecture":5,
+    "Experimental film & rhythm":3,'Cinematic storytelling':9,'Launch ads':12,'UI walkthroughs':8,'Explainers':6,'Brand films':5,
     'App showcase reels':11,'Short-form & Reels':7,'Product mockups':6,'Game trailers':5,
     'Websites & scroll':5,'Mobile app flows':4,'Design systems & typography':5,'Onboarding & micro-interactions':4
   }

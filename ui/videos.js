@@ -1,6 +1,296 @@
 // References only. The images come from YouTube, and playback stays on YouTube.
 const videoReferences = [
   {
+    id:"1PBkkHi_yeQ", channel:"GoogleDoodles", style:"Cartoon & playful motion",
+    title:"Halloween 2017 Google Doodle: Jinx's Night Out",
+    idea:"Give one hand-drawn mascot a simple goal; animate a nervous anticipation, a playful overshoot and a confident settle."
+  },
+  {
+    id:"WhWc3b3KhnY", channel:"Blender Studio", style:"Stylized animation & worlds",
+    title:"Spring - Blender Open Movie",
+    idea:"Show the environment as part of a character's journey: silhouettes, changing light and a patient reveal of scale."
+  },
+  {
+    id:"dNJdJIwCF_Y", channel:"PES", style:"Stop-motion & tactile",
+    title:"Fresh Guacamole by PES | Oscar Nominated Short",
+    idea:"Transform common objects by matching their outlines across stop-motion cuts. Record tiny physical sounds for each transformation."
+  },
+  {
+    id:"c8aFcHFu8QM", channel:"BBC Earth", style:"Nature documentary",
+    title:"Planet Earth II: Official Extended Trailer | BBC Earth",
+    idea:"Establish a habitat with a wide shot, then cut to quiet behavior at creature scale; use real atmosphere to connect the shots."
+  },
+  {
+    id:"ZiULxLLP32s", channel:"National Geographic", style:"Ocean & underwater",
+    title:"Coral Reefs 101 | National Geographic",
+    idea:"Introduce an ecosystem from a wide underwater view, then use close-up textures and simple explanatory labels to establish relationships."
+  },
+  {
+    id:"libKVRa01L8", channel:"National Geographic", style:"Space & science visualization",
+    title:"Solar System 101 | National Geographic",
+    idea:"Establish a whole solar system, then isolate each planet while maintaining visual scale cues and a consistent light direction."
+  },
+  {
+    id:"a6g7aqILL3Y", channel:"National Geographic", style:"Macro & time-lapse",
+    title:"Time-Lapse: Bizarre, Beautiful Ocean Creatures | Short Film Showcase",
+    idea:"Treat small organic motion as choreography. Keep camera framing stable and emphasize texture, rhythm and shape changes."
+  },
+  {
+    id:"uKT5bwMkOAw", channel:"Apple TV", style:"Editorial & title design",
+    title:"Severance — Opening Title Sequence: Season 2 | Apple TV",
+    idea:"Establish visual metaphors through surreal scale changes, recurring objects and measured camera movement."
+  },
+  {
+    id:"v6ShNgpflKU", channel:"NOWNESS", style:"Craft & architecture",
+    title:"In Residence: Sophie Hicks",
+    idea:"Use architectural framing, a slow approach and natural light to establish a person through the space they inhabit."
+  },
+  {
+    id:"QvW61K2s0tA", channel:"OK Go", style:"Experimental film & rhythm",
+    title:"OK Go – The One Moment – Official Video",
+    idea:"Plan a sequence of physical actions that reveal their structure when slowed down. Use original sound for the new work rather than the reference song."
+  },
+  {
+    id:"9MWtNC_rZmI", channel:"Duolingo", style:"Cartoon & playful motion",
+    title:"The Final Test starts now! | Duolingo Anime - Episode 1",
+    idea:"Make a brand mascot expressive using strong poses, quick reaction cuts and short comic pauses instead of explanatory captions."
+  },
+  {
+    id:"_ak5dFt8Ar0", channel:"Netflix", style:"Stylized animation & worlds",
+    title:"The Mitchells vs. The Machines | Official Trailer | Netflix",
+    idea:"Use hand-made scribble accents over a dimensional scene. Keep the accents attached to character actions, not random decoration."
+  },
+  {
+    id:"EWEl8-PHhMI", channel:"PES", style:"Stop-motion & tactile",
+    title:"Submarine Sandwich by PES",
+    idea:"Use a fixed overhead camera and playful object substitutions; cut on hand movements to keep the action continuous."
+  },
+  {
+    id:"bj2t7yGA_0M", channel:"BBC Earth", style:"Nature documentary",
+    title:"A Journey Across Our Planet | 4K UHD | Planet Earth II | BBC Earth",
+    idea:"Create a journey across contrasting biomes, using geography, texture and light as transitions instead of graphic effects."
+  },
+  {
+    id:"1QeMXEm-BNQ", channel:"National Geographic", style:"Ocean & underwater",
+    title:"OceanXplorers: Giants of the Deep with James Cameron (Full Episode)",
+    idea:"Move from expedition preparation to exploration and discovery. Use depth, lighting and human-scale details to establish the vastness."
+  },
+  {
+    id:"nr5Pj6GQL2o", channel:"NASA Goddard", style:"Space & science visualization",
+    title:"Tour of the Moon in 4K",
+    idea:"Glide over terrain and lock onto one crater before expanding to its surroundings; keep geographical callouts unobtrusive."
+  },
+  {
+    id:"_vhf0RZg0fg", channel:"National Geographic", style:"Macro & time-lapse",
+    title:"Stunning Time-Lapse Video: Elemental Iceland | National Geographic",
+    idea:"Condense weather, light and landscape changes into short photographic holds; transition between compatible horizon lines."
+  },
+  {
+    id:"Sks_fMr2Yss", channel:"FORMULA 1", style:"Editorial & title design",
+    title:"New 2026 F1 Opening Titles",
+    idea:"Build a fast identity sequence around aligned portraits, strong type and match cuts that maintain screen position."
+  },
+  {
+    id:"REa3Ahz7dig", channel:"The B1M", style:"Craft & architecture",
+    title:"Building London's Multi-Faceted Skyscraper",
+    idea:"Move from exterior footage to a simplified structural diagram, maintaining orientation and callout scale through the transition."
+  },
+  {
+    id:"qybUFnY7Y8w", channel:"OK Go", style:"Experimental film & rhythm",
+    title:"OK Go - This Too Shall Pass - Rube Goldberg Machine - Official Video",
+    idea:"Connect successive visual actions so each causes the next, using continuous spatial logic and a satisfying final payoff."
+  },
+  {
+    id:"w0ffwDYo00Q", channel:"Simon's Cat", style:"Cartoon & playful motion",
+    title:"Cat Man Do - Simon's Cat",
+    idea:"Use black ink lines and a plain background. Build a gag around a repeated action, changing the timing on the final beat."
+  },
+  {
+    id:"UUqUZ7uumqE", channel:"Sony Pictures Animation", style:"Stylized animation & worlds",
+    title:"Spider-Man: Across the Spider-Verse | Official Trailer | Sony Animation",
+    idea:"Differentiate two visual worlds with distinct ink, texture and movement cadence, using a motivated transition between them."
+  },
+  {
+    id:"BDzufeEPQl0", channel:"LEGO", style:"Stop-motion & tactile",
+    title:"LEGO Basketball Stop-Motion!",
+    idea:"Build a tiny action from posed frames. Establish a clear silhouette, then exaggerate the timing of the bounce and landing."
+  },
+  {
+    id:"JkaxUblCGz0", channel:"Netflix", style:"Nature documentary",
+    title:"Our Planet | Forests | FULL EPISODE | Netflix",
+    idea:"Practice layered framing through foliage and alternate distant landscapes with intimate detail. Let ambient sound carry slower sections."
+  },
+  {
+    id:"L4qM1IEhtNQ", channel:"National Geographic", style:"Ocean & underwater",
+    title:"Experience the Underwater World Through the Eyes of a Free Diver | Short Film Showcase",
+    idea:"Let the camera follow an uninterrupted descent; reduce visual noise and sound as the scene moves into darker water."
+  },
+  {
+    id:"crXGmeWFb9o", channel:"NASA Goddard", style:"Space & science visualization",
+    title:"360 Video: NASA Simulation Plunges Into a Black Hole",
+    idea:"Use viewpoint movement, orientation markers and changing scale to explain an otherwise invisible scientific process."
+  },
+  {
+    id:"xTvvQ65jWVs", channel:"National Geographic", style:"Macro & time-lapse",
+    title:"Time-Lapse: Lose Yourself in the Night Sky | Short Film Showcase",
+    idea:"Use the horizon as a stable anchor while the sky moves; reserve the clearest dark frame for the visual payoff."
+  },
+  {
+    id:"4pj4RciKV5c", channel:"Adobe Creative Cloud", style:"Editorial & title design",
+    title:"OFFSET: Kinetic Typography with Mat Voyce | Adobe Creative Cloud",
+    idea:"Treat letters as characters with different movement weights. Preserve readability at the landing frame after every expressive beat."
+  },
+  {
+    id:"J6C8ESEAeAo", channel:"UNESCO", style:"Craft & architecture",
+    title:"Washi, craftsmanship of traditional Japanese hand-made paper",
+    idea:"Show a process through raw material, hands, tools and the finished object; use close-up physical sounds and patient pacing."
+  },
+  {
+    id:"tDW-1JIa2gI", channel:"Rotten Tomatoes Classic Trailers", style:"Experimental film & rhythm",
+    title:"Koyaanisqatsi Official Trailer #1",
+    idea:"Contrast the tempo of natural and urban movement through deliberate time-lapse and slow holds; make visual rhythm carry the narrative."
+  },
+  {
+    id:"7Q4tHIp8UoI", channel:"Ordinary Folk", style:"Cartoon & playful motion",
+    title:"Google Montage",
+    idea:"Build a sequence of colorful graphic vignettes. Match adjacent silhouettes and land each shape on the next visual beat."
+  },
+  {
+    id:"mM6cLnscmO8", channel:"Walt Disney Animation Studios", style:"Stylized animation & worlds",
+    title:"Paperman Trailer",
+    idea:"Tell a tiny emotional story using expressive silhouettes, a restrained palette and one recurring physical object."
+  },
+  {
+    id:"0_9lUIX48JY", channel:"LAIKA Studios", style:"Stop-motion & tactile",
+    title:"An Epic Step Forward: Behind the Scenes of Kubo and the Two Strings",
+    idea:"Study production-scale physical sets; test a shallow focus pull across textured objects with controlled studio lighting."
+  },
+  {
+    id:"pnRNdbqXu1I", channel:"National Geographic", style:"Nature documentary",
+    title:"Iceland Is Growing New Forests for the First Time in 1,000 Years | Short Film Showcase",
+    idea:"Connect landscape history with a human-scale interview and visible environmental detail. Give the story room to breathe."
+  },
+  {
+    id:"51jB8YljliM", channel:"National Geographic", style:"Ocean & underwater",
+    title:"Deadly Flamboyant Cuttlefish Puts on Flashy Display | Short Film Showcase",
+    idea:"Build a macro sequence around color changes and unusual movement. Hold the primary subject against a softer background."
+  },
+  {
+    id:"Q3YYwIsMHzw", channel:"NASA Goddard", style:"Space & science visualization",
+    title:"NASA | Earth at Night",
+    idea:"Reveal a globe gradually through sparse light, then use smooth regional moves instead of fast cuts to communicate geographic patterns."
+  },
+  {
+    id:"61UMtYTlDJs", channel:"National Geographic", style:"Macro & time-lapse",
+    title:"Spellbinding Time-Lapses of an African Desert | Short Film Showcase",
+    idea:"Explore light passing over sand and rock, cutting between matching textures and shapes rather than forcing fast effects."
+  },
+  {
+    id:"LCfBYE97rFk", channel:"Netflix", style:"Editorial & title design",
+    title:"Abstract: The Art of Design | Paula Scher: Graphic Design | FULL EPISODE | Netflix",
+    idea:"Connect an interview to archival type and environmental signage. Use typography as image and as a clear information hierarchy."
+  },
+  {
+    id:"aPb-slJH9Vs", channel:"Faber-Castell", style:"Craft & architecture",
+    title:"How we make pencils",
+    idea:"Follow the object through consecutive production stages. Match direction and scale between machines to communicate continuity."
+  },
+  {
+    id:"6YD25EoV5Oo", channel:"Scene", style:"Cartoon & playful motion",
+    title:"Google Material 3 Expressive | Data's New Language",
+    idea:"Choreograph elastic geometric shapes around a real interface; reserve the longest hold for the actual interaction result."
+  },
+  {
+    id:"eebQYIUxjGw", channel:"GOBELINS", style:"Stylized animation & worlds",
+    title:"DUO - Animated Short Film 2014 - GOBELINS",
+    idea:"Practice readable character staging with contrasting personalities and one clear action at a time."
+  },
+  {
+    id:"wxXBcnrPw0w", channel:"Wallace & Gromit", style:"Stop-motion & tactile",
+    title:"The Birth of Wallace & Gromit | A Grand Night In: The Story of Aardman",
+    idea:"Show how a single expressive prop or mouth shape changes a character's emotion; hold the reaction just long enough."
+  },
+  {
+    id:"VNGUdObDoLk", channel:"National Geographic", style:"Nature documentary",
+    title:"Volcanoes 101 | National Geographic",
+    idea:"Combine location footage with a clean diagram explaining the process; keep maps anchored and labels short."
+  },
+  {
+    id:"ryRcPeOM1sY", channel:"MBARI", style:"Ocean & underwater",
+    title:"10 minutes of fascinating deep-sea animals | Into The Deep",
+    idea:"Frame one specimen at a time in a black field. Add restrained depth or species labels only when they clarify the scene."
+  },
+  {
+    id:"JiqfafdHn9k", channel:"NASA Video", style:"Space & science visualization",
+    title:"Flight Through the Orion Nebula in Visible and Infrared Light - 360 Video",
+    idea:"Make a journey through layered depth. Compare two visual representations with aligned spatial landmarks so the changes are legible."
+  },
+  {
+    id:"I8W4LyIXINE", channel:"National Geographic", style:"Macro & time-lapse",
+    title:"Time-Lapse: Beautiful Cacti Bloom Before Your Eyes | Short Film Showcase",
+    idea:"Make growth feel like an unfolding graphic. Lock the camera, control the light and let the subject reveal its own geometry."
+  },
+  {
+    id:"mTzHxNMK0bU", channel:"New York Times Opinion", style:"Editorial & title design",
+    title:"Seeing the Invisible | Op-Docs | The New York Times",
+    idea:"Give an invisible concept a visual metaphor, then use repeated imagery and careful narration timing to build meaning."
+  },
+  {
+    id:"7FVO5Xy4-Nw", channel:"Great Big Story", style:"Craft & architecture",
+    title:"Making Mini Worlds in Minute Detail",
+    idea:"Alternate macro production detail with a wider reveal of the incredibly small scene; maintain believable material and scale cues."
+  },
+  {
+    id:"IWfWX8MJ4kE", channel:"BUCK", style:"Cartoon & playful motion",
+    title:"Mailchimp \"Momentum\" (2020)",
+    idea:"Turn abstract workflow steps into a character-led sequence with playful proportions, a tiny action and a surprising payoff."
+  },
+  {
+    id:"f7EDFdA10pg", channel:"GKIDS Films", style:"Stylized animation & worlds",
+    title:"THE BOY AND THE HERON | Official Teaser Trailer",
+    idea:"Hold on atmospheric scenery before revealing movement. Use foreground layers to give a drawn environment depth."
+  },
+  {
+    id:"RZR_b753ZJ0", channel:"TED-Ed", style:"Stop-motion & tactile",
+    title:"Making a TED-Ed Lesson: Bringing a pop-up book to life",
+    idea:"Build a paper world that unfolds from a flat surface, using fold hinges and contact shadows to make the movement believable."
+  },
+  {
+    id:"D8v4T-dj7jI", channel:"National Geographic", style:"Nature documentary",
+    title:"This Man Helps Nat Geo Photographers Get the Shot | National Geographic",
+    idea:"Reveal the human work behind a spectacular image: preparation, waiting, then the payoff. Use practical sounds rather than score alone."
+  },
+  {
+    id:"kAphgHhlteM", channel:"BBC Earth", style:"Ocean & underwater",
+    title:"Blue Planet II Official Trailer 2 | BBC Earth",
+    idea:"Alternate immersive wide scenes and detailed underwater action. Match the direction of current or animal motion between shots."
+  },
+  {
+    id:"0FH9cgRhQ-k", channel:"Kurzgesagt – In a Nutshell", style:"Space & science visualization",
+    title:"The Largest Black Hole in the Universe - Size Comparison",
+    idea:"Compare enormous scales through successive zoom-outs and one stable familiar reference; avoid changing units without a visual bridge."
+  },
+  {
+    id:"EjIbmQsWtqc", channel:"The Slow Mo Guys", style:"Macro & time-lapse",
+    title:"Macro Pupil Constricting in Slow Motion - The Slow Mo Guys",
+    idea:"Use slow motion to isolate one tiny change that is normally invisible; explain it with a before-and-after view, not dense copy."
+  },
+  {
+    id:"EFdAOiNXUKY", channel:"Ordinary Folk", style:"Cartoon & playful motion",
+    title:"Ordinary Folk",
+    idea:"Build a compact metaphor with simple illustrated objects. Use color and scale to guide attention without extra labels."
+  },
+  {
+    id:"PaErPyEnDvk", channel:"Kurzgesagt – In a Nutshell", style:"Ocean & underwater",
+    title:"What's Hiding at the Most Solitary Place on Earth? The Deep Sea",
+    idea:"Build a vertical journey by moving progressively through depth zones, with scale landmarks and increasingly subdued colors."
+  },
+  {
+    id:"bX5lYkXc79Q", channel:"GoogleDoodles", style:"Cartoon & playful motion",
+    title:"360 Google Doodles/Spotlight Stories: Back to the Moon",
+    idea:"Treat the canvas as a stage; move a curious character through successive theatrical worlds with clean scene reveals."
+  },
+  {
     id:'8aG57ISKVnI', channel:'NOWNESS', style:'Cinematic storytelling',
     title:'A portrait of Manila told through its urban lore, spirituality and basketball fandom',
     idea:'Build a portrait of your block around one sound. Carry a bouncing ball across cuts from the court to the street.'
@@ -438,6 +728,16 @@ const videoReferences = [
 ]
 
 const promptTemplates = {
+  "Cartoon & playful motion": "Focus on expressive poses, hand-made linework, elastic timing, and purposeful Foley. Use an original mascot and graphic forms.",
+  "Stylized animation & worlds": "Focus on visual worldbuilding, silhouette readability, material and light, character staging, and a motivated scene transition.",
+  "Stop-motion & tactile": "Focus on pose-to-pose timing, real materials, contact shadows, frame-matched object substitutions and physical sound.",
+  "Nature documentary": "Focus on environmental context, intimate behavior, patient camera holds, natural sound, and a factual story with a clear payoff.",
+  "Ocean & underwater": "Focus on depth landmarks, underwater lighting, restrained identification labels, gradual color changes and visible scale.",
+  "Space & science visualization": "Focus on scientifically accurate scale, orientation, labels, consistent lighting, and legible comparisons between bodies.",
+  "Macro & time-lapse": "Focus on stable framing, real surface texture, deliberate time compression and natural movement rather than digital effects.",
+  "Editorial & title design": "Focus on typographic rhythm, repeatable visual motifs, graphic match cuts, and clear visual payoff.",
+  "Craft & architecture": "Focus on human-scale process, material texture, spatial continuity, restrained diagrams and accurate details.",
+  "Experimental film & rhythm": "Focus on an original visual experiment, precise causal action, rhythmic contrast and motivated cuts.",
   'Websites & scroll': 'Focus on scroll-driven pacing, crisp viewport framing, and responsive hover states.',
   'Mobile app flows': 'Focus on one-thumb reach, native gesture physics, and clear screen-to-screen transitions.',
   'Design systems & typography': 'Focus on consistent tokens, scale hierarchy, kinetic type, and shared motion curves.',
