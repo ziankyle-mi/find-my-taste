@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchup — Pokémon Type Guide</title>
+<link rel="stylesheet" href="style.css"><script defer src="measure.js"></script></head>
+<body>
+<header><strong><i></i>Matchup</strong><small>Pokémon type guide</small><button id="search">⌕ &nbsp; Find Pokémon</button><button id="versus">Compare ↗</button></header>
+<main>
+<div class="ball"></div><div class="stripe"></div>
+<div class="title"><div class="species"></div><h1></h1></div>
+<img id="art" draggable="false" alt="">
+<section class="quick"><small>Weak against</small><div id="weak"></div><button id="show">Full matchup <b>↗</b></button></section>
+<div class="num" aria-hidden="true"></div>
+</main>
+<nav aria-label="Roster"><button id="prev" aria-label="Previous Pokémon">←</button><div id="roster"></div><button id="next" aria-label="Next Pokémon">→</button></nav>
+<footer><span id="position"></span><span>← → &nbsp; Browse the lineup</span><button id="notes">Data &amp; credits</button></footer>
+<dialog id="index"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Lineup</h2>
+<div class="tools"><input type="search" placeholder="Name or number" aria-label="Name or Pokédex number"><select id="filter" aria-label="Type"><option value="">All types</option></select></div><div id="list"></div></dialog>
+<dialog id="sheet"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2></h2><div class="pick"><select aria-label="First Pokémon"></select><select aria-label="Second Pokémon"></select></div>
+<div id="profiles"></div><h3>Base stats</h3><div id="stats"></div>
+<h3>Incoming damage</h3><p>From the attacking type shown, before abilities, items or battle effects.</p><div id="damage"></div><button id="swap"></button></dialog>
+<dialog id="about"><form method="dialog"><button aria-label="Close">×</button></form><h2>Matchup</h2><p>An independent guide to 31 Pokémon. Multipliers combine both defending types using the modern type chart.</p><p>Illustrations © Pokémon / Nintendo / Creatures / GAME FREAK. <a href="https://www.pokemon.com/us/pokedex">Pokédex</a> · <a href="https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv">PokéAPI data</a>.</p></dialog>
+</body></html>

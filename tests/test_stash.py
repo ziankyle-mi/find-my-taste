@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates':55, 'SFX':10, 'Animations':21, 'Components':122})
+                         {'Templates':56, 'SFX':10, 'Animations':21, 'Components':122})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -203,7 +203,7 @@ class LibraryTests(unittest.TestCase):
                 image.verify()
 
         sites = {i['id'] for i in items if i['category'] == 'Templates/Website'}
-        self.assertEqual(len(sites), 41)
+        self.assertEqual(len(sites), 42)
         self.assertTrue({'spiral', 'storybook'} <= sites)
         for single_slug, count in (('spiral', 6), ('storybook', 6)):
             with ZipFile(io.BytesIO(c.get('/api/files/' + single_slug).content)) as site:
@@ -212,6 +212,7 @@ class LibraryTests(unittest.TestCase):
                 self.assertEqual(sum(name.startswith('assets/') for name in names), count)
         self.assertNotIn('still', sites)
         for slug, art in {
+            'measure': [],
             'offcut': ['0', '1', '2'],
             'itadakimasu': ['bowl', 'toppings', 'paper'],
             'habitat': ['all', '0', '1', '2', '3', 'view0', 'view1', 'view2'],
@@ -245,6 +246,8 @@ class LibraryTests(unittest.TestCase):
                 names = set(site.namelist())
                 self.assertTrue({'index.html', 'style.css', slug + '.js'} <= names)
                 self.assertTrue({name + '.webp' for name in art} <= names)
+                if slug == 'measure':
+                    self.assertEqual(sum(n.startswith('assets/') and n.endswith('.webp') for n in names), 31)
                 if slug == 'tattler':
                     self.assertFalse(any(name.startswith('press/') for name in names))
                     self.assertEqual(c.get('/stash/websites/tattler/press/g0.webp').status_code, 200)
