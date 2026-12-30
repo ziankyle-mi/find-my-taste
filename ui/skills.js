@@ -91,26 +91,6 @@ const skills = [
     result: "Frames 0–59, 60–119 and 120–179, with a title cue for each poster."
   },
   {
-    name: "Writing Plans",
-    topic: "Workflow",
-    source: "https://github.com/obra/superpowers/tree/main/skills/writing-plans",
-    tag: "SPEC // TASKS",
-    note: "Break a feature into small coding tasks with checks you can repeat.",
-    when: "You have a clear feature in mind but need a starting point. Open the project and describe what counts as done.",
-    prompt: "Plan an offline bookmark feature for my e-reader. Split it into small tasks, name the files to touch and give each task one test. Leave the code alone.",
-    result: "Save a page number, reopen the book, then verify the reader returns to that page."
-  },
-  {
-    name: "Doc Co-Authoring",
-    topic: "Writing",
-    source: "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
-    tag: "BRIEF // RUBRIC",
-    note: "Draft a proposal with a clear audience and test where readers get lost.",
-    when: "Your team has a project brief and a grading rubric. Attach both and identify the reader.",
-    prompt: "Help me draft a one-page software proposal for our professor. Use my rubric to identify missing decisions. Start with the problem and scope.",
-    result: "An outline tied to the rubric and a concrete reader question such as “Can students use this without Wi-Fi?”"
-  },
-  {
     name: "Impeccable",
     topic: "Design",
     source: "https://github.com/pbakaus/impeccable",
@@ -161,14 +141,14 @@ const skills = [
     result: "A focused patch and a test that one click now triggers one action."
   },
   {
-    name: "Frontend Design",
-    topic: "Design",
-    source: "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
-    tag: "TAILORED UI",
-    note: "Pushes interface builds away from safe AI templates toward tailored layout and type.",
-    when: "You have a brief and want a usable first screen.",
-    prompt: "Build a dark reading list with an oversized book title and a compact chapter index. Use the existing stack.",
-    result: "A working screen with a clear reading order and keyboard controls."
+    name: "Find Skills",
+    topic: "Workflow",
+    source: "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+    tag: "FIND // CLI",
+    note: "Search skills.sh and install vetted agent skills with npx skills.",
+    when: "You want to check whether a battle-tested skill already exists before building from scratch.",
+    prompt: "Find the top vetted skills for React performance or PR review. Show install counts, source repos, and the exact npx skills add command.",
+    result: "Ranked options with install counts, repo links, and ready-to-run install commands."
   },
   {
     name: "Skill Creator",
@@ -191,16 +171,6 @@ const skills = [
     result: "A record of the clicks, the final image path and any mismatch."
   },
   {
-    name: "UI/UX Pro Max",
-    topic: "Design",
-    source: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-    tag: "SYSTEM // UI",
-    note: "Searchable reference of UI styles, palettes, font pairings, and component rules.",
-    when: "You need a consistent visual system across screens.",
-    prompt: "Suggest two low-glare palettes and one type pairing for a dark e-reader. Explain how each treats long passages.",
-    result: "Two palette choices with text, surface and accent roles."
-  },
-  {
     name: "Web Design Guidelines",
     topic: "Design",
     source: "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
@@ -211,56 +181,6 @@ const skills = [
     result: "A list of focus issues tied to specific controls and repeatable checks."
   },
   {
-    name: "Theme Factory",
-    topic: "Design",
-    source: "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
-    tag: "INK // PAPER",
-    note: "Pair colors and fonts for a landing page, slide deck, or document.",
-    when: "A presentation and a website need to look related.",
-    prompt: "Make a print-inspired theme for my portfolio and pitch slides using warm paper, black ink and a red accent.",
-    result: "Color values, text styles and an example title treatment."
-  },
-  {
-    name: "Canvas Design",
-    topic: "Design",
-    source: "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
-    tag: "POSTER // PRINT",
-    note: "Compose posters and print artwork for PNG or PDF export.",
-    when: "You need a print composition from a short brief.",
-    prompt: "Compose a portrait poster for a midnight campus film screening. Use one geometric shape, a date and a venue.",
-    result: "A poster export with clear title, date and venue hierarchy."
-  },
-  {
-    name: "Algorithmic Art",
-    topic: "Design",
-    source: "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
-    tag: "SEED // P5.JS",
-    note: "Build interactive patterns and flow fields with adjustable seeds in p5.js.",
-    when: "You want a wallpaper with controllable variations.",
-    prompt: "Build a seeded p5.js line field with controls for spacing and curvature. Keep a quiet area for the phone clock.",
-    result: "A repeatable wallpaper sketch with two adjustable controls."
-  },
-  {
-    name: "Web Artifacts Builder",
-    topic: "Code",
-    source: "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
-    tag: "ONE // HTML",
-    note: "Bundle a React interface with multiple components into one HTML artifact.",
-    when: "You need a demo a teammate can open offline.",
-    prompt: "Bundle my React study timer into one HTML file. Check it with the network disabled.",
-    result: "One shareable demo and a list of any missing assets."
-  },
-  {
-    name: "Webapp Testing",
-    topic: "Code",
-    source: "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
-    tag: "E2E // ASSERT",
-    note: "Test a local app with Playwright and capture screenshots and console logs.",
-    when: "A release needs a repeatable browser test.",
-    prompt: "Write a Playwright test for search, no results and clearing the query. Capture a screenshot on failure.",
-    result: "A test that checks both the empty state and restored list."
-  },
-  {
     name: "Matt Pocock Skills",
     topic: "Workflow",
     source: "https://github.com/mattpocock/skills",
@@ -269,16 +189,6 @@ const skills = [
     when: "A feature feels fuzzy or a repo has grown messy before you start coding.",
     prompt: "Interview me one question at a time to tighten this feature spec, then split the work into small TDD tasks with clear file boundaries.",
     result: "A short list of locked decisions followed by test-first tasks scoped to the files that actually need edits."
-  },
-  {
-    name: "Andrej Karpathy Skills",
-    topic: "Code",
-    source: "https://github.com/multica-ai/andrej-karpathy-skills",
-    tag: "SLIM // DIFF",
-    note: "Stops agents from over-engineering, guessing silently, or rewriting unrelated code.",
-    when: "You want strict discipline on a coding pass without bloated abstractions.",
-    prompt: "State your assumptions first, propose the smallest fix for the search filter bug, and touch only the lines needed to pass the test.",
-    result: "Explicit assumptions up front, a minimal patch, and a concrete check proving the fix works."
   },
   {
     name: "gstack",
@@ -301,26 +211,6 @@ const skills = [
     result: "Three prioritized fixes tied to actual DOM elements, asset sizes, and a way to verify each gain."
   },
   {
-    name: "Hyperframes",
-    topic: "Motion",
-    source: "https://github.com/heygen-com/hyperframes",
-    tag: "CUT // VIDEO",
-    note: "Open-source AI video editor for cutting footage and building launch promos from prompts.",
-    when: "You have screen captures or clips and want a paced demo or launch edit.",
-    prompt: "Assemble a 12-second product teaser from my three desktop captures. Open on the hero interaction, cut cleanly, and keep captions short.",
-    result: "An editable timeline with timed cuts, zoom cues, and exportable frames."
-  },
-  {
-    name: "Archify",
-    topic: "Design",
-    source: "https://github.com/tt-a1i/archify",
-    tag: "MAP // 10X",
-    note: "Turns an idea, plan, or codebase into an interactive diagram or clean one-page explainer.",
-    when: "You need to map how routes, state, or modules fit together before building or presenting.",
-    prompt: "Map the request flow from PIN unlock through FastAPI session checks to the Vault folder view. Keep it to one readable diagram.",
-    result: "A single clear architecture diagram highlighting auth boundaries, endpoints, and static assets."
-  },
-  {
     name: "Diagram Design",
     topic: "Design",
     source: "https://github.com/cathrynlavery/diagram-design",
@@ -331,24 +221,14 @@ const skills = [
     result: "A crisp, balanced SVG diagram with readable hierarchy at both slide and README widths."
   },
   {
-    name: "Understand Anything",
+    name: "Graphify",
     topic: "Study",
-    source: "https://github.com/KnowifyLab/Understand-Anything",
-    tag: "GRAPH // CODE",
-    note: "Turns an unfamiliar repository into an interactive knowledge graph that explains how parts connect.",
-    when: "You clone a new open-source repo or lab project and want the real mental model fast.",
-    prompt: "Build a dependency map of this repository starting from server.py. Explain the five files that matter most and what breaks if each changes.",
-    result: "An interactive graph and a plain walkthrough of entry points, data flow, and shared state."
-  },
-  {
-    name: "Vercel Agent Browser",
-    topic: "Code",
-    source: "https://github.com/vercel-labs/agent-browser",
-    tag: "CLI // DOM",
-    note: "Headless browser CLI built for AI agents with fast DOM refs, clicks, and screenshots.",
-    when: "An agent needs to inspect a live local page, test clicks, or capture layouts from the shell.",
-    prompt: "Open http://127.0.0.1:3000/stash, switch to Skills, open the first preview modal, and confirm zero console errors and zero overflow.",
-    result: "A clean CLI trace of DOM snapshots, click actions, and verified screenshot output."
+    source: "https://github.com/Graphify-Labs/graphify",
+    tag: "AST // GRAPH",
+    note: "Turn a codebase, docs, and schemas into a queryable local knowledge graph.",
+    when: "You open an unfamiliar repo or want blast-radius checks without burning tokens scanning every file.",
+    prompt: "Build a Graphify knowledge graph of this repo, list the core entry points, and trace what breaks if server.py changes.",
+    result: "A local graph.json, interactive graph.html, and a dependency trace separating extracted code edges from inferred ones."
   },
   {
     name: "Trail of Bits Skills",

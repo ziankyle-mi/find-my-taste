@@ -102,7 +102,7 @@ test('skill previews open modal with setup guide and sample prompt without image
   context.openSkillPreview = (visible, index) => opened.push({visible, index})
   const list = element('div')
   context.renderSkills(list,'skills','',false)
-  assert.equal(list.childElementCount,53)
+  assert.equal(list.childElementCount,41)
   list.children.forEach((row, index)=>{
     const trigger = row.children[0].children[0].children[0]
     assert.equal(trigger.tag,'button')
@@ -110,7 +110,7 @@ test('skill previews open modal with setup guide and sample prompt without image
     trigger.onclick()
     const call = opened.at(-1)
     assert.equal(call.index,index)
-    assert.equal(call.visible.length,53)
+    assert.equal(call.visible.length,41)
     const skill = call.visible[index]
     assert.ok(skill.prompt.length>15)
     assert.ok(skill.when.length>10)
