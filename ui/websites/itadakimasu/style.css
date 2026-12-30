@@ -1,0 +1,71 @@
+@font-face{font-family:Hand;src:url(../../fonts/kalam.woff2)}
+@font-face{font-family:Mono;src:url(../../fonts/ibmplexmono.woff2)}
+@font-face{font-family:Head;src:url(../../fonts/archivoblack.woff2)}
+*{box-sizing:border-box}
+:root{--ink:#27201a;--red:#b52915;--paper:#f8ebc8}
+body{position:relative;margin:0;background:#ac2a19;color:var(--ink);font:16px Hand,cursive}
+body:before,article:before{content:'';position:absolute;inset:0;pointer-events:none;background:url(../../paper.webp) center/570px;mix-blend-mode:multiply;opacity:.55}
+body:before{position:fixed;z-index:3;opacity:.38}
+main{display:flex;align-items:center;justify-content:center;min-height:100svh;gap:4vw;padding:6vh 4vw 7vh;background:repeating-linear-gradient(0deg,transparent 0 9px,#5b160506 10px 11px)}
+.counter{position:relative;width:min(55vw,101vh);padding-left:13%;flex-shrink:0}
+.dish{position:relative;width:100%;aspect-ratio:1;filter:drop-shadow(6px 13px 1px #4b1009) drop-shadow(6px 20px 10px #5207005c)}
+img,.soup,svg{position:absolute;inset:0;width:100%;height:100%}
+.soup{clip-path:circle(37.7%);transition:background .4s}
+.miso .soup{background:#d32406aa;mix-blend-mode:multiply}
+.tonkotsu .soup{background:#fff1cd88;mix-blend-mode:screen}
+.food{position:absolute;aspect-ratio:1;background:url(toppings.webp) 0 0/200% 200%;filter:drop-shadow(2px 5px 1px #4d1e055e);transition:scale .28s cubic-bezier(.25,1.4,.44,1),opacity .22s}
+.egg{width:36%;top:48%;left:19%;transform:rotate(-54deg)}
+.pork{width:38%;top:18%;left:13%;background-position:100% 0;transform:rotate(-24deg)}
+.nori{width:36%;left:45%;top:13%;background-position:0 100%;transform:rotate(25deg)}
+.onion{width:32%;left:48%;top:42%;background-position:100% 100%}
+.off{scale:.5;opacity:0}
+svg{top:-9%;filter:blur(4px);pointer-events:none}
+svg path{stroke-width:2;stroke-dasharray:18 52;animation:steam 4s infinite linear;opacity:.48}
+svg path+path{animation-delay:-2.1s}svg path:last-child{animation-delay:-1s}
+@keyframes steam{to{stroke-dashoffset:-70}}
+.chopsticks{position:absolute;height:94%;width:9%;top:2%;left:6%;transform:rotate(-6deg);filter:drop-shadow(4px 7px 1px #581305aa)}
+.chopsticks:before,.chopsticks:after{content:"";position:absolute;inset:0 52% 0 22%;background:linear-gradient(90deg,#b57a42,#f6cf89 32%,#daa062 80%,#95562b);clip-path:polygon(35% 0,73% 0,100% 100%,0 100%)}
+.chopsticks:after{left:53%;right:21%}
+.chopsticks div{position:absolute;bottom:0;z-index:1;background:var(--paper);height:62%;width:100%;display:flex;justify-content:space-between;align-items:center;writing-mode:vertical-rl;padding:19% 0;color:#202941;font:bold min(1.6vw,3vh) serif;letter-spacing:.15em;border-bottom:7px double}
+.chopsticks b{background:var(--red);color:var(--paper);padding:4px}.chopsticks span{font:11px Mono}
+article{position:relative;transform:rotate(2deg);background:var(--paper);padding:2em 1.85em 1.5em;width:23em;font-size:clamp(15px,min(1.38vw,2.2vh),22px);box-shadow:2px 5px #782012,9px 14px 22px #651304aa}
+article:after{content:'';position:absolute;top:99.9%;left:0;right:0;height:6px;background:linear-gradient(135deg,var(--paper) 4px,transparent 0) 0 0/10px 100%,linear-gradient(225deg,var(--paper) 4px,transparent 0) 0 0/10px 100%}
+.clip{position:absolute;width:25%;height:1.4em;left:37.5%;top:-.6em;background:linear-gradient(#564e43,#e6ded0 20%,#999282 31%,#68635b 60%,#b6ab99 92%,#29251f);border:1px solid;box-shadow:0 5px 4px #3b210647}
+.clip:before{content:'';position:absolute;left:29%;width:34%;top:-79%;height:108%;border:3px solid #48423b;border-radius:10px 10px 0 0;border-bottom:none}
+header,legend,footer{font: .77em Mono,monospace;text-transform:uppercase}
+header,footer,.total,button,label{display:flex;justify-content:space-between;align-items:center}
+h1{font:2.49em/1.23 Head,Arial;letter-spacing:-.083em;margin:.1em 0 .42em;border-block:2px solid}
+fieldset{padding:0 0 .6em;margin:0 0 .74em;border:0;border-bottom:1px dashed;display:grid;grid-template-columns:repeat(3,1fr)}
+legend{margin-bottom:.56em;font-weight:bold;display:flex;justify-content:space-between;width:100%}
+legend span{font-size:.9em}
+label{cursor:pointer;position:relative;font-size:1.1em;justify-content:center;padding:.12em 0}
+label span{position:relative;line-height:1.5}
+input{opacity:0;position:absolute;width:1px}
+input:focus-visible+span{outline:2px solid}
+input:checked+span:before{content:'';position:absolute;inset:-.03em -.45em .01em;border:2px solid var(--red);border-radius:53% 45% 54% 46%;transform:rotate(-7deg);box-shadow:0 1px var(--red);animation:mark .2s}
+@keyframes mark{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+fieldset:last-of-type{grid-template-columns:1fr 1fr;gap:.25em 1.55em}
+fieldset:last-of-type label{justify-content:space-between;padding-left:.35em}small{font:.68em Mono}
+.total{font:1.3em Head,Arial;margin-bottom:.55em}
+button{background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+.send,.edit{font:1em Head,Arial;background:var(--red);color:var(--paper);width:100%;padding:.8em 1em;letter-spacing:-.04em}
+button:hover{filter:brightness(.85)}
+section{text-align:center}section b{font:bold 4em serif;display:inline-block;padding:.1em;border:5px double;border-radius:50%;color:var(--red);transform:rotate(-14deg)}
+section p{white-space:pre-line}
+footer{position:absolute;bottom:2.4vh;left:3vw;right:3vw;color:var(--paper);letter-spacing:.06em}footer button{padding:5px;text-transform:uppercase}
+.serving{animation:serve .95s ease-in-out}
+@keyframes serve{42%{transform:translateY(-120vh) rotate(-12deg)}55%{transform:translateY(-120vh) rotate(12deg)}}
+@media(max-width:820px),(max-height:660px){
+main{flex-direction:column;gap:35px;padding:15px 0 38px}
+.counter{width:min(95vw,59svh);padding-left:12%;position:relative;top:0}
+.chopsticks{left:1%}.chopsticks div{font-size: min(3vw,2vh)}.chopsticks span{font-size:8px}
+article{width:min(90%,23em);transform:rotate(.65deg);font-size:clamp(14px,4vw,19px);padding:1.5em}
+footer{position:relative;inset:auto;padding:0 4vw 12px;font-size:11px}
+}
+@media(max-width:600px){
+.counter{position:sticky;width:100%;height:35svh;z-index:2;display:grid;place-items:center;background:linear-gradient(#ac2a19 93%,transparent);padding:0}
+.dish{width:min(72vw,32svh)}.chopsticks{width:6%;height:82%;top:9%;left:5%}
+main{padding-top:0;gap:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.send{touch-action:none}

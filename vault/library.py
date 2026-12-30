@@ -141,7 +141,7 @@ def export_site(slug, target):
                 out.write(ROOT/'site'/name, name)
         if slug in ('open-channel', 'lantern'):
             out.write(HERE/'sfx/Rain on glass.wav', 'sfx/Rain on glass.wav')
-        if slug in ('corso', 'stride'):
+        if slug in ('corso', 'stride', 'itadakimasu', 'tattler'):
             out.write(ROOT/'ui/paper.webp', 'paper.webp')
 
 

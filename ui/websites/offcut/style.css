@@ -1,0 +1,25 @@
+@font-face{font-family:Mono;src:url(../../fonts/ibmplexmono.woff2)}
+@font-face{font-family:Heavy;src:url(../../fonts/archivoblack.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1e9;height:100svh;min-height:460px;display:grid;grid-template-rows:64px 1fr 60px;font:13px Mono,monospace;text-transform:uppercase;--orange:#ff581d}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 3vw}
+b{font:25px Heavy;letter-spacing:-2px}
+button{font:inherit;text-transform:inherit;background:none;border:0;padding:10px 0;color:inherit;cursor:pointer}
+button:hover{text-decoration:underline}
+main{position:relative;isolation:isolate;overflow:hidden;background:#111;cursor:grab;touch-action:pan-y;user-select:none}
+main:active{cursor:grabbing}
+#rail{position:absolute;inset:0;display:flex;gap:3px;justify-content:center}
+img{position:absolute;height:100%;width:min(48vw,61vh);object-fit:cover;object-position:50% 10%;transition:transform .52s cubic-bezier(.2,.7,.2,1),filter .5s;filter:brightness(.48);pointer-events:none}
+img.focus{filter:none}
+.drag img{transition:none}
+h1{position:absolute;top:47%;left:49%;transform:translate(-50%,-50%);margin:0;font:19.5vw/.85 Heavy,sans-serif;letter-spacing:-.104em;color:white;mix-blend-mode:difference;pointer-events:none}
+sup{font:4vw Arial;vertical-align:top;letter-spacing:0}
+.label{position:absolute;bottom:5%;left:3%;padding:17px;background:var(--orange);color:#141413;width:clamp(242px,22vw,360px);cursor:auto}
+h2{font:clamp(24px,2.5vw,45px)/1 Heavy;letter-spacing:-.07em;text-transform:none;margin:12px 0 5px}
+p{margin:0 0 15px;font-size:12px}
+#save,dialog div button{width:100%;text-align:left;border-top:1px solid;padding-bottom:0}
+footer button{font:35px/1 Arial;width:64px}footer button:hover{background:var(--orange);text-decoration:none}
+dialog{width:min(90%,460px);padding:25px;border:none;background:#f3f1e9}
+dialog::backdrop{background:#0009}dialog div{margin-top:30px}dialog div button{padding:16px 0}
+@media(max-width:700px){header span{display:none}img{width:78vw}.label{padding:12px;bottom:3%}h1{top:39%}body{grid-template-rows:54px 1fr 54px}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}

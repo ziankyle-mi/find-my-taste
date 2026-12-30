@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Itadakimasu! — Seat 06</title><link rel="stylesheet" href="style.css"><script src="itadakimasu.js" defer></script></head>
+<body><main>
+<div class="counter">
+<div class="chopsticks" aria-hidden="true"><div><b>麺</b>いただきます<span>RAMEN</span></div></div>
+<div class="dish"><img src="bowl.webp" alt="Illustrated bowl of ramen">
+<div class="soup"></div>
+<div class="food nori"></div><div class="food pork"></div><div class="food onion"></div><div class="food egg"></div>
+<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fffbe2" stroke-linecap="round"><path d="M33 55q-9-9 0-19t0-20"/><path d="M50 42q10-10 0-20t0-21"/><path d="M68 57q-9-9 0-20t0-21"/></g></svg>
+</div>
+</div>
+<article>
+<div class="clip" aria-hidden="true"></div>
+<header><span>らーめん</span><span>食券 &nbsp; / &nbsp; SEAT 06</span></header>
+<h1>Itadakimasu!</h1>
+<form>
+<fieldset><legend>Broth <span>スープ</span></legend>
+<label><input type="radio" name="broth" value="shoyu" checked><span>Shoyu</span></label>
+<label><input type="radio" name="broth" value="tonkotsu"><span>Tonkotsu</span></label>
+<label><input type="radio" name="broth" value="miso"><span>Spicy miso</span></label></fieldset>
+<fieldset><legend>Noodles <span>麺の硬さ</span></legend>
+<label><input type="radio" name="noodles" value="soft"><span>Soft</span></label>
+<label><input type="radio" name="noodles" value="regular" checked><span>Regular</span></label>
+<label><input type="radio" name="noodles" value="firm"><span>Firm</span></label></fieldset>
+<fieldset><legend>Extras <span>トッピング</span></legend>
+<label><input type="checkbox" name="egg" value="120" checked><span>Tamago</span><small>¥120</small></label>
+<label><input type="checkbox" name="pork" value="200" checked><span>Chashu</span><small>¥200</small></label>
+<label><input type="checkbox" name="nori" value="80" checked><span>Nori</span><small>¥80</small></label>
+<label><input type="checkbox" name="onion" value="50" checked><span>Scallions</span><small>¥50</small></label>
+</fieldset>
+<div class="total">Total <output></output></div>
+<button class="send">Send to kitchen <span>↑</span></button>
+</form>
+<section hidden><b>済</b><h2>Enjoy your bowl!</h2><p></p><button class="edit">Edit order ↺</button></section>
+</article>
+</main>
+<footer><span>六番 &nbsp; / &nbsp; COUNTER SERVICE</span><button id="sound" aria-pressed="false">Sound off</button></footer>
+</body></html>
