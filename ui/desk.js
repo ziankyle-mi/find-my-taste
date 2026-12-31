@@ -1179,7 +1179,6 @@ function render() {
     bucket.count.textContent = String(bucket.n)
     list.append(bucket.section)
   }
-  if(!collection && !filter && term) art.results(list,term)
   if(showSkills) renderSkills(list,term,collection==='Skills' ? filter : '',inSuiteFolder)
   const showPalettes = collection==='Palettes' || (!collection && (!filter || filter==='Palettes'))
   if(showPalettes) renderPalettes(list,term,collection==='Palettes' ? filter : '')
@@ -1192,15 +1191,6 @@ function render() {
 
 function browse(key,subtype='',inSuite=false) {
   if (!get('desk').hidden) deskScroll = window.scrollY
-  if(key==='Art Direction'){
-    stopPreview()
-    get('library').hidden = get('desk').hidden = true
-    get('files').replaceChildren()
-    collection=filter=''
-    art.enter()
-    return
-  }
-  art.leave()
   const source = document.querySelector('.folder[data-folder="'+key+'"]')
   get('library').style.setProperty('--tone', source ? getComputedStyle(source).getPropertyValue('--tone') : '#fff0df')
   get('desk').hidden = true
@@ -1244,7 +1234,6 @@ function home() {
   stopPreview()
   if (!get('desk').hidden) return
   changeView(()=>{
-    art.leave()
     get('desk').hidden = false
     get('library').hidden = true
     get('files').replaceChildren()
@@ -1270,7 +1259,7 @@ for(const folder of document.querySelectorAll('.folder')){
 }
 get('back').onclick = () => skillFolder ? browse('Skills') : home()
 get('home').onclick = () => {deskScroll=0;markFolder(get('home'));home()}
-get('search').onclick = () => {if(art.active())return art.search();markFolder(get('search')); browse('')}
+get('search').onclick = () => {markFolder(get('search')); browse('')}
 query.oninput = render
 get('first-file').onclick = () => get('add').click()
 const fields = get('details')
@@ -1358,7 +1347,7 @@ get('lock').onclick = async () => {
   catch {browse('');statusLine.textContent='Could not lock. Try again.'}
 }
 document.addEventListener('keydown',e=>{
-  if(art.active() || drawer.open || lightbox.open || e.ctrlKey || e.altKey || e.metaKey)return
+  if(drawer.open || lightbox.open || e.ctrlKey || e.altKey || e.metaKey)return
   if(e.key==='Escape' && !get('library').hidden)home()
   if(e.key==='/' && !e.target.matches('input,textarea')){e.preventDefault(); get('search').click()}
 })
@@ -1367,7 +1356,6 @@ const vaultViews = {
   '#videos':['Templates','Video'], '#websites':['Templates','Website']
 }
 function openLinkedFolder(){
-  if(art.route())return true
   const view = vaultViews[location.hash]
   if(!view)return false
   markFolder(document.querySelector('.folder[data-folder="'+view[0]+'"]'))
@@ -1393,5 +1381,5 @@ window.onpageshow = async () => {
   }
   catch {loading=false;browse('');statusLine.textContent='Could not load files. Refresh to try again.'}
 }
-window.onpagehide = () => {window.vaultBgm?.stop();art.clear();stopPreview();loading=true;items=[];get('files').replaceChildren();query.value=''}
+window.onpagehide = () => {window.vaultBgm?.stop();stopPreview();loading=true;items=[];get('files').replaceChildren();query.value=''}
 drawWave()

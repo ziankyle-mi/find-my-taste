@@ -305,7 +305,7 @@ document.querySelector('.brand').onclick = () => {
   access.showModal()
   pin.focus()
 }
-const vaultLinks = ['#art-direction','#skills','#palettes','#typography','#sound-fx','#posters','#videos','#websites']
+const vaultLinks = ['#skills','#palettes','#typography','#sound-fx','#posters','#videos','#websites']
 function openVaultLink(){
   if(!vaultLinks.includes(location.hash))return
   if(!access.open) document.querySelector('.brand').click()
