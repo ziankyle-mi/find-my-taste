@@ -604,3 +604,7 @@ form label{min-width:0}
 }
 #files .poster-reference{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
 #files .poster-reference a{margin-top:6px}
+
+.folder[data-folder=Shaders]{--outer:0vw;--tone:#ff932e}
+.folder .rings{width:18vw;height:76%;top:24%;right:15%;stroke-width:2}
+@media(max-aspect-ratio:1/1){.folder .rings{right:12%;width:21vw}}

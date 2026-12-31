@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shader Lab · Aftertaste</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/gallery.css">
+<link rel="stylesheet" href="lab.css">
+<script defer src="effects.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><a href="/stash">← Folders</a><h1>Shader Lab</h1><span>Aftertaste</span></header>
+<div class="workbench">
+  <aside aria-label="Effects"></aside>
+  <section aria-label="Shader preview">
+    <div id="screen">
+      <canvas aria-label="Interactive shader. Move your pointer or drag to change the effect."></canvas>
+      <p id="error" role="alert" hidden></p>
+      <div class="transport"><button id="play">Pause</button><button id="expand">Fullscreen</button></div>
+    </div>
+    <div id="knobs"></div>
+    <footer>
+      <button id="reset">Reset</button>
+      <button id="copy">Copy GLSL</button>
+      <button id="save">Download HTML ↓</button>
+    </footer>
+    <textarea aria-label="Shader source" readonly hidden></textarea>
+  </section>
+</div>
+</body></html>

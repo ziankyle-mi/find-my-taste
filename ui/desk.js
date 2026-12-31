@@ -1251,7 +1251,7 @@ function markFolder(button){
   returnButton = button
   button.classList.add('selected')
 }
-for(const folder of document.querySelectorAll('.folder')){
+for(const folder of document.querySelectorAll('button.folder')){
   folder.onclick = () => {
     markFolder(folder)
     changeView(()=>browse(folder.dataset.folder))
