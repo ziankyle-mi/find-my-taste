@@ -5,42 +5,52 @@ const effects = [
   float r=length(q), a=atan(q.y,q.x);
   float pulse=sin(3.*a+2.*t)+.5*sin(7.*a-t);
   float edge=1.+.038*pulse+.14*k*sin(5.*a+t);
-  float count=48.+110.*d;
+  float count=min(36.+90.*d,res.y/7.5);
   vec2 cell=floor(q*count);
   float seed=hash(cell);
   float burst=k*(.28+.2*sin(t*1.7+a*4.));
   float z=(r-edge)+burst*(seed-.34);
+  float ring=exp(-abs(r-.74*edge-.055*sin(4.*a+t))*19.);
+  float flare=exp(-abs(r-1.09*edge)*22.)*smoothstep(.65,.92,seed);
   float shell=exp(-abs(z)*11.);
   float wave=.5+.5*sin(30.*r+5.*sin(a*3.-t)+3.*t);
-  float light=.15+.34*wave+.65*shell+.16*cos(a*2.+t);
-  float mask=step(seed,.15+shell+(.42+.28*wave)*step(z,0.));
+  float light=.08+.23*wave+.78*shell+.31*ring+.55*flare+.12*cos(a*2.+t);
+  float mask=smoothstep(seed-.08,seed+.08,.09+shell+flare+(.34+.26*wave)*(1.-smoothstep(-.04,.03,z)));
   vec2 offset=fract(q*count)-.5;
   float size=.23+.17*hash(cell+9.);
-  float dotMask=1.-smoothstep(size,size+.07,max(abs(offset.x),abs(offset.y)));
+  float aa=min(.19,1.45*count/res.y);
+  float dotMask=1.-smoothstep(size-aa,size+aa,max(abs(offset.x),abs(offset.y)));
   col=mix(ink,vec3(1.),shell*.9)*dotMask*mask*light*(1.-smoothstep(.0,.14,z));
   `],
   ['Dither','#d7debc','Contrast','Pixel size',`
   vec2 grid=floor(gl_FragCoord.xy/(2.+7.*d));
   vec2 q=(grid*(2.+7.*d)-.5*res)/res.y-(mouse-.5)*.35;
-  float v=.77-q.y*.6;
+  float v=.73-q.y*.75;
   for(int i=0;i<5;i++){
     float f=float(i), x=q.x*4.+t*.12*(f+1.);
     float y=.17-.12*f+.05*sin(x+f*8.)+.04*sin(x*2.5+f)+.02*sin(5.*x);
-    if(q.y<y)v=.58-.125*f;
+    y+=.095*(fieldNoise(vec2(x*2.,f*7.))-.5)+.034*(fieldNoise(vec2(x*6.,f*5.))-.5);
+    if(q.y<y)v=.57-.126*f+.05*(y-q.y);
   }
-  if(length(q-vec2(.19,.24))<.11)v=1.;
+  if(length(q-vec2(.19,.24))<.105 && q.y>.18)v=1.;
   vec2 b=mod(grid,2.), c=mod(floor(grid*.5),2.);
   float threshold=(4.*(2.*abs(b.x-b.y)+b.y)+2.*abs(c.x-c.y)+c.y+.5)/16.;
   col=ink*step(threshold,(v-.5)*(.6+1.4*k)+.5);
   `],
   ['Liquid Glass','#85cbff','Refraction','Ridges',`
-  vec2 q=p*2.7;
+  vec2 q=p*2.74;
   float r=length(q), h=sqrt(max(0.,1.-r*r));
-  float ripple=.045*sin(q.y*(10.+36.*d)+t*2.+sin(5.*q.x));
-  vec2 uv=q*(1.-h*k)+h*ripple*3.;
-  float stripe=sin(uv.x*8.+uv.y*3.+t+sin(uv.y*4.+t));
-  col=mix(vec3(.026,.055,.085),ink,smoothstep(-.3,.6,stripe)*.75);
-  col+=pow(1.-h,4.)*step(r,1.)*.8+pow(max(0.,dot(vec3(q,h),normalize(vec3(-.6,.7,.4)))),30.)*step(r,1.);
+  float mask=1.-smoothstep(1.-fwidth(r),1.+fwidth(r),r);
+  vec3 n=vec3(q,h);
+  float grooves=sin((q.x+.24*q.y)*(12.+36.*d)+t*.38);
+  vec2 uv=q*(1.-k*h*1.35)+vec2(.065*grooves,.04)*k*h;
+  vec3 samplePos=uv.x+.44*uv.y+.32*sin(uv.y*3.-t*.38)+vec3(-1.,0.,1.)*.055*k*(1.-h)*mask;
+  vec3 bars=.5+.5*cos(samplePos*5.4+t*.46);
+  vec3 through=mix(.07+.26*bars,.08+.82*bars,mask);
+  float rim=pow(1.-h,3.)*mask;
+  float softbox=pow(max(0.,dot(n,normalize(vec3(-.55,.68,.52)))),42.)*mask;
+  float glint=exp(-abs(r-.986)*145.)*(.52+.48*cos(atan(q.y,q.x)*3.+.5));
+  col=ink*through*(.78+.22*h)+vec3(.76,.9,1.)*(rim*.47+glint+.7*softbox);
   `],
   ['ASCII Field','#a9ffca','Warp','Type size',`
   vec2 size=vec2(6.,9.)*(1.+2.*d);
@@ -48,7 +58,7 @@ const effects = [
   float v=sin(9.*q.x+t+4.*k*sin(8.*q.y+t))+cos(12.*q.y-t)+sin(length(q)*23.-t);
   vec2 s=floor(fract(gl_FragCoord.xy/size)*vec2(6.,9.));
   float bits=v< -1.5?0.:v<-.8?4.:v<-.3?448.:v<.2?14724.:v<.8?21845.:v<1.5?31727.:32767.;
-  float bit=floor(s.x*.66)+3.*floor(s.y*.66);
+  float bit=floor(s.x*.6)+3.*floor(s.y*.7);
   col=ink*mod(floor(bits/exp2(bit)),2.)*step(s.x,4.)*step(s.y,6.)*(.65+.12*v);
   `],
   ['Contour','#f4f0dd','Relief','Lines',`
@@ -59,7 +69,10 @@ const effects = [
     h+=sin(q.x+t*.3)*cos(q.y-t*.2)/(1.+float(i)*2.);
   }
   float v=h*(4.+12.*d);
-  col=ink*(1.-smoothstep(.015,.03+fwidth(v),abs(fract(v)-.5)))*(.7+.25*cos(h*3.));
+  float w=max(.001,fwidth(v));
+  float line=1.-smoothstep(.16,1.15,abs(fract(v)-.5)/w);
+  float indexLine=1.-smoothstep(.42,1.48,abs(fract((v+2.)/5.)-.5)*5./w);
+  col=ink*max(line*.56*(1.-smoothstep(.24,.65,w)),indexLine)*(.76+.22*cos(h*3.));
   `],
   ['Phosphor','#7cff9d','Curvature','Scanlines',`
   vec2 q=p*2.; q*=1.+k*.35*dot(q,q);
@@ -70,86 +83,115 @@ const effects = [
   col*=1.-smoothstep(.75,1.6,length(q*vec2(.55,1.)));
   `],
   ['Film Grain','#ffc797','Grain','Stock size',`
-  vec2 q=p+vec2(.32,.12);
-  float exposure=exp(-2.5*length(q))+.28*exp(-12.*abs(p.x-.43+.07*sin(t)));
-  float dust=hash(floor(gl_FragCoord.xy/(1.+3.*d))+floor(t*24.));
-  col=ink*exposure+vec3((dust-.45)*k*.47)+ink*.25*step(.998,dust);
+  vec2 uv=gl_FragCoord.xy/(.8+1.65*d);
+  float frame=floor(t*18.);
+  float grain=hash(floor(uv)+frame*17.)+hash(floor(uv*.72)-frame*4.)-1.;
+  float x=p.x+.26+.065*sin(t*.23)+.14*p.y;
+  float light=exp(-abs(x)*4.2)*(.68+.22*sin(p.y*5.+t*.3));
+  float leak=.42*exp(-abs(x-.44)*12.)*smoothstep(-.22,.4,p.y);
+  float exposure=(.08+light+leak)*exp(-dot(p,p)*1.6);
+  col=ink*exposure+vec3(grain*k*.28*sqrt(exposure));
+  col+=ink*step(.9996,hash(floor(uv*.5)+frame))*.3;
   `],
   ['Interference','#ff4733','Separation','Frequency',`
   vec2 delta=vec2(cos(t*.65),sin(t*.65))*(.05+.24*k);
   float f=130.+d*290.;
-  col=ink*smoothstep(-.15,.15,sin(length(p+delta)*f))*smoothstep(-.15,.15,sin(length(p-delta)*f));
+  float a=length(p+delta)*f,b=length(p-delta)*f;
+  float w=max(.07,f/res.y*.7);
+  float grid=smoothstep(-w,w,sin(a))*smoothstep(-w,w,sin(b));
+  col=ink*grid*(.42+.58*exp(-dot(p,p)*3.));
   `],
   ['Halftone','#ffacb7','Ink','Dot size',`
-  vec2 uv=mat2(.8,.6,-.6,.8)*p*res.y/(5.+17.*d);
-  float v=.5+.24*sin(p.x*9.+t+sin(p.y*12.))+.24*cos(p.y*9.-t);
-  col=ink*(1.-smoothstep(.0,.045,length(fract(uv)-.5)-v*(.28+.64*k)));
+  vec2 uv=mat2(.866,.5,-.5,.866)*p*res.y/(5.+16.*d);
+  vec2 center=mat2(.866,-.5,.5,.866)*(floor(uv)+.5)*(5.+16.*d)/res.y;
+  float a=atan(center.y,center.x);
+  float field=length(center)*13.-t*.72+1.1*sin(3.*a+t*.23);
+  float density=.5+.5*cos(field+.8*sin(center.y*8.));
+  float r=(.07+.45*density)*(.52+.85*k);
+  float dist=length(fract(uv)-.5);
+  float aa=.65/(5.+16.*d);
+  col=ink*(1.-smoothstep(r-aa,r+aa,dist));
   `],
   ['Magnetic Field','#79d1ff','Orbit','Field lines',`
   vec2 pole=vec2(cos(t*.4),sin(t*.4))*(.1+.3*k);
   vec2 a=p-pole,b=p+pole;
   float f=(atan(a.y,a.x)-atan(b.y,b.x))*floor(12.+45.*d);
-  col=ink*pow(.5+.5*cos(f),8.)*(.55+.45*cos(length(a)*28.-t*4.));
+  float span=fwidth(f);
+  float beam=pow(max(0.,.5+.5*cos(f)),6.);
+  col=ink*mix(beam,.19,smoothstep(.6,3.14,span))*(.64+.36*cos(length(a)*22.-t*2.));
   col+=ink*.006/max(.004,min(length(a),length(b)));
   `],
   ['Silk','#b6a3ff','Twist','Folds',`
-  vec2 q=p*3.;
-  for(int i=1;i<=5;i++){
-    float f=float(i);
-    q+=k*.85*sin(q.yx*f+t*.45+f)/f;
-  }
-  float v=q.y*(6.+16.*d)+t;
-  col=ink*(.06+.7*pow(.5+.5*cos(v),3.))+.32*pow(.5+.5*cos(v+.45),16.);
+  vec2 uv=mat2(.91,-.415,.415,.91)*p;
+  float x=uv.x,y=uv.y;
+  float u=y+.14*sin(3.6*x+t*.34)+k*.19*sin(5.*x+3.*y-t*.26);
+  float phase=u*(14.+25.*d)+1.2*sin(4.*y+t*.2)+.65*sin(9.*x+u*5.);
+  float slope=sin(phase)+.34*sin(2.*phase+.6);
+  float shine=exp(-4.8*slope*slope);
+  float silk=.5+.5*cos(phase);
+  float pool=.45+.55*smoothstep(-.55,.55,sin(4.2*x-2.*y+t*.29));
+  float thread=.97+.03*sin(uv.y*res.y*2.+phase);
+  col=(ink*(.035+.58*silk*silk)+mix(ink,vec3(1.),.46)*shine*silk*.64)*pool*thread;
   `],
   ['Ripple Tank','#51dfce','Amplitude','Wavelength',`
-  float h=0.;
+  vec2 slope=vec2(0.);
   for(int i=0;i<3;i++){
-    float f=float(i)*2.094+t*.17;
-    float r=length(p-.28*vec2(cos(f),sin(f)));
-    h+=sin(r*(90.-72.*d)-t*3.)/(1.+4.*r);
+    float a=float(i)*2.094+t*.12;
+    vec2 q=p-.31*vec2(cos(a),sin(a));
+    float r=max(length(q),.001);
+    slope+=q/r*cos(r*(84.-60.*d)-t*2.7)*exp(-r*2.4);
   }
-  col=ink*(.07+pow(.5+.5*sin(h*(.5+2.*k)),5.))+.18*h;
+  vec3 normal=normalize(vec3(slope*(.16+.83*k),1.));
+  vec3 view=reflect(vec3(0.,0.,-1.),normal);
+  float reflection=.5+.5*tanh(3.*(view.y+.27*view.x-.13));
+  float highlight=pow(max(dot(view,normalize(vec3(-.42,.61,.67))),0.),22.);
+  col=ink*(.055+.54*reflection+.12*abs(view.x))+mix(ink,vec3(1.),.65)*highlight;
   `],
   ['Mesh Gradient','#ff8e6e','Drift','Softness',`
-  float sp=.4+1.1*k, s=.32+.42*d;
-  vec2 c0=vec2(.44*sin(t*.31*sp),.26*cos(t*.27*sp));
-  vec2 c1=vec2(-.42*cos(t*.23*sp),.29*sin(t*.37*sp));
-  vec2 c2=vec2(.38*sin(t*.19*sp+2.1),-.28*cos(t*.29*sp+1.2));
-  vec2 c3=(mouse-.5)*.9;
-  float w0=exp(-dot(p-c0,p-c0)/(s*s));
-  float w1=exp(-dot(p-c1,p-c1)/(s*s*1.25));
-  float w2=exp(-dot(p-c2,p-c2)/(s*s*1.1));
-  float w3=exp(-dot(p-c3,p-c3)/(s*s*.85));
-  float total=.42+w0+w1+w2+w3;
-  vec3 tint2=vec3(ink.b,ink.r,ink.g)*.8+vec3(.04,.08,.18);
-  vec3 tint3=vec3(ink.g,ink.b,ink.r)*.6+vec3(.08,.04,.16);
-  vec3 base=vec3(.03,.035,.06);
-  col=(base*.42+ink*w0+tint2*w1+tint3*w2+mix(ink,vec3(1.),.28)*w3)/total;
-  col*=1.-smoothstep(.45,1.45,length(p*vec2(.65,1.)));
-  col+=(hash(gl_FragCoord.xy+fract(t)*100.)-.5)*.018;
+  vec2 uv=p;
+  float phase=t*(.09+k*.3);
+  uv+=.18*vec2(sin(uv.y*4.+phase),cos(uv.x*3.-phase));
+  float seam=uv.y-.38*uv.x+.16*sin(4.*uv.x+phase);
+  float width=.035+.31*d;
+  float fold=smoothstep(-width,width,seam);
+  float pool=exp(-dot(uv-vec2(.32,.12),uv-vec2(.32,.12))*3.6);
+  vec3 shade=mix(ink*.09,ink*.98,pool);
+  vec3 dusk=mix(vec3(.055,.049,.13),ink*.51,.5+.5*sin(uv.x*4.-phase));
+  col=mix(shade,dusk,fold)+mix(ink,vec3(1.),.32)*.38*exp(-abs(seam)/(width*.7))*(.55+.45*cos(uv.x*4.));
+  col+=(hash(gl_FragCoord.xy)-.5)*.022;
   `],
   ['Aurora','#64f5b8','Flow','Bands',`
-  float bands=2.+4.*d;
-  vec2 q=p*vec2(1.25,1.0);
-  float wave=sin(q.x*2.6+t*.42+k*1.6*sin(q.y*1.6-t*.22));
-  float curtain=sin(q.y*bands*1.45+wave*(1.1+k*1.5)-t*.18);
-  float glow=pow(max(0.,curtain*.5+.5),2.4)*exp(-abs(q.y)*1.25);
-  float ray=.65+.35*sin(q.x*18.+sin(t*.3+q.y*3.)*2.5);
-  vec3 far=vec3(ink.g*.45,ink.b,ink.r*.75+.22);
-  col=mix(far,ink,smoothstep(-.45,.55,q.x))*glow*ray*.95;
-  col+=ink*exp(-abs(q.y-.14-wave*.1)*9.)*.28;
+  vec2 uv=p+vec2(0.,.16);
+  col=ink*.025*exp(-abs(uv.y)*4.);
+  for(int i=0;i<4;i++){
+    float f=float(i), x=uv.x+f*.42+uv.y*.17;
+    float w=.11*sin(4.*x+t*.26+f)+.048*sin(8.*x-t*.39+f);
+    float y=uv.y-w*(.45+k)-f*.054;
+    float fold=.5+.5*sin(x*(18.+27.*d)+4.*sin(x*5.+f+t*.42)+t*.65);
+    float veil=smoothstep(-.025,.04,y)*exp(-max(0.,y)*(5.+f));
+    float ray=.52+.35*fold+.13*sin(140.*x+f+fold*4.);
+    vec3 hue=mix(ink,vec3(.36,.39,.88),smoothstep(.0,.31,y)*.8);
+    col+=hue*ray*(veil*.46+.13*exp(-abs(y)*53.))/(1.+f*.26);
+  }
+  vec2 star=gl_FragCoord.xy/34.;
+  float id=hash(floor(star));
+  col+=vec3(.58,.71,.83)*step(.76,id)*exp(-length(fract(star)-vec2(id,hash(floor(star)+6.)))*57.)*smoothstep(.08,.5,uv.y);
   `],
   ['Caustics','#7be0ff','Warp','Scale',`
-  vec2 q=p*(3.+6.*d);
-  float c=0.;
-  for(int i=0;i<3;i++){
-    float fi=float(i);
-    vec2 g=q*(1.+fi*.35)+vec2(t*.18*(fi+1.),-t*.13*(fi+1.));
-    vec2 v=sin(g+k*1.8*cos(g.yx*1.3+t*.45+fi));
-    c+=1./max(.18,abs(v.x+v.y)*1.3+.2);
+  vec2 uv=p*(3.+5.*d);
+  uv+=k*.52*vec2(sin(uv.y*2.+t*.47),cos(uv.x*1.7-t*.38));
+  vec2 cell=floor(uv), local=fract(uv);
+  float first=9.,second=9.;
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+    vec2 offset=vec2(float(x),float(y));
+    float seed=hash(cell+offset)*6.283;
+    vec2 pos=offset+.5+.38*sin(vec2(seed,seed*3.)+t*.41);
+    float dist=dot(pos-local,pos-local);
+    second=min(second,max(first,dist));first=min(first,dist);
   }
-  float l=pow(clamp(c*.14,0.,1.),3.2);
-  col=mix(ink*.18,mix(ink,vec3(1.),.55),l)*l*1.45;
+  float edge=sqrt(second)-sqrt(first);
+  float light=.42+.58*fieldNoise(uv*.56+t*.09);
+  col=ink*(.07+.18*light+.42*exp(-edge*10.)*light)+mix(ink,vec3(1.),.6)*exp(-edge*38.)*.7*light;
   `],
   ['Dot Grid','#f2efe6','Pull','Spacing',`
   float stepPx=12.+26.*d;
@@ -165,12 +207,13 @@ const effects = [
   col=ink*dotMask*(.28+.72*exp(-cd*cd*1.9));
   `],
   ['Paper Grain','#c9c3b4','Grain','Scale',`
-  vec2 uv=floor(gl_FragCoord.xy/(1.+2.*d));
-  float fine=hash(uv+floor(t*12.)*13.7)-.5;
-  float fiber=hash(vec2(uv.x*.18,uv.y*1.4))-0.5;
-  float warm=sin(p.x*1.6+t*.08)*.015;
-  float amt=(.03+.13*k);
-  col=clamp(bg+(fine*.8+fiber*.28)*amt+warm*k,0.,1.);
+  vec2 uv=gl_FragCoord.xy/(.7+2.*d);
+  float pulp=fieldNoise(uv*.14)*.45+fieldNoise(uv*.035)*.55;
+  float tooth=hash(floor(uv))-.5;
+  float grain=fieldNoise(uv*vec2(.14,1.3))-.5;
+  float fiber=smoothstep(.78,.96,fieldNoise(mat2(.94,.34,-.34,.94)*uv*vec2(.05,.88)));
+  float a=.055+.052*pulp+k*(.12*tooth+.11*grain+.17*fiber+.065*(pulp-.5));
+  col=mix(bg,ink,clamp(a,0.,1.));
   `,1],
   ['Blueprint Grid','#c8d0d8','Glow','Grid size',`
   float cell=24.+56.*d;
@@ -195,13 +238,16 @@ const effects = [
   col=clamp(mix(bg,ink,a)+grain,0.,1.);
   `,1],
   ['Glass Sheen','#d8e2ec','Intensity','Width',`
-  float ang=p.x*.78+p.y*.62;
-  float sweep=fract(t*.12)-.5;
-  float band=exp(-pow((ang-sweep*2.4)/(.14+.38*d),2.));
-  float band2=exp(-pow((ang-sweep*2.4-.28)/(.04+.08*d),2.))*.45;
-  float edge=smoothstep(.0,.35,1.-abs(p.y*1.2));
-  float a=clamp((band*.32+band2*.22)*(.3+1.1*k)*edge,0.,1.);
-  col=mix(bg,ink,a);
+  vec2 uv=(gl_FragCoord.xy-.5*res)/res.y;
+  float angle=uv.x*.78+uv.y*.62+.09*uv.y*uv.y;
+  float reach=.5*res.x/res.y+.8;
+  float x=angle-reach*sin(t*.43)+(mouse.x-.5)*.38;
+  float width=.055+.29*d;
+  float broad=exp(-x*x/(width*width));
+  float seam=exp(-abs(x-width*.9)*95.);
+  float echo=exp(-abs(x+width*1.6)*23.);
+  float lum=(.12*broad+.23*seam+.065*echo)*(.18+1.5*k);
+  col=mix(bg,ink,lum);
   `,1],
   ['Topo Lines','#b9b2a2','Relief','Density',`
   vec2 q=p*(2.1+2.6*d);
@@ -233,11 +279,17 @@ float hash(vec2 q){
   a+=dot(a,a.yzx+33.33);
   return fract((a.x+a.y)*a.z);
 }
+float fieldNoise(vec2 p){
+  vec2 i=floor(p), f=fract(p);
+  f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);
+}
 void main(){
   vec2 p=(gl_FragCoord.xy-.5*res)/res.y-(mouse-.5)*.35;
   float t=time,k=strength,d=detail;
   vec3 col=vec3(0.);
-  ${body}
-  ${direct?'color=vec4(col,1.);':'float m=clamp(max(abs(col.r),max(abs(col.g),abs(col.b))),0.,1.);\n  color=vec4(bg*(1.-m)+col,1.);'}
+  ${direct?'':'vec3 pigment=ink;\n  vec3 dye=max(ink.r,max(ink.g,ink.b))<.001?vec3(1.):ink/max(ink.r,max(ink.g,ink.b));'}
+  ${direct?body:body.replace(/\bink\b/g,'dye')}
+  ${direct?'color=vec4(col,1.);':'float m=clamp(max(col.r,max(col.g,col.b)),0.,1.);\n  vec3 painted=mix(bg,pigment,m);\n  vec3 lit=bg*(1.-m)+max(col,vec3(0.))*max(pigment.r,max(pigment.g,pigment.b));\n  color=vec4(mix(lit,painted,smoothstep(.25,.7,dot(bg,vec3(.2126,.7152,.0722)))),1.);'}
 }`
 }

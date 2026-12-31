@@ -26,21 +26,26 @@ function renderer(canvas,source,params){
   }
   gl.useProgram(program)
   const loc=name=>gl.getUniformLocation(program,name)
-  const rgb=hex=>{const n=parseInt(hex.slice(1),16);return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}
+  function setColor(location,hex){
+    const n=parseInt(hex.slice(1),16)
+    gl.uniform3f(location,(n>>16&255)/255,(n>>8&255)/255,(n&255)/255)
+  }
   const res=loc('res'),mouse=loc('mouse'),time=loc('time'),strength=loc('strength'),detail=loc('detail'),ink=loc('ink'),bg=loc('bg')
-  let frame,last=0
+  let frame,last=0,targetX=params.x,targetY=params.y
   function draw(now){
     cancelAnimationFrame(frame)
     if(now && last && !params.paused) params.time+=Math.min(.05,(now-last)/1000)*params.speed
+    const ease=now && last ? 1-Math.exp(-Math.max(0,now-last)/85) : 1
+    params.x+=(targetX-params.x)*ease
+    params.y+=(targetY-params.y)*ease
     last=now||0
     gl.uniform2f(res,gl.drawingBufferWidth,gl.drawingBufferHeight)
     gl.uniform2f(mouse,params.x,params.y)
     gl.uniform1f(time,params.time)
     gl.uniform1f(strength,params.strength)
     gl.uniform1f(detail,params.detail)
-    const i=rgb(params.ink||'#ffffff'),b=rgb(params.bg||'#030304')
-    gl.uniform3f(ink,i[0],i[1],i[2])
-    gl.uniform3f(bg,b[0],b[1],b[2])
+    setColor(ink,params.ink)
+    setColor(bg,params.bg)
     gl.drawArrays(gl.TRIANGLES,0,3)
     if(!params.paused && params.speed>0 && !document.hidden)frame=requestAnimationFrame(draw)
   }
@@ -55,8 +60,8 @@ function renderer(canvas,source,params){
   observer.observe(canvas)
   canvas.onpointermove=e=>{
     const box=canvas.getBoundingClientRect()
-    params.x=(e.clientX-box.left)/box.width
-    params.y=1-(e.clientY-box.top)/box.height
+    targetX=(e.clientX-box.left)/box.width
+    targetY=1-(e.clientY-box.top)/box.height
     if(params.paused || !params.speed)draw()
   }
   const onVis=()=>{last=0;if(document.hidden)cancelAnimationFrame(frame);else if(!params.paused && params.speed>0)draw()}
@@ -222,8 +227,11 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'){e.preventDefault();$('#play').click()}
   else if(e.key==='r'||e.key==='R')$('#reset').click()
   else if(e.key==='f'||e.key==='F')$('#expand').click()
-  else if(e.key==='ArrowDown')select((current+1)%effects.length)
-  else if(e.key==='ArrowUp')select((current+effects.length-1)%effects.length)
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault()
+    select((current+(e.key==='ArrowDown'?1:-1)+effects.length)%effects.length)
+    $('aside button[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})
+  }
 })
 async function copyText(btn,text,label){
   try{
@@ -253,7 +261,15 @@ const player=renderer(document.getElementById('shader'),${JSON.stringify(fragmen
 $('#png').onclick=()=>{
   player?.draw()
   const link=document.createElement('a')
-  link.href=canvas.toDataURL('image/png')
+  const image=document.createElement('canvas')
+  image.width=canvas.width
+  image.height=canvas.height
+  const ctx=image.getContext('2d')
+  ctx.fillStyle=settings[current].bg
+  ctx.fillRect(0,0,image.width,image.height)
+  ctx.globalAlpha=settings[current].opacity
+  ctx.drawImage(canvas,0,0)
+  link.href=image.toDataURL('image/png')
   link.download=slug(effects[current][0])+'.png'
   link.click()
 }
@@ -261,7 +277,7 @@ $('#save').onclick=()=>{
   const effect=effects[current]
   const html=`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${effect[0]}</title><style>body{margin:0;background:${settings[current].bg};color:white}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:crosshair}</style>
+<title>${effect[0]}</title><style>body{margin:0;background:${settings[current].bg};color:white}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:crosshair;opacity:${settings[current].opacity}}</style>
 <canvas aria-label="${effect[0]}"></canvas><script>
 ${renderer.toString()}
 const params=${JSON.stringify(settings[current])}
