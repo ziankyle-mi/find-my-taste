@@ -213,7 +213,7 @@ class LibraryTests(unittest.TestCase):
                 self.assertEqual(sum(name.startswith('assets/') for name in names), count)
         self.assertNotIn('still', sites)
         for slug, art in {
-            'mori': ['matcha'],
+            'mori': ['matcha', 'latte', 'berry', 'espresso'],
             'yuno': ['crown'],
             'sumeru': ['assets/dream','assets/spot4','assets/2','assets/spot5'],
             'kamera': [],
@@ -251,6 +251,13 @@ class LibraryTests(unittest.TestCase):
                 names = set(site.namelist())
                 self.assertTrue({'index.html', 'style.css', slug + '.js'} <= names)
                 self.assertTrue({name + '.webp' for name in art} <= names)
+                if slug == 'mori':
+                    self.assertTrue({'mark.svg', 'fonts/instrumentserif.woff2', 'fonts/ibmplexmono.woff2'} <= names)
+                    for drink in art:
+                        self.assertIn(f'src="{drink}.webp"', site.read('index.html').decode())
+                        with server.Image.open(io.BytesIO(site.read(drink + '.webp'))) as portrait:
+                            self.assertEqual(portrait.width, portrait.height)
+                            self.assertIn('A', portrait.getbands())
                 if slug == 'kamera':
                     self.assertTrue({'scenery.js', 'assets/mech-click.wav', 'fonts/newsreader.woff2', 'fonts/ibmplexmono.woff2'} <= names)
                     self.assertEqual(site.read('scenery.js').count(b'data:image/webp;base64,'), 9)
