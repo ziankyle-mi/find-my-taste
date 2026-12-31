@@ -21,7 +21,7 @@ const effects = [
   `],
   ['Dither','#d7debc','Contrast','Pixel size',`
   vec2 grid=floor(gl_FragCoord.xy/(2.+7.*d));
-  vec2 q=(grid*(2.+7.*d)-.5*res)/res.y;
+  vec2 q=(grid*(2.+7.*d)-.5*res)/res.y-(mouse-.5)*.35;
   float v=.77-q.y*.6;
   for(int i=0;i<5;i++){
     float f=float(i), x=q.x*4.+t*.12*(f+1.);
@@ -44,7 +44,7 @@ const effects = [
   `],
   ['ASCII Field','#a9ffca','Warp','Type size',`
   vec2 size=vec2(6.,9.)*(1.+2.*d);
-  vec2 q=(floor(gl_FragCoord.xy/size)*size-.5*res)/res.y;
+  vec2 q=(floor(gl_FragCoord.xy/size)*size-.5*res)/res.y-(mouse-.5)*.35;
   float v=sin(9.*q.x+t+4.*k*sin(8.*q.y+t))+cos(12.*q.y-t)+sin(length(q)*23.-t);
   vec2 s=floor(fract(gl_FragCoord.xy/size)*vec2(6.,9.));
   float bits=v< -1.5?0.:v<-.8?4.:v<-.3?448.:v<.2?14724.:v<.8?21845.:v<1.5?31727.:32767.;

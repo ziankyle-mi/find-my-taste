@@ -11,14 +11,19 @@ function renderer(canvas,source,params){
     gl.attachShader(program,shader)
     gl.deleteShader(shader)
   }
-  attach(gl.VERTEX_SHADER,`#version 300 es
-    void main(){
-      vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
-      gl_Position=vec4(p*2.-1.,0.,1.);
-    }`)
-  attach(gl.FRAGMENT_SHADER,source)
-  gl.linkProgram(program)
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+  try{
+    attach(gl.VERTEX_SHADER,`#version 300 es
+      void main(){
+        vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+        gl_Position=vec4(p*2.-1.,0.,1.);
+      }`)
+    attach(gl.FRAGMENT_SHADER,source)
+    gl.linkProgram(program)
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+  }catch(error){
+    gl.deleteProgram(program)
+    throw error
+  }
   gl.useProgram(program)
   const loc=name=>gl.getUniformLocation(program,name)
   const res=loc('res'),mouse=loc('mouse'),time=loc('time'),strength=loc('strength'),detail=loc('detail')
@@ -33,7 +38,7 @@ function renderer(canvas,source,params){
     gl.uniform1f(strength,params.strength)
     gl.uniform1f(detail,params.detail)
     gl.drawArrays(gl.TRIANGLES,0,3)
-    if(!params.paused && params.speed>0)frame=requestAnimationFrame(draw)
+    if(!params.paused && params.speed>0 && !document.hidden)frame=requestAnimationFrame(draw)
   }
   const observer=new ResizeObserver(()=>{
     const w=canvas.clientWidth,h=canvas.clientHeight
@@ -50,9 +55,12 @@ function renderer(canvas,source,params){
     params.y=1-(e.clientY-box.top)/box.height
     if(params.paused || !params.speed)draw()
   }
+  const onVis=()=>{last=0;if(document.hidden)cancelAnimationFrame(frame);else if(!params.paused && params.speed>0)draw()}
+  document.addEventListener('visibilitychange',onVis)
   draw()
   return {draw,dispose(){
     observer.disconnect()
+    document.removeEventListener('visibilitychange',onVis)
     cancelAnimationFrame(frame)
     canvas.onpointermove=null
     gl.useProgram(null)
@@ -129,7 +137,7 @@ $('#expand').onclick=async()=>{
 }
 document.addEventListener('fullscreenchange',updateFullscreen)
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){screenBox.classList.remove('expanded');updateFullscreen()}
+  if(e.key==='Escape'){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});screenBox.classList.remove('expanded');updateFullscreen()}
 })
 $('#copy').onclick=async()=>{
   const source=fragment(effects[current])
@@ -149,13 +157,13 @@ $('#save').onclick=()=>{
   const effect=effects[current]
   const html=`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${effect[0]}</title><style>body{margin:0;background:black;color:white}canvas{display:block;width:100vw;height:100dvh;touch-action:none}</style>
+<title>${effect[0]}</title><style>body{margin:0;background:black;color:white}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:crosshair}</style>
 <canvas aria-label="${effect[0]}"></canvas><script>
 ${renderer.toString()}
 const params=${JSON.stringify(settings[current])}
 try{
   const player=renderer(document.querySelector('canvas'),${JSON.stringify(fragment(effect))},params)
-  document.onkeydown=e=>{if(e.code==='Space'){params.paused=!params.paused;player.draw()}}
+  document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();params.paused=!params.paused;player.draw()}}
 }catch(error){document.body.textContent=error.message}
 </script></html>`
   const link=document.createElement('a')
