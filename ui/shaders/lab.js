@@ -27,7 +27,7 @@ function renderer(canvas,source,params){
     cancelAnimationFrame(frame)
     if(now && last && !params.paused) params.time+=Math.min(.05,(now-last)/1000)*params.speed
     last=now||0
-    gl.uniform2f(res,canvas.width,canvas.height)
+    gl.uniform2f(res,gl.drawingBufferWidth,gl.drawingBufferHeight)
     gl.uniform2f(mouse,params.x,params.y)
     gl.uniform1f(time,params.time)
     gl.uniform1f(strength,params.strength)
@@ -40,6 +40,7 @@ function renderer(canvas,source,params){
     const scale=Math.min(devicePixelRatio,2,Math.sqrt(2200000/Math.max(1,w*h)))
     canvas.width=Math.max(1,Math.round(w*scale))
     canvas.height=Math.max(1,Math.round(h*scale))
+    gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight)
     draw()
   })
   observer.observe(canvas)
