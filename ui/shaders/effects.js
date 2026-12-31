@@ -109,16 +109,124 @@ const effects = [
     h+=sin(r*(90.-72.*d)-t*3.)/(1.+4.*r);
   }
   col=ink*(.07+pow(.5+.5*sin(h*(.5+2.*k)),5.))+.18*h;
-  `]
+  `],
+  ['Mesh Gradient','#ff8e6e','Drift','Softness',`
+  float sp=.4+1.1*k, s=.32+.42*d;
+  vec2 c0=vec2(.44*sin(t*.31*sp),.26*cos(t*.27*sp));
+  vec2 c1=vec2(-.42*cos(t*.23*sp),.29*sin(t*.37*sp));
+  vec2 c2=vec2(.38*sin(t*.19*sp+2.1),-.28*cos(t*.29*sp+1.2));
+  vec2 c3=(mouse-.5)*.9;
+  float w0=exp(-dot(p-c0,p-c0)/(s*s));
+  float w1=exp(-dot(p-c1,p-c1)/(s*s*1.25));
+  float w2=exp(-dot(p-c2,p-c2)/(s*s*1.1));
+  float w3=exp(-dot(p-c3,p-c3)/(s*s*.85));
+  float total=.42+w0+w1+w2+w3;
+  vec3 tint2=vec3(ink.b,ink.r,ink.g)*.8+vec3(.04,.08,.18);
+  vec3 tint3=vec3(ink.g,ink.b,ink.r)*.6+vec3(.08,.04,.16);
+  vec3 base=vec3(.03,.035,.06);
+  col=(base*.42+ink*w0+tint2*w1+tint3*w2+mix(ink,vec3(1.),.28)*w3)/total;
+  col*=1.-smoothstep(.45,1.45,length(p*vec2(.65,1.)));
+  col+=(hash(gl_FragCoord.xy+fract(t)*100.)-.5)*.018;
+  `],
+  ['Aurora','#64f5b8','Flow','Bands',`
+  float bands=2.+4.*d;
+  vec2 q=p*vec2(1.25,1.0);
+  float wave=sin(q.x*2.6+t*.42+k*1.6*sin(q.y*1.6-t*.22));
+  float curtain=sin(q.y*bands*1.45+wave*(1.1+k*1.5)-t*.18);
+  float glow=pow(max(0.,curtain*.5+.5),2.4)*exp(-abs(q.y)*1.25);
+  float ray=.65+.35*sin(q.x*18.+sin(t*.3+q.y*3.)*2.5);
+  vec3 far=vec3(ink.g*.45,ink.b,ink.r*.75+.22);
+  col=mix(far,ink,smoothstep(-.45,.55,q.x))*glow*ray*.95;
+  col+=ink*exp(-abs(q.y-.14-wave*.1)*9.)*.28;
+  `],
+  ['Caustics','#7be0ff','Warp','Scale',`
+  vec2 q=p*(3.+6.*d);
+  float c=0.;
+  for(int i=0;i<3;i++){
+    float fi=float(i);
+    vec2 g=q*(1.+fi*.35)+vec2(t*.18*(fi+1.),-t*.13*(fi+1.));
+    vec2 v=sin(g+k*1.8*cos(g.yx*1.3+t*.45+fi));
+    c+=1./max(.18,abs(v.x+v.y)*1.3+.2);
+  }
+  float l=pow(clamp(c*.14,0.,1.),3.2);
+  col=mix(ink*.18,mix(ink,vec3(1.),.55),l)*l*1.45;
+  `],
+  ['Dot Grid','#f2efe6','Pull','Spacing',`
+  float stepPx=12.+26.*d;
+  vec2 wp=gl_FragCoord.xy;
+  vec2 rel=(wp-.5*res)/res.y-(mouse-.5)*.35;
+  float dist=length(rel);
+  wp-=rel*res.y*k*.18*exp(-dist*dist*6.);
+  vec2 cell=(floor(wp/stepPx)+.5)*stepPx;
+  vec2 local=(wp-cell)/stepPx;
+  float cd=length((cell-.5*res)/res.y-(mouse-.5)*.35);
+  float r=.13+.22*exp(-cd*cd*5.5)+.05*sin(cd*16.-t*2.4);
+  float dotMask=1.-smoothstep(r-.045,r+.045,length(local));
+  col=ink*dotMask*(.28+.72*exp(-cd*cd*1.9));
+  `],
+  ['Paper Grain','#c9c3b4','Grain','Scale',`
+  vec2 uv=floor(gl_FragCoord.xy/(1.+2.*d));
+  float fine=hash(uv+floor(t*12.)*13.7)-.5;
+  float fiber=hash(vec2(uv.x*.18,uv.y*1.4))-0.5;
+  float warm=sin(p.x*1.6+t*.08)*.015;
+  float amt=(.03+.13*k);
+  col=clamp(bg+(fine*.8+fiber*.28)*amt+warm*k,0.,1.);
+  `,1],
+  ['Blueprint Grid','#c8d0d8','Glow','Grid size',`
+  float cell=24.+56.*d;
+  vec2 g=abs(fract(gl_FragCoord.xy/cell-.5)-.5)*cell;
+  float minor=1.-smoothstep(.45,1.25,min(g.x,g.y));
+  vec2 mg=abs(fract(gl_FragCoord.xy/(cell*4.)-.5)-.5)*(cell*4.);
+  float major=1.-smoothstep(.55,1.4,min(mg.x,mg.y));
+  vec2 mrel=(gl_FragCoord.xy-.5*res)/res.y-(mouse-.5)*vec2(res.x/res.y,1.);
+  float spot=exp(-dot(mrel,mrel)*(3.5-2.*k));
+  float pulse=.85+.15*sin(length(mrel)*8.-t*1.2);
+  float alpha=clamp((minor*.1+major*.22)+spot*(minor*.32+major*.4)*pulse*k,0.,1.);
+  col=mix(bg,ink,alpha);
+  `,1],
+  ['Soft Glow','#7aa2ff','Spread','Drift',`
+  float rad=.45+.65*k;
+  vec2 c0=vec2(.22*sin(t*(.12+.35*d)),.16*cos(t*(.1+.3*d)));
+  vec2 m=(mouse-.5)*vec2(res.x/res.y,1.)*.55;
+  float g1=exp(-dot(p-c0,p-c0)/(rad*rad));
+  float g2=exp(-dot(p-m,p-m)/(rad*rad*.85));
+  float grain=(hash(gl_FragCoord.xy+fract(t)*50.)-.5)*.018;
+  float a=clamp((g1*.42+g2*.32)*(.45+.7*k),0.,1.);
+  col=clamp(mix(bg,ink,a)+grain,0.,1.);
+  `,1],
+  ['Glass Sheen','#d8e2ec','Intensity','Width',`
+  float ang=p.x*.78+p.y*.62;
+  float sweep=fract(t*.12)-.5;
+  float band=exp(-pow((ang-sweep*2.4)/(.14+.38*d),2.));
+  float band2=exp(-pow((ang-sweep*2.4-.28)/(.04+.08*d),2.))*.45;
+  float edge=smoothstep(.0,.35,1.-abs(p.y*1.2));
+  float a=clamp((band*.32+band2*.22)*(.3+1.1*k)*edge,0.,1.);
+  col=mix(bg,ink,a);
+  `,1],
+  ['Topo Lines','#b9b2a2','Relief','Density',`
+  vec2 q=p*(2.1+2.6*d);
+  float h=sin(q.x+sin(q.y*1.2+t*.14)*(.6+k))+cos(q.y*1.1+sin(q.x*.9-t*.11)*(.6+k));
+  h+=.45*sin(q.x*2.2-q.y*1.7+t*.09);
+  float v=h*(3.2+5.5*d);
+  float w=max(fwidth(v),.02);
+  float line=1.-smoothstep(.01,.045+w*.8,abs(fract(v)-.5));
+  float major=1.-smoothstep(.01,.05+w*.8,abs(fract(v*.25)-.5));
+  float a=clamp(line*.24+major*.42,0.,1.)*(.45+.55*k);
+  col=mix(bg,ink,a);
+  `,1]
 ]
 
-function fragment([name,hex,,,body]){
-  const rgb=hex.slice(1).match(/../g).map(x=>(parseInt(x,16)/255).toFixed(5))
+function hexToRgb(hex){
+  return hex.replace('#','').match(/../g).map(x=>(parseInt(x,16)/255).toFixed(5))
+}
+
+function fragment([name,,,,body,direct]){
   return `#version 300 es
 // ${name} · Aftertaste. res in pixels, time in seconds, mouse and controls in [0,1].
 precision highp float;
 uniform vec2 res, mouse;
 uniform float time, strength, detail;
+uniform vec3 ink, bg;
 out vec4 color;
 float hash(vec2 q){
   vec3 a=fract(q.xyx*.1031);
@@ -128,8 +236,8 @@ float hash(vec2 q){
 void main(){
   vec2 p=(gl_FragCoord.xy-.5*res)/res.y-(mouse-.5)*.35;
   float t=time,k=strength,d=detail;
-  vec3 ink=vec3(${rgb}),col=vec3(0.);
+  vec3 col=vec3(0.);
   ${body}
-  color=vec4(col,1.);
+  ${direct?'color=vec4(col,1.);':'float m=clamp(max(abs(col.r),max(abs(col.g),abs(col.b))),0.,1.);\n  color=vec4(bg*(1.-m)+col,1.);'}
 }`
 }

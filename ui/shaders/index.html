@@ -17,13 +17,21 @@
   <section aria-label="Shader preview">
     <div id="screen">
       <canvas aria-label="Interactive shader. Move your pointer or drag to change the effect."></canvas>
+      <div class="preview-copy" hidden aria-hidden="true">
+        <p class="eyebrow">Aftertaste · Live preview</p>
+        <h2>Quiet interfaces built to stay legible.</h2>
+        <p class="sub">Check contrast and motion behind real type before pasting into a site.</p>
+        <span class="cta">Get started</span>
+      </div>
       <p id="error" role="alert" hidden></p>
-      <div class="transport"><button id="play">Pause</button><button id="expand">Fullscreen</button></div>
+      <div class="transport"><button id="text-toggle">Text</button><button id="theme">Light</button><button id="play">Pause</button><button id="expand">Fullscreen</button></div>
     </div>
     <div id="knobs"></div>
     <footer>
       <button id="reset">Reset</button>
+      <button id="embed">Copy Embed</button>
       <button id="copy">Copy GLSL</button>
+      <button id="png">Save PNG</button>
       <button id="save">Download HTML ↓</button>
     </footer>
     <textarea aria-label="Shader source" readonly hidden></textarea>
