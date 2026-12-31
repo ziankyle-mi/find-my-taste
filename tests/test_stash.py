@@ -203,7 +203,7 @@ class LibraryTests(unittest.TestCase):
                 image.verify()
 
         sites = {i['id'] for i in items if i['category'] == 'Templates/Website'}
-        self.assertEqual(len(sites), 45)
+        self.assertEqual(len(sites), 46)
         self.assertTrue({'spiral', 'storybook'} <= sites)
         for single_slug, count in (('spiral', 6), ('storybook', 6)):
             with ZipFile(io.BytesIO(c.get('/api/files/' + single_slug).content)) as site:
@@ -212,6 +212,7 @@ class LibraryTests(unittest.TestCase):
                 self.assertEqual(sum(name.startswith('assets/') for name in names), count)
         self.assertNotIn('still', sites)
         for slug, art in {
+            'yuno': ['crown'],
             'sumeru': ['assets/dream','assets/spot4','assets/2','assets/spot5'],
             'kamera': [],
             'measure': [],
