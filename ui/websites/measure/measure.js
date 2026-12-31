@@ -65,7 +65,6 @@ function render(id){
  $('.species').textContent=number(id)+'　/　'+label(row)
  $('.num').textContent='Base stat total — '+row[5].reduce((a,b)=>a+b)
  $('#weak').innerHTML=types.map((name,t)=>t&&multiplier(row,t)>1?'<span>'+name+' <b>×'+multiplier(row,t)+'</b></span>':'').join('')||'None'
- $('#position').textContent=String(sequence.indexOf(id)+1).padStart(2,'0')+' / '+sequence.length
  const rail=$('#roster')
  rail.replaceChildren()
  for(let k=-3;k<=3;k++){
@@ -125,7 +124,6 @@ $('#versus').onclick=()=>openSheet(true)
 $('#show').onclick=()=>openSheet(false)
 $('#next').onclick=()=>render(rotate(1))
 $('#prev').onclick=()=>render(rotate(-1))
-$('#notes').onclick=()=>$('#about').showModal()
 document.addEventListener('keydown',e=>{
  if(!$('dialog[open]')&&['ArrowLeft','ArrowRight'].includes(e.key))render(rotate(e.key==='ArrowLeft'?-1:1))
 })

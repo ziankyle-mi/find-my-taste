@@ -3,10 +3,10 @@
 @font-face{font-family:Mono;src:url(../../fonts/ibmplexmono.woff2)}
 *{box-sizing:border-box}
 :root{--ink:#171716;--paper:#f6f4eb;--tone:#ffd638}
-body{margin:0;background:var(--tone);color:var(--ink);height:100svh;min-height:550px;display:grid;grid-template-rows:auto 1fr auto auto;font:15px Arial,sans-serif}
+body{margin:0;background:var(--tone);color:var(--ink);height:100svh;min-height:550px;display:grid;grid-template-rows:auto 1fr auto;font:15px Arial,sans-serif}
 button,input,select{color:inherit;border:none;background:none;cursor:pointer;font:inherit;padding:0}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4380c6;outline-offset:2px}
-header,nav,footer,.tools,.pick,.row,#profiles{display:flex;align-items:center;justify-content:space-between}
+header,nav,.tools,.pick,.row,#profiles{display:flex;align-items:center;justify-content:space-between}
 header{gap:2.7vw;padding:2.6vh 4vw;border-bottom:2px solid}
 strong{display:flex;align-items:center;gap:.28em;font:clamp(26px,2.5vw,44px)/1 Heavy,Arial;letter-spacing:-.09em;transform:skew(-8deg)}
 i{width:1em;height:1em;position:relative;display:inline-grid;place-items:center;border:.115em solid;border-radius:50%;background:linear-gradient(transparent 41%,currentColor 41% 59%,transparent 59%);transform:skew(8deg) rotate(-32deg)}
@@ -36,7 +36,6 @@ nav>button:hover{color:var(--tone)}
 #roster button{width:13%;height:clamp(62px,11vh,150px);overflow:hidden;transform:skew(-9deg);background:#343532}
 #roster button[aria-current=true],#roster button:hover{background:var(--tone)}
 #roster img{width:113%;height:125%;transform:skew(9deg);object-fit:contain;object-position:50% 0;pointer-events:none}
-footer{padding:11px 4vw;font-size:11px;background:var(--paper)}
 dialog{border:0;width:min(94vw,680px);max-height:90svh;padding:30px;color:var(--ink);background:var(--paper)}
 dialog::backdrop{background:#111c}
 form{position:sticky;top:0;z-index:2}
@@ -58,7 +57,7 @@ input{cursor:text;flex:2;text-transform:none}
 .row .weak{color:#a12910;background:#ffddc5}.row .resist{color:#095c50;background:#d3ece0}
 #swap{margin-top:25px}p{line-height:1.4}
 @media(max-width:760px){
-header{gap:3vw;padding:16px 4vw}header small,footer span:nth-child(2){display:none}header button{font:700 12px Arial}
+header{gap:3vw;padding:16px 4vw}header small{display:none}header button{font:700 12px Arial}
 #versus{padding:10px}strong{font-size:21px;margin-right:auto}#search{font-size:0}#search:after{content:'Find';font:700 13px Arial}
 .title{top:5%;left:6vw}h1{font-size:min(calc(var(--size)*1.37),21svh)}
 #art{width:78%;height:58%;top:23%;right:4%}
