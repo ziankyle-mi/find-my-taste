@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Dream of Sumeru</title>
+<link rel="preload" as="image" href="assets/dream.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="sumeru.js"></script>
+</head>
+<body>
+<main>
+  <img id="art" src="assets/dream.webp" alt="Nahida watching a butterfly made of leaves">
+  <header>
+    <button id="home" aria-label="Return to A Dream of Sumeru"><strong>Genshin</strong><small>Impact</small></button>
+    <nav>
+      <button data-panel="stories">Stories</button>
+      <button data-panel="map">Map</button>
+      <button id="sound" aria-pressed="false">Sound
+        <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8H6L12 3V21L6 16H2Z"/><path class="waves" d="M16 7Q21 12 16 17M20 3Q29 12 20 21"/><path class="mute" d="M17 9L23 15M17 15L23 9"/></svg>
+      </button>
+    </nav>
+  </header>
+  <section class="stage">
+    <div id="cover">
+      <svg viewBox="0 0 72 66" fill="currentColor" aria-hidden="true"><path d="M35 42C18 21 34 14 36 1Q52 21 35 42M32 51C11 52 15 35 1 28Q26 27 32 51M40 51C46 30 58 37 71 24Q66 50 40 51M36 34L38 65H34Z"/></svg>
+      <h1>A <em>Dream</em><br>of Sumeru</h1>
+      <button class="link" id="enter">Enter the dream <span>→</span></button>
+    </div>
+    <article hidden aria-live="polite">
+      <small></small><h2></h2><p></p>
+      <button class="link" id="continue"></button>
+    </article>
+    <div id="strip" aria-label="Story locations">
+      <button id="prev" aria-label="Previous story">‹</button>
+      <button data-place="0" title="Avidya Forest"><img src="assets/spot4.webp" alt="Avidya Forest"></button>
+      <button data-place="1" title="Sumeru City" aria-current="true"><img src="assets/2.webp" alt="Sumeru City"></button>
+      <button data-place="2" title="Port Ormos"><img src="assets/spot5.webp" alt="Port Ormos"></button>
+      <button id="next" aria-label="Next story">›</button>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="panelTitle">
+  <button id="close" aria-label="Close">×</button>
+  <h2 id="panelTitle"></h2>
+  <div id="stories"></div>
+  <div id="map" hidden>
+    <svg viewBox="0 0 600 300" fill="none" aria-hidden="true">
+      <g stroke="#8da986" opacity=".42">
+        <path d="M16 134Q136 97 174 4M26 154Q163 104 188 7M8 110Q100 91 157 8M588 195Q474 182 420 292M578 214Q470 212 448 292M590 225Q510 226 465 292"/>
+        <path d="M79 23l-20 34h40zm33 3-13 24h28zm386 223-13 22h26zm33-13-20 35h40z"/>
+      </g>
+      <path stroke="#68afab" opacity=".5" stroke-width="8" d="M251 0Q182 94 258 128T296 212T268 300"/>
+      <path stroke="#f9e48d" stroke-dasharray="4 6" stroke-width="2" d="M450 119Q364 30 210 66Q135 117 260 158T300 240"/>
+    </svg>
+    <button data-place="0">Avidya Forest</button><button data-place="1">Sumeru City</button><button data-place="2">Port Ormos</button>
+  </div>
+</dialog>
+</body>
+</html>
