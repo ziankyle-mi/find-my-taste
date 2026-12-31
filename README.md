@@ -18,7 +18,7 @@ Click the Find My Taste wordmark and enter your four-digit PIN. Press `/` to sea
 
 | Folder | What is in there |
 | --- | --- |
-| Templates | 45 website examples, 8 editable SVG designs, 6 full-size PNG posters and 145 YouTube references. For websites, unzip the download and open `index.html`. For designs, open the SVG in a vector editor to change the text and artwork. |
+| Templates | 46 website examples, 8 editable SVG designs, 6 full-size PNG posters and 145 YouTube references. For websites, unzip the download and open `index.html`. For designs, open the SVG in a vector editor to change the text and artwork. |
 | Skills | 6 downloadable skills, 20 GitHub links and 17 private previews. Each includes a use case, a sample prompt and an example result. |
 | Sound FX | 22 playable 48 kHz WAVs including 12 Kenney interface effects, 7 other edited CC0 sounds and 3 custom mixes. See [vault/sfx/credits.txt](vault/sfx/credits.txt). |
 | Animations | 21 standalone CSS animations with full-bleed previews and a full-screen stage: 11 MIT typing, glitch, ASCII, CRT, and kinetic effects, 7 [Open Props](https://github.com/argyleink/open-props/blob/main/src/props.animations.css) motions, and 3 originals. Respects reduced motion. |
