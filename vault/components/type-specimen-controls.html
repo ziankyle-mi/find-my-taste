@@ -1,26 +1,36 @@
 <!-- Adjust real text size, weight, and tracking in a live typography specimen. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-type-specimen-controls{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-type-specimen-controls *,.at-type-specimen-controls *::before,.at-type-specimen-controls *::after{box-sizing:border-box}
-.at-type-specimen-controls h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-type-specimen-controls p{margin:5px 0}.at-type-specimen-controls small,.at-type-specimen-controls .muted{font-size:11px;color:#625f55}
-.at-type-specimen-controls button,.at-type-specimen-controls input,.at-type-specimen-controls select,.at-type-specimen-controls textarea{font:inherit;color:inherit}
-.at-type-specimen-controls button,.at-type-specimen-controls input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-type-specimen-controls select,.at-type-specimen-controls textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-type-specimen-controls button{cursor:pointer}.at-type-specimen-controls button:hover{border-color:#181714;background:#eae6da}.at-type-specimen-controls button:disabled{opacity:.45;cursor:not-allowed}
-.at-type-specimen-controls :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-type-specimen-controls [hidden]{display:none!important}
-.at-type-specimen-controls input[type=checkbox],.at-type-specimen-controls input[type=radio],.at-type-specimen-controls input[type=range]{accent-color:#b93a26}
-.at-type-specimen-controls .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-type-specimen-controls .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-type-specimen-controls .stack{display:grid;gap:6px}.at-type-specimen-controls .grow{flex:1;min-width:0}
-.at-type-specimen-controls .primary,.at-type-specimen-controls [aria-pressed=true],.at-type-specimen-controls [aria-current=true],.at-type-specimen-controls [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-type-specimen-controls .primary:hover,.at-type-specimen-controls [aria-pressed=true]:hover,.at-type-specimen-controls [aria-current=true]:hover,.at-type-specimen-controls [aria-selected=true]:hover{background:#34312b}
-.at-type-specimen-controls .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-type-specimen-controls .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-type-specimen-controls .accent{color:#b93a26}.at-type-specimen-controls label{cursor:pointer}.at-type-specimen-controls output{display:block;font-variant-numeric:tabular-nums}
-.at-type-specimen-controls table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-type-specimen-controls th,.at-type-specimen-controls td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-type-specimen-controls th{color:#625f55;font-weight:500}
-.at-type-specimen-controls ul{margin:0;padding:0;list-style:none}.at-type-specimen-controls li{margin:0}.at-type-specimen-controls textarea{width:100%;resize:vertical}
+.at-type-specimen-controls{--ink:#f9ff8e;--ground:#262826;--mark:#d8f045;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-type-specimen-controls *{box-sizing:border-box;min-width:0}
+.at-type-specimen-controls>*{flex-shrink:0}
+.at-type-specimen-controls :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-type-specimen-controls h3{font-size:16px;letter-spacing:-.04em}
+.at-type-specimen-controls :is(.muted,small){font-size:11px;opacity:.8}
+.at-type-specimen-controls :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-type-specimen-controls :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-type-specimen-controls :is(button,select,label){cursor:pointer}
+.at-type-specimen-controls option{background:var(--ground);color:var(--ink)}
+.at-type-specimen-controls button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-type-specimen-controls button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-type-specimen-controls button:enabled:active{transform:translateY(1px)}
+.at-type-specimen-controls button:disabled{opacity:.45;cursor:default}
+.at-type-specimen-controls :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-type-specimen-controls [hidden]{display:none!important}
+.at-type-specimen-controls :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-type-specimen-controls .split{justify-content:space-between}
+.at-type-specimen-controls .stack{display:grid;gap:5px}
+.at-type-specimen-controls :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-type-specimen-controls output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-type-specimen-controls .spec{font-size:38px;font-weight:600;letter-spacing:-1px;min-height:60px;overflow-wrap:anywhere;padding:7px 0}
+.at-type-specimen-controls input[type=range]{width:62%}
+
+.at-type-specimen-controls h3{display:none}
+.at-type-specimen-controls .spec{order:-1;line-height:1.12;max-height:96px;overflow:auto}
+.at-type-specimen-controls .sample{border-color:#777;color:white}
+.at-type-specimen-controls label{font:12px monospace}
+.at-type-specimen-controls input[type=range]{width:50%}
 @media(prefers-reduced-motion:reduce){.at-type-specimen-controls *,.at-type-specimen-controls *::before,.at-type-specimen-controls *::after{animation:none!important;transition:none!important}}
-.at-type-specimen-controls .spec{font-size:38px;font-weight:600;letter-spacing:-1px;min-height:60px;overflow-wrap:anywhere;padding:7px 0}.at-type-specimen-controls input[type=range]{width:62%}</style>
+</style>
 <section class="at-type-specimen-controls" aria-label="Type specimen controls">
 <h3>Type specimen</h3><input class="sample" value="Aftertaste" aria-label="Specimen text" style="width:100%"><div class="spec" aria-live="polite">Aftertaste</div><div class="stack"><label class="split">Size <input type="range" data-prop="fontSize" min="20" max="54" value="38" aria-label="Font size"></label><label class="split">Weight <input type="range" data-prop="fontWeight" min="300" max="900" step="100" value="600" aria-label="Font weight"></label><label class="split">Tracking <input type="range" data-prop="letterSpacing" min="-4" max="6" value="-1" aria-label="Letter spacing"></label></div>
 </section>

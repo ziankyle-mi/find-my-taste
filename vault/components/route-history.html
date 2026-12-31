@@ -1,24 +1,38 @@
 <!-- Forward/back history for local view navigation, with disabled end states. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-route-history{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-route-history *,.at-route-history *::before,.at-route-history *::after{box-sizing:border-box}
-.at-route-history h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-route-history p{margin:5px 0}.at-route-history small,.at-route-history .muted{font-size:11px;color:#625f55}
-.at-route-history button,.at-route-history input,.at-route-history select,.at-route-history textarea{font:inherit;color:inherit}
-.at-route-history button,.at-route-history input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-route-history select,.at-route-history textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-route-history button{cursor:pointer}.at-route-history button:hover{border-color:#181714;background:#eae6da}.at-route-history button:disabled{opacity:.45;cursor:not-allowed}
-.at-route-history :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-route-history [hidden]{display:none!important}
-.at-route-history input[type=checkbox],.at-route-history input[type=radio],.at-route-history input[type=range]{accent-color:#b93a26}
-.at-route-history .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-route-history .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-route-history .stack{display:grid;gap:6px}.at-route-history .grow{flex:1;min-width:0}
-.at-route-history .primary,.at-route-history [aria-pressed=true],.at-route-history [aria-current=true],.at-route-history [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-route-history .primary:hover,.at-route-history [aria-pressed=true]:hover,.at-route-history [aria-current=true]:hover,.at-route-history [aria-selected=true]:hover{background:#34312b}
-.at-route-history .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-route-history .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-route-history .accent{color:#b93a26}.at-route-history label{cursor:pointer}.at-route-history output{display:block;font-variant-numeric:tabular-nums}
-.at-route-history table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-route-history th,.at-route-history td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-route-history th{color:#625f55;font-weight:500}
-.at-route-history ul{margin:0;padding:0;list-style:none}.at-route-history li{margin:0}.at-route-history textarea{width:100%;resize:vertical}
+.at-route-history{--ink:#24294a;--ground:#e2e6ff;--mark:#3936c5;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-route-history *{box-sizing:border-box;min-width:0}
+.at-route-history>*{flex-shrink:0}
+.at-route-history :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-route-history h3{font-size:16px;letter-spacing:-.04em}
+.at-route-history :is(.muted,small){font-size:11px;opacity:.8}
+.at-route-history :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-route-history :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-route-history :is(button,select,label){cursor:pointer}
+.at-route-history option{background:var(--ground);color:var(--ink)}
+.at-route-history button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-route-history button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-route-history button:enabled:active{transform:translateY(1px)}
+.at-route-history button:disabled{opacity:.45;cursor:default}
+.at-route-history :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-route-history [hidden]{display:none!important}
+.at-route-history :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-route-history .split{justify-content:space-between}
+.at-route-history .row{flex-wrap:wrap}
+.at-route-history .stack{display:grid;gap:5px}
+.at-route-history .grow{flex:1}
+.at-route-history :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-route-history .mono{font:12px ui-monospace,monospace}
+.at-route-history output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+
+.at-route-history h3{display:none}
+.at-route-history .position{margin-left:auto}
+.at-route-history .path{font-size:clamp(20px,8cqw,34px);letter-spacing:-.06em}
+.at-route-history .row button{font-size:22px}
+.at-route-history .stack{padding-left:18px;margin-left:10px;border-left:1px solid #a4aad2}
+.at-route-history .stack button{text-align:left}
+.at-route-history .stack button:before{content:'↳ ';opacity:.65}
 @media(prefers-reduced-motion:reduce){.at-route-history *,.at-route-history *::before,.at-route-history *::after{animation:none!important;transition:none!important}}
 </style>
 <section class="at-route-history" aria-label="Route history">

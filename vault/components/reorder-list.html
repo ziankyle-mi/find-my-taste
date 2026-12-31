@@ -1,28 +1,43 @@
 <!-- Reorder a list with explicit up/down controls that also work by keyboard. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-reorder-list{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-reorder-list *,.at-reorder-list *::before,.at-reorder-list *::after{box-sizing:border-box}
-.at-reorder-list h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-reorder-list p{margin:5px 0}.at-reorder-list small,.at-reorder-list .muted{font-size:11px;color:#625f55}
-.at-reorder-list button,.at-reorder-list input,.at-reorder-list select,.at-reorder-list textarea{font:inherit;color:inherit}
-.at-reorder-list button,.at-reorder-list input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-reorder-list select,.at-reorder-list textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-reorder-list button{cursor:pointer}.at-reorder-list button:hover{border-color:#181714;background:#eae6da}.at-reorder-list button:disabled{opacity:.45;cursor:not-allowed}
-.at-reorder-list :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-reorder-list [hidden]{display:none!important}
-.at-reorder-list input[type=checkbox],.at-reorder-list input[type=radio],.at-reorder-list input[type=range]{accent-color:#b93a26}
-.at-reorder-list .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-reorder-list .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-reorder-list .stack{display:grid;gap:6px}.at-reorder-list .grow{flex:1;min-width:0}
-.at-reorder-list .primary,.at-reorder-list [aria-pressed=true],.at-reorder-list [aria-current=true],.at-reorder-list [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-reorder-list .primary:hover,.at-reorder-list [aria-pressed=true]:hover,.at-reorder-list [aria-current=true]:hover,.at-reorder-list [aria-selected=true]:hover{background:#34312b}
-.at-reorder-list .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-reorder-list .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-reorder-list .accent{color:#b93a26}.at-reorder-list label{cursor:pointer}.at-reorder-list output{display:block;font-variant-numeric:tabular-nums}
-.at-reorder-list table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-reorder-list th,.at-reorder-list td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-reorder-list th{color:#625f55;font-weight:500}
-.at-reorder-list ul{margin:0;padding:0;list-style:none}.at-reorder-list li{margin:0}.at-reorder-list textarea{width:100%;resize:vertical}
+.at-reorder-list{--ink:#efeff0;--ground:#191919;--mark:#ff955f;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-reorder-list *{box-sizing:border-box;min-width:0}
+.at-reorder-list>*{flex-shrink:0}
+.at-reorder-list :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-reorder-list h3{font-size:16px;letter-spacing:-.04em}
+.at-reorder-list :is(.muted,small){font-size:11px;opacity:.8}
+.at-reorder-list :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-reorder-list :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-reorder-list :is(button,select,label){cursor:pointer}
+.at-reorder-list option{background:var(--ground);color:var(--ink)}
+.at-reorder-list button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-reorder-list button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-reorder-list button:enabled:active{transform:translateY(1px)}
+.at-reorder-list button:disabled{opacity:.45;cursor:default}
+.at-reorder-list :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-reorder-list [hidden]{display:none!important}
+.at-reorder-list :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-reorder-list .split{justify-content:space-between}
+.at-reorder-list .row{flex-wrap:wrap}
+.at-reorder-list .stack{display:grid;gap:5px}
+.at-reorder-list :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-reorder-list output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-reorder-list li{padding:5px 0;border-bottom:1px solid #d9d4c8}
+.at-reorder-list li button{min-width:29px;padding:3px}
+
+.at-reorder-list h3{display:none}
+.at-reorder-list ol{counter-reset:shot}
+.at-reorder-list li{counter-increment:shot;border-color:#424242;gap:7px}
+.at-reorder-list li:before{content:counter(shot,decimal-leading-zero);font:11px monospace;color:var(--mark)}
+.at-reorder-list span{flex:1;font-weight:550;font-size:clamp(13px,5.5cqw,21px);letter-spacing:-.04em;cursor:grab;touch-action:none}
+.at-reorder-list .row{gap:2px}
+.at-reorder-list li button{font-size:16px}
+.at-reorder-list .moving{color:var(--mark)}
+.at-reorder-list output{min-height:15px}
 @media(prefers-reduced-motion:reduce){.at-reorder-list *,.at-reorder-list *::before,.at-reorder-list *::after{animation:none!important;transition:none!important}}
-.at-reorder-list li{padding:5px 0;border-bottom:1px solid #d9d4c8}.at-reorder-list li button{min-width:29px;padding:3px}</style>
+</style>
 <section class="at-reorder-list" aria-label="Reorder list">
-<h3>Shot order</h3><ol class="stack" style="margin:0;padding:0;list-style:none"><li class="split"><span>Establishing shot</span><div class="row"><button data-dir="-1" aria-label="Move establishing shot up">↑</button><button data-dir="1" aria-label="Move establishing shot down">↓</button></div></li><li class="split"><span>Interaction</span><div class="row"><button data-dir="-1" aria-label="Move interaction up">↑</button><button data-dir="1" aria-label="Move interaction down">↓</button></div></li><li class="split"><span>Final reveal</span><div class="row"><button data-dir="-1" aria-label="Move reveal up">↑</button><button data-dir="1" aria-label="Move reveal down">↓</button></div></li></ol><output class="muted rule" aria-live="polite">Arrange the sequence</output>
+<h3>Shot order</h3><ol class="stack" style="margin:0;padding:0;list-style:none"><li class="split"><span>Establishing shot</span><div class="row"><button data-dir="-1" aria-label="Move establishing shot up">↑</button><button data-dir="1" aria-label="Move establishing shot down">↓</button></div></li><li class="split"><span>Interaction</span><div class="row"><button data-dir="-1" aria-label="Move interaction up">↑</button><button data-dir="1" aria-label="Move interaction down">↓</button></div></li><li class="split"><span>Final reveal</span><div class="row"><button data-dir="-1" aria-label="Move reveal up">↑</button><button data-dir="1" aria-label="Move reveal down">↓</button></div></li></ol><output class="muted rule" aria-live="polite">Drag a title or use the arrows</output>
 </section>
 <script>
 (() => {
@@ -30,6 +45,24 @@
   const q = selector => root.querySelector(selector)
   const qa = selector => [...root.querySelectorAll(selector)]
 const list=q('ol')
+qa('li span').forEach(handle=>{
+  const item=handle.closest('li')
+  handle.onpointerdown=e=>{
+    handle.setPointerCapture(e.pointerId)
+    item.classList.add('moving')
+  }
+  handle.onpointermove=e=>{
+    if(!handle.hasPointerCapture(e.pointerId))return
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('li')
+    if(!target||target===item||target.parentNode!==list)return
+    const below=target.offsetTop>item.offsetTop
+    list.insertBefore(item,below?target.nextSibling:target)
+    handle.setPointerCapture(e.pointerId)
+    render()
+    q('output').textContent='Moved '+handle.textContent
+  }
+  handle.onlostpointercapture=()=>item.classList.remove('moving')
+})
 function render(){const all=[...list.children];all.forEach((li,i)=>{li.querySelector('[data-dir="-1"]').disabled=i===0;li.querySelector('[data-dir="1"]').disabled=i===all.length-1})}
 qa('[data-dir]').forEach(b=>b.onclick=()=>{const li=b.closest('li'),dir=Number(b.dataset.dir),sibling=dir<0?li.previousElementSibling:li.nextElementSibling;if(!sibling)return;if(dir<0)list.insertBefore(li,sibling);else list.insertBefore(sibling,li);render();(b.disabled?li.querySelector('button:not(:disabled)'):b).focus();q('output').textContent='Moved '+li.querySelector('span').textContent});render()
 })()

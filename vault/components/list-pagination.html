@@ -1,26 +1,36 @@
 <!-- Paginate a local collection and display the visible item range. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-list-pagination{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-list-pagination *,.at-list-pagination *::before,.at-list-pagination *::after{box-sizing:border-box}
-.at-list-pagination h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-list-pagination p{margin:5px 0}.at-list-pagination small,.at-list-pagination .muted{font-size:11px;color:#625f55}
-.at-list-pagination button,.at-list-pagination input,.at-list-pagination select,.at-list-pagination textarea{font:inherit;color:inherit}
-.at-list-pagination button,.at-list-pagination input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-list-pagination select,.at-list-pagination textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-list-pagination button{cursor:pointer}.at-list-pagination button:hover{border-color:#181714;background:#eae6da}.at-list-pagination button:disabled{opacity:.45;cursor:not-allowed}
-.at-list-pagination :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-list-pagination [hidden]{display:none!important}
-.at-list-pagination input[type=checkbox],.at-list-pagination input[type=radio],.at-list-pagination input[type=range]{accent-color:#b93a26}
-.at-list-pagination .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-list-pagination .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-list-pagination .stack{display:grid;gap:6px}.at-list-pagination .grow{flex:1;min-width:0}
-.at-list-pagination .primary,.at-list-pagination [aria-pressed=true],.at-list-pagination [aria-current=true],.at-list-pagination [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-list-pagination .primary:hover,.at-list-pagination [aria-pressed=true]:hover,.at-list-pagination [aria-current=true]:hover,.at-list-pagination [aria-selected=true]:hover{background:#34312b}
-.at-list-pagination .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-list-pagination .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-list-pagination .accent{color:#b93a26}.at-list-pagination label{cursor:pointer}.at-list-pagination output{display:block;font-variant-numeric:tabular-nums}
-.at-list-pagination table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-list-pagination th,.at-list-pagination td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-list-pagination th{color:#625f55;font-weight:500}
-.at-list-pagination ul{margin:0;padding:0;list-style:none}.at-list-pagination li{margin:0}.at-list-pagination textarea{width:100%;resize:vertical}
+.at-list-pagination{--ink:#202929;--ground:#ecf0ec;--mark:#283f38;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-list-pagination *{box-sizing:border-box;min-width:0}
+.at-list-pagination>*{flex-shrink:0}
+.at-list-pagination :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-list-pagination h3{font-size:16px;letter-spacing:-.04em}
+.at-list-pagination :is(.muted,small){font-size:11px;opacity:.8}
+.at-list-pagination :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-list-pagination :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-list-pagination :is(button,select,label){cursor:pointer}
+.at-list-pagination option{background:var(--ground);color:var(--ink)}
+.at-list-pagination button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-list-pagination button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-list-pagination button:enabled:active{transform:translateY(1px)}
+.at-list-pagination button:disabled{opacity:.45;cursor:default}
+.at-list-pagination :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-list-pagination [hidden]{display:none!important}
+.at-list-pagination :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-list-pagination .split{justify-content:space-between}
+.at-list-pagination .stack{display:grid;gap:5px}
+.at-list-pagination :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-list-pagination .mono{font:12px ui-monospace,monospace}
+.at-list-pagination output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-list-pagination .items li{padding:6px 0;border-bottom:1px solid #d9d4c8;font:12px ui-monospace,monospace}
+
+.at-list-pagination .items{counter-reset:entry;gap:0}
+.at-list-pagination .items li{font:16px Georgia;border-color:#bcc6be}
+.at-list-pagination .range{font-size:14px}
+.at-list-pagination .page{font-weight:bold}
+.at-list-pagination h3{font:italic 20px Georgia}
 @media(prefers-reduced-motion:reduce){.at-list-pagination *,.at-list-pagination *::before,.at-list-pagination *::after{animation:none!important;transition:none!important}}
-.at-list-pagination .items li{padding:6px 0;border-bottom:1px solid #d9d4c8;font:12px ui-monospace,monospace}</style>
+</style>
 <section class="at-list-pagination" aria-label="List pagination">
 <div class="split"><h3>All assets</h3><output class="mono range"></output></div><ul class="items stack"></ul><div class="split rule"><button class="prev">← Prev</button><span class="mono page"></span><button class="next">Next →</button></div>
 </section>

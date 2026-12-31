@@ -1,26 +1,36 @@
 <!-- Adjust and reset five independent audio EQ parameters for a settings UI. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-equalizer-bands{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-equalizer-bands *,.at-equalizer-bands *::before,.at-equalizer-bands *::after{box-sizing:border-box}
-.at-equalizer-bands h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-equalizer-bands p{margin:5px 0}.at-equalizer-bands small,.at-equalizer-bands .muted{font-size:11px;color:#625f55}
-.at-equalizer-bands button,.at-equalizer-bands input,.at-equalizer-bands select,.at-equalizer-bands textarea{font:inherit;color:inherit}
-.at-equalizer-bands button,.at-equalizer-bands input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-equalizer-bands select,.at-equalizer-bands textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-equalizer-bands button{cursor:pointer}.at-equalizer-bands button:hover{border-color:#181714;background:#eae6da}.at-equalizer-bands button:disabled{opacity:.45;cursor:not-allowed}
-.at-equalizer-bands :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-equalizer-bands [hidden]{display:none!important}
-.at-equalizer-bands input[type=checkbox],.at-equalizer-bands input[type=radio],.at-equalizer-bands input[type=range]{accent-color:#b93a26}
-.at-equalizer-bands .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-equalizer-bands .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-equalizer-bands .stack{display:grid;gap:6px}.at-equalizer-bands .grow{flex:1;min-width:0}
-.at-equalizer-bands .primary,.at-equalizer-bands [aria-pressed=true],.at-equalizer-bands [aria-current=true],.at-equalizer-bands [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-equalizer-bands .primary:hover,.at-equalizer-bands [aria-pressed=true]:hover,.at-equalizer-bands [aria-current=true]:hover,.at-equalizer-bands [aria-selected=true]:hover{background:#34312b}
-.at-equalizer-bands .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-equalizer-bands .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-equalizer-bands .accent{color:#b93a26}.at-equalizer-bands label{cursor:pointer}.at-equalizer-bands output{display:block;font-variant-numeric:tabular-nums}
-.at-equalizer-bands table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-equalizer-bands th,.at-equalizer-bands td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-equalizer-bands th{color:#625f55;font-weight:500}
-.at-equalizer-bands ul{margin:0;padding:0;list-style:none}.at-equalizer-bands li{margin:0}.at-equalizer-bands textarea{width:100%;resize:vertical}
+.at-equalizer-bands{--ink:#e9e6df;--ground:#212224;--mark:#f98c42;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-equalizer-bands *{box-sizing:border-box;min-width:0}
+.at-equalizer-bands>*{flex-shrink:0}
+.at-equalizer-bands :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-equalizer-bands h3{font-size:16px;letter-spacing:-.04em}
+.at-equalizer-bands :is(.muted,small){font-size:11px;opacity:.8}
+.at-equalizer-bands :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-equalizer-bands :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-equalizer-bands :is(button,select,label){cursor:pointer}
+.at-equalizer-bands option{background:var(--ground);color:var(--ink)}
+.at-equalizer-bands button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-equalizer-bands button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-equalizer-bands button:enabled:active{transform:translateY(1px)}
+.at-equalizer-bands button:disabled{opacity:.45;cursor:default}
+.at-equalizer-bands :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-equalizer-bands [hidden]{display:none!important}
+.at-equalizer-bands :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-equalizer-bands .split{justify-content:space-between}
+.at-equalizer-bands :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-equalizer-bands output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-equalizer-bands .bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.at-equalizer-bands .bands label{display:grid;justify-items:center;font:11px ui-monospace,monospace;gap:6px}
+.at-equalizer-bands .bands input{writing-mode:vertical-lr;direction:rtl;width:26px;height:92px;max-width:100%}
+
+.at-equalizer-bands .bands{background:repeating-linear-gradient(0deg,transparent 0 15px,#ffffff1c 15px 16px);padding:5px 0}
+.at-equalizer-bands .bands input{appearance:none;background:#101012;width:6px;height:104px;border:0;padding:0}
+.at-equalizer-bands input::-webkit-slider-thumb{appearance:none;background:linear-gradient(#ddd 45%,#282828 45% 55%,#aaa 55%);width:26px;height:18px;box-shadow:0 2px 4px black}
+.at-equalizer-bands output{color:var(--mark)}
+.at-equalizer-bands h3{font:12px monospace;letter-spacing:.14em;text-transform:uppercase}
 @media(prefers-reduced-motion:reduce){.at-equalizer-bands *,.at-equalizer-bands *::before,.at-equalizer-bands *::after{animation:none!important;transition:none!important}}
-.at-equalizer-bands .bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.at-equalizer-bands .bands label{display:grid;justify-items:center;font:11px ui-monospace,monospace;gap:6px}.at-equalizer-bands .bands input{writing-mode:vertical-lr;direction:rtl;width:26px;height:92px;max-width:100%}</style>
+</style>
 <section class="at-equalizer-bands" aria-label="Equalizer bands">
 <div class="split"><h3>Equalizer</h3><button class="reset">Flat</button></div><div class="bands"><label>60<input type="range" min="-12" max="12" value="3" aria-label="60 Hz gain"><output>+3</output></label><label>250<input type="range" min="-12" max="12" value="1" aria-label="250 Hz gain"><output>+1</output></label><label>1k<input type="range" min="-12" max="12" value="0" aria-label="1 kHz gain"><output>0</output></label><label>4k<input type="range" min="-12" max="12" value="-2" aria-label="4 kHz gain"><output>-2</output></label><label>12k<input type="range" min="-12" max="12" value="2" aria-label="12 kHz gain"><output>+2</output></label></div><p class="muted">Gain in dB · settings preview</p>
 </section>

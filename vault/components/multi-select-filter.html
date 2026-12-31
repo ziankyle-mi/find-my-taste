@@ -1,24 +1,34 @@
 <!-- Select multiple filters and clear them in one operation. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-multi-select-filter{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-multi-select-filter *,.at-multi-select-filter *::before,.at-multi-select-filter *::after{box-sizing:border-box}
-.at-multi-select-filter h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-multi-select-filter p{margin:5px 0}.at-multi-select-filter small,.at-multi-select-filter .muted{font-size:11px;color:#625f55}
-.at-multi-select-filter button,.at-multi-select-filter input,.at-multi-select-filter select,.at-multi-select-filter textarea{font:inherit;color:inherit}
-.at-multi-select-filter button,.at-multi-select-filter input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-multi-select-filter select,.at-multi-select-filter textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-multi-select-filter button{cursor:pointer}.at-multi-select-filter button:hover{border-color:#181714;background:#eae6da}.at-multi-select-filter button:disabled{opacity:.45;cursor:not-allowed}
-.at-multi-select-filter :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-multi-select-filter [hidden]{display:none!important}
-.at-multi-select-filter input[type=checkbox],.at-multi-select-filter input[type=radio],.at-multi-select-filter input[type=range]{accent-color:#b93a26}
-.at-multi-select-filter .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-multi-select-filter .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-multi-select-filter .stack{display:grid;gap:6px}.at-multi-select-filter .grow{flex:1;min-width:0}
-.at-multi-select-filter .primary,.at-multi-select-filter [aria-pressed=true],.at-multi-select-filter [aria-current=true],.at-multi-select-filter [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-multi-select-filter .primary:hover,.at-multi-select-filter [aria-pressed=true]:hover,.at-multi-select-filter [aria-current=true]:hover,.at-multi-select-filter [aria-selected=true]:hover{background:#34312b}
-.at-multi-select-filter .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-multi-select-filter .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-multi-select-filter .accent{color:#b93a26}.at-multi-select-filter label{cursor:pointer}.at-multi-select-filter output{display:block;font-variant-numeric:tabular-nums}
-.at-multi-select-filter table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-multi-select-filter th,.at-multi-select-filter td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-multi-select-filter th{color:#625f55;font-weight:500}
-.at-multi-select-filter ul{margin:0;padding:0;list-style:none}.at-multi-select-filter li{margin:0}.at-multi-select-filter textarea{width:100%;resize:vertical}
+.at-multi-select-filter{--ink:#f7ebe1;--ground:#402322;--mark:#f3b473;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-multi-select-filter *{box-sizing:border-box;min-width:0}
+.at-multi-select-filter>*{flex-shrink:0}
+.at-multi-select-filter :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-multi-select-filter h3{font-size:16px;letter-spacing:-.04em}
+.at-multi-select-filter :is(.muted,small){font-size:11px;opacity:.8}
+.at-multi-select-filter :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-multi-select-filter :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-multi-select-filter :is(button,select,label){cursor:pointer}
+.at-multi-select-filter option{background:var(--ground);color:var(--ink)}
+.at-multi-select-filter button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-multi-select-filter button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-multi-select-filter button:enabled:active{transform:translateY(1px)}
+.at-multi-select-filter button:disabled{opacity:.45;cursor:default}
+.at-multi-select-filter :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-multi-select-filter [hidden]{display:none!important}
+.at-multi-select-filter :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-multi-select-filter .split{justify-content:space-between}
+.at-multi-select-filter .stack{display:grid;gap:5px}
+.at-multi-select-filter :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-multi-select-filter .mono{font:12px ui-monospace,monospace}
+.at-multi-select-filter output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+
+.at-multi-select-filter .stack{grid-template-columns:repeat(2,1fr);gap:12px}
+.at-multi-select-filter label{display:flex;gap:5px;align-items:center;border-bottom:1px solid #91665d;padding:8px 0}
+.at-multi-select-filter label:has(:checked){color:var(--mark);border-color:currentColor}
+.at-multi-select-filter input{margin:0}
+.at-multi-select-filter output{margin-top:10px;color:var(--mark)}
 @media(prefers-reduced-motion:reduce){.at-multi-select-filter *,.at-multi-select-filter *::before,.at-multi-select-filter *::after{animation:none!important;transition:none!important}}
 </style>
 <section class="at-multi-select-filter" aria-label="Multi select filter">

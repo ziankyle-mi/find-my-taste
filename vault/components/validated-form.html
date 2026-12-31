@@ -1,24 +1,34 @@
 <!-- Validate a name and email using native form constraints and show a local completion state. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-validated-form{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-validated-form *,.at-validated-form *::before,.at-validated-form *::after{box-sizing:border-box}
-.at-validated-form h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-validated-form p{margin:5px 0}.at-validated-form small,.at-validated-form .muted{font-size:11px;color:#625f55}
-.at-validated-form button,.at-validated-form input,.at-validated-form select,.at-validated-form textarea{font:inherit;color:inherit}
-.at-validated-form button,.at-validated-form input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-validated-form select,.at-validated-form textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-validated-form button{cursor:pointer}.at-validated-form button:hover{border-color:#181714;background:#eae6da}.at-validated-form button:disabled{opacity:.45;cursor:not-allowed}
-.at-validated-form :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-validated-form [hidden]{display:none!important}
-.at-validated-form input[type=checkbox],.at-validated-form input[type=radio],.at-validated-form input[type=range]{accent-color:#b93a26}
-.at-validated-form .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-validated-form .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-validated-form .stack{display:grid;gap:6px}.at-validated-form .grow{flex:1;min-width:0}
-.at-validated-form .primary,.at-validated-form [aria-pressed=true],.at-validated-form [aria-current=true],.at-validated-form [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-validated-form .primary:hover,.at-validated-form [aria-pressed=true]:hover,.at-validated-form [aria-current=true]:hover,.at-validated-form [aria-selected=true]:hover{background:#34312b}
-.at-validated-form .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-validated-form .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-validated-form .accent{color:#b93a26}.at-validated-form label{cursor:pointer}.at-validated-form output{display:block;font-variant-numeric:tabular-nums}
-.at-validated-form table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-validated-form th,.at-validated-form td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-validated-form th{color:#625f55;font-weight:500}
-.at-validated-form ul{margin:0;padding:0;list-style:none}.at-validated-form li{margin:0}.at-validated-form textarea{width:100%;resize:vertical}
+.at-validated-form{--ink:#152c25;--ground:#e1eee9;--mark:#a12712;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-validated-form *{box-sizing:border-box;min-width:0}
+.at-validated-form>*{flex-shrink:0}
+.at-validated-form :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-validated-form h3{font-size:16px;letter-spacing:-.04em}
+.at-validated-form :is(.muted,small){font-size:11px;opacity:.8}
+.at-validated-form :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-validated-form :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-validated-form :is(button,select,label){cursor:pointer}
+.at-validated-form option{background:var(--ground);color:var(--ink)}
+.at-validated-form button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-validated-form button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-validated-form button:enabled:active{transform:translateY(1px)}
+.at-validated-form button:disabled{opacity:.45;cursor:default}
+.at-validated-form :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-validated-form [hidden]{display:none!important}
+.at-validated-form :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-validated-form .split{justify-content:space-between}
+.at-validated-form .stack{display:grid;gap:5px}
+.at-validated-form :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-validated-form output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+
+.at-validated-form h3{display:none}
+.at-validated-form form label{font:12px monospace;display:grid;grid-template-columns:6ch 1fr;align-items:baseline}
+.at-validated-form input{font:italic 20px Georgia;border-color:#92ada3}
+.at-validated-form form{gap:12px}
+.at-validated-form button{justify-self:end}
+.at-validated-form input::placeholder{color:#50655d}
 @media(prefers-reduced-motion:reduce){.at-validated-form *,.at-validated-form *::before,.at-validated-form *::after{animation:none!important;transition:none!important}}
 </style>
 <section class="at-validated-form" aria-label="Validated form">

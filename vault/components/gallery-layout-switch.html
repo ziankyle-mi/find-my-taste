@@ -1,26 +1,41 @@
 <!-- Switch an original asset collection between usable grid and list layouts. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-gallery-layout-switch{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-gallery-layout-switch *,.at-gallery-layout-switch *::before,.at-gallery-layout-switch *::after{box-sizing:border-box}
-.at-gallery-layout-switch h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-gallery-layout-switch p{margin:5px 0}.at-gallery-layout-switch small,.at-gallery-layout-switch .muted{font-size:11px;color:#625f55}
-.at-gallery-layout-switch button,.at-gallery-layout-switch input,.at-gallery-layout-switch select,.at-gallery-layout-switch textarea{font:inherit;color:inherit}
-.at-gallery-layout-switch button,.at-gallery-layout-switch input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-gallery-layout-switch select,.at-gallery-layout-switch textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-gallery-layout-switch button{cursor:pointer}.at-gallery-layout-switch button:hover{border-color:#181714;background:#eae6da}.at-gallery-layout-switch button:disabled{opacity:.45;cursor:not-allowed}
-.at-gallery-layout-switch :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-gallery-layout-switch [hidden]{display:none!important}
-.at-gallery-layout-switch input[type=checkbox],.at-gallery-layout-switch input[type=radio],.at-gallery-layout-switch input[type=range]{accent-color:#b93a26}
-.at-gallery-layout-switch .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-gallery-layout-switch .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-gallery-layout-switch .stack{display:grid;gap:6px}.at-gallery-layout-switch .grow{flex:1;min-width:0}
-.at-gallery-layout-switch .primary,.at-gallery-layout-switch [aria-pressed=true],.at-gallery-layout-switch [aria-current=true],.at-gallery-layout-switch [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-gallery-layout-switch .primary:hover,.at-gallery-layout-switch [aria-pressed=true]:hover,.at-gallery-layout-switch [aria-current=true]:hover,.at-gallery-layout-switch [aria-selected=true]:hover{background:#34312b}
-.at-gallery-layout-switch .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-gallery-layout-switch .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-gallery-layout-switch .accent{color:#b93a26}.at-gallery-layout-switch label{cursor:pointer}.at-gallery-layout-switch output{display:block;font-variant-numeric:tabular-nums}
-.at-gallery-layout-switch table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-gallery-layout-switch th,.at-gallery-layout-switch td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-gallery-layout-switch th{color:#625f55;font-weight:500}
-.at-gallery-layout-switch ul{margin:0;padding:0;list-style:none}.at-gallery-layout-switch li{margin:0}.at-gallery-layout-switch textarea{width:100%;resize:vertical}
+.at-gallery-layout-switch{--ink:#221826;--ground:#f7f3fc;--mark:#864597;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-gallery-layout-switch *{box-sizing:border-box;min-width:0}
+.at-gallery-layout-switch>*{flex-shrink:0}
+.at-gallery-layout-switch :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-gallery-layout-switch h3{font-size:16px;letter-spacing:-.04em}
+.at-gallery-layout-switch :is(.muted,small){font-size:11px;opacity:.8}
+.at-gallery-layout-switch :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-gallery-layout-switch :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-gallery-layout-switch :is(button,select,label){cursor:pointer}
+.at-gallery-layout-switch option{background:var(--ground);color:var(--ink)}
+.at-gallery-layout-switch button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-gallery-layout-switch button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-gallery-layout-switch button:enabled:active{transform:translateY(1px)}
+.at-gallery-layout-switch button:disabled{opacity:.45;cursor:default}
+.at-gallery-layout-switch :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-gallery-layout-switch [hidden]{display:none!important}
+.at-gallery-layout-switch :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-gallery-layout-switch .split{justify-content:space-between}
+.at-gallery-layout-switch .row{flex-wrap:wrap}
+.at-gallery-layout-switch :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-gallery-layout-switch output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-gallery-layout-switch .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.at-gallery-layout-switch .tiles>div{display:grid;gap:3px;min-width:0}
+.at-gallery-layout-switch i{aspect-ratio:1;display:block;background:repeating-linear-gradient(45deg,var(--c) 0 13px,#e3dfd0 13px 16px)}
+.at-gallery-layout-switch small{display:block}
+.at-gallery-layout-switch.list .tiles{grid-template-columns:1fr}
+.at-gallery-layout-switch.list .tiles>div{grid-template-columns:34px 1fr;align-items:center}
+.at-gallery-layout-switch.list i{width:34px}
+
+.at-gallery-layout-switch i{background:var(--c);max-height:90px;width:100%}
+.at-gallery-layout-switch .tiles>div:nth-child(2) i{clip-path:ellipse(48% 50%)}
+.at-gallery-layout-switch .tiles>div:nth-child(3) i{background:repeating-linear-gradient(-45deg,var(--c) 0 6px,transparent 6px 10px)}
+.at-gallery-layout-switch.list i{aspect-ratio:1}
+.at-gallery-layout-switch .tiles{gap:12px}
 @media(prefers-reduced-motion:reduce){.at-gallery-layout-switch *,.at-gallery-layout-switch *::before,.at-gallery-layout-switch *::after{animation:none!important;transition:none!important}}
-.at-gallery-layout-switch .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.at-gallery-layout-switch .tiles>div{display:grid;gap:3px;min-width:0}.at-gallery-layout-switch i{aspect-ratio:1;display:block;background:repeating-linear-gradient(45deg,var(--c) 0 13px,#e3dfd0 13px 16px)}.at-gallery-layout-switch small{display:block}.at-gallery-layout-switch.list .tiles{grid-template-columns:1fr}.at-gallery-layout-switch.list .tiles>div{grid-template-columns:34px 1fr;align-items:center}.at-gallery-layout-switch.list i{width:34px}</style>
+</style>
 <section class="at-gallery-layout-switch" aria-label="Gallery layout switch">
 <div class="split"><h3>Asset library</h3><div class="row"><button data-layout="grid" aria-pressed="true">Grid</button><button data-layout="list" aria-pressed="false">List</button></div></div><div class="tiles"><div><i style="--c:#b93a26"></i><span>Vermilion<small>SVG · 8 KB</small></span></div><div><i style="--c:#324257"></i><span>Midnight<small>SVG · 4 KB</small></span></div><div><i style="--c:#a39976"></i><span>Canvas<small>SVG · 6 KB</small></span></div></div>
 </section>

@@ -1,26 +1,34 @@
 <!-- Draw with pointer or touch on a canvas, change ink, and clear the result. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-drawing-pad{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-drawing-pad *,.at-drawing-pad *::before,.at-drawing-pad *::after{box-sizing:border-box}
-.at-drawing-pad h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-drawing-pad p{margin:5px 0}.at-drawing-pad small,.at-drawing-pad .muted{font-size:11px;color:#625f55}
-.at-drawing-pad button,.at-drawing-pad input,.at-drawing-pad select,.at-drawing-pad textarea{font:inherit;color:inherit}
-.at-drawing-pad button,.at-drawing-pad input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-drawing-pad select,.at-drawing-pad textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-drawing-pad button{cursor:pointer}.at-drawing-pad button:hover{border-color:#181714;background:#eae6da}.at-drawing-pad button:disabled{opacity:.45;cursor:not-allowed}
-.at-drawing-pad :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-drawing-pad [hidden]{display:none!important}
-.at-drawing-pad input[type=checkbox],.at-drawing-pad input[type=radio],.at-drawing-pad input[type=range]{accent-color:#b93a26}
-.at-drawing-pad .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-drawing-pad .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-drawing-pad .stack{display:grid;gap:6px}.at-drawing-pad .grow{flex:1;min-width:0}
-.at-drawing-pad .primary,.at-drawing-pad [aria-pressed=true],.at-drawing-pad [aria-current=true],.at-drawing-pad [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-drawing-pad .primary:hover,.at-drawing-pad [aria-pressed=true]:hover,.at-drawing-pad [aria-current=true]:hover,.at-drawing-pad [aria-selected=true]:hover{background:#34312b}
-.at-drawing-pad .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-drawing-pad .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-drawing-pad .accent{color:#b93a26}.at-drawing-pad label{cursor:pointer}.at-drawing-pad output{display:block;font-variant-numeric:tabular-nums}
-.at-drawing-pad table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-drawing-pad th,.at-drawing-pad td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-drawing-pad th{color:#625f55;font-weight:500}
-.at-drawing-pad ul{margin:0;padding:0;list-style:none}.at-drawing-pad li{margin:0}.at-drawing-pad textarea{width:100%;resize:vertical}
+.at-drawing-pad{--ink:#1f3258;--ground:#f9fbff;--mark:#b93a26;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-drawing-pad *{box-sizing:border-box;min-width:0}
+.at-drawing-pad>*{flex-shrink:0}
+.at-drawing-pad :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-drawing-pad h3{font-size:16px;letter-spacing:-.04em}
+.at-drawing-pad :is(.muted,small){font-size:11px;opacity:.8}
+.at-drawing-pad :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-drawing-pad :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-drawing-pad :is(button,select,label){cursor:pointer}
+.at-drawing-pad option{background:var(--ground);color:var(--ink)}
+.at-drawing-pad button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-drawing-pad button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-drawing-pad button:enabled:active{transform:translateY(1px)}
+.at-drawing-pad button:disabled{opacity:.45;cursor:default}
+.at-drawing-pad :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-drawing-pad [hidden]{display:none!important}
+.at-drawing-pad :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-drawing-pad .split{justify-content:space-between}
+.at-drawing-pad .row{flex-wrap:wrap}
+.at-drawing-pad :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-drawing-pad output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-drawing-pad canvas{display:block;width:100%;height:auto;background:#fffdf7;border:1px solid #c9c4b9;touch-action:none;cursor:crosshair}
+.at-drawing-pad input[type=color]{width:27px;height:27px;padding:2px;border:1px solid #bcb7ab}
+
+.at-drawing-pad canvas{background:radial-gradient(#99aed1 1px,transparent 1px) 0 0/15px 15px;border:0;height:136px}
+.at-drawing-pad h3{font:italic 24px Georgia}
+.at-drawing-pad input[type=color]{border:none;padding:0}
 @media(prefers-reduced-motion:reduce){.at-drawing-pad *,.at-drawing-pad *::before,.at-drawing-pad *::after{animation:none!important;transition:none!important}}
-.at-drawing-pad canvas{display:block;width:100%;height:auto;background:#fffdf7;border:1px solid #c9c4b9;touch-action:none;cursor:crosshair}.at-drawing-pad input[type=color]{width:27px;height:27px;padding:2px;border:1px solid #bcb7ab}</style>
+</style>
 <section class="at-drawing-pad" aria-label="Drawing pad">
 <div class="split"><h3>Ink canvas</h3><div class="row"><input type="color" value="#b93a26" aria-label="Ink color"><button class="clear">Clear</button></div></div><canvas width="320" height="140" aria-label="Drawing canvas" tabindex="0"></canvas><p class="muted">Draw with pointer or touch. Arrow keys draw from the center.</p>
 </section>

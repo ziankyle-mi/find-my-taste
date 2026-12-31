@@ -1,28 +1,35 @@
 <!-- Expandable long text with an accessible expanded state and no layout hacks. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-expandable-description{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-expandable-description *,.at-expandable-description *::before,.at-expandable-description *::after{box-sizing:border-box}
-.at-expandable-description h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-expandable-description p{margin:5px 0}.at-expandable-description small,.at-expandable-description .muted{font-size:11px;color:#625f55}
-.at-expandable-description button,.at-expandable-description input,.at-expandable-description select,.at-expandable-description textarea{font:inherit;color:inherit}
-.at-expandable-description button,.at-expandable-description input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-expandable-description select,.at-expandable-description textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-expandable-description button{cursor:pointer}.at-expandable-description button:hover{border-color:#181714;background:#eae6da}.at-expandable-description button:disabled{opacity:.45;cursor:not-allowed}
-.at-expandable-description :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-expandable-description [hidden]{display:none!important}
-.at-expandable-description input[type=checkbox],.at-expandable-description input[type=radio],.at-expandable-description input[type=range]{accent-color:#b93a26}
-.at-expandable-description .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-expandable-description .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-expandable-description .stack{display:grid;gap:6px}.at-expandable-description .grow{flex:1;min-width:0}
-.at-expandable-description .primary,.at-expandable-description [aria-pressed=true],.at-expandable-description [aria-current=true],.at-expandable-description [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-expandable-description .primary:hover,.at-expandable-description [aria-pressed=true]:hover,.at-expandable-description [aria-current=true]:hover,.at-expandable-description [aria-selected=true]:hover{background:#34312b}
-.at-expandable-description .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-expandable-description .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-expandable-description .accent{color:#b93a26}.at-expandable-description label{cursor:pointer}.at-expandable-description output{display:block;font-variant-numeric:tabular-nums}
-.at-expandable-description table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-expandable-description th,.at-expandable-description td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-expandable-description th{color:#625f55;font-weight:500}
-.at-expandable-description ul{margin:0;padding:0;list-style:none}.at-expandable-description li{margin:0}.at-expandable-description textarea{width:100%;resize:vertical}
+.at-expandable-description{--ink:#1e332c;--ground:#e9eeea;--mark:#17543c;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-expandable-description *{box-sizing:border-box;min-width:0}
+.at-expandable-description>*{flex-shrink:0}
+.at-expandable-description :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-expandable-description h3{font-size:16px;letter-spacing:-.04em}
+.at-expandable-description :is(.muted,small){font-size:11px;opacity:.8}
+.at-expandable-description :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-expandable-description :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-expandable-description :is(button,select,label){cursor:pointer}
+.at-expandable-description option{background:var(--ground);color:var(--ink)}
+.at-expandable-description button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-expandable-description button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-expandable-description button:enabled:active{transform:translateY(1px)}
+.at-expandable-description button:disabled{opacity:.45;cursor:default}
+.at-expandable-description :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-expandable-description [hidden]{display:none!important}
+.at-expandable-description :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-expandable-description .split{justify-content:space-between}
+.at-expandable-description :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-expandable-description output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+
+.at-expandable-description h3{font:italic 32px Georgia;letter-spacing:-.06em}
+.at-expandable-description .description{font:16px/1.4 Georgia;max-width:38ch;max-height:126px;overflow:auto}
+.at-expandable-description button{align-self:start;border-bottom:1px solid}
+.at-expandable-description .extra{color:var(--mark)}
 @media(prefers-reduced-motion:reduce){.at-expandable-description *,.at-expandable-description *::before,.at-expandable-description *::after{animation:none!important;transition:none!important}}
 </style>
 <section class="at-expandable-description" aria-label="Expandable description">
-<h3>Field notes</h3><p class="description">A small study of negative space, proportional type, and quiet transitions. <span class="extra" hidden>Each frame uses a restrained palette and aligns the same focal element across cuts. The aim is to make the work clearer, not make the interface louder.</span></p><button class="more" aria-expanded="false">Read more ↓</button>
+<h3>Field notes</h3><p class="description">A small study of negative space, proportional type, and quiet transitions. <span class="extra" hidden>Watch the focal point across cuts. The light shifts, but your eye stays on the same line.</span></p><button class="more" aria-expanded="false">Read more ↓</button>
 </section>
 <script>
 (() => {

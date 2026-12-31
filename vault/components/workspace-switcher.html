@@ -1,24 +1,36 @@
 <!-- Switch projects and retain independent selected states. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-workspace-switcher{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-workspace-switcher *,.at-workspace-switcher *::before,.at-workspace-switcher *::after{box-sizing:border-box}
-.at-workspace-switcher h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-workspace-switcher p{margin:5px 0}.at-workspace-switcher small,.at-workspace-switcher .muted{font-size:11px;color:#625f55}
-.at-workspace-switcher button,.at-workspace-switcher input,.at-workspace-switcher select,.at-workspace-switcher textarea{font:inherit;color:inherit}
-.at-workspace-switcher button,.at-workspace-switcher input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-workspace-switcher select,.at-workspace-switcher textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-workspace-switcher button{cursor:pointer}.at-workspace-switcher button:hover{border-color:#181714;background:#eae6da}.at-workspace-switcher button:disabled{opacity:.45;cursor:not-allowed}
-.at-workspace-switcher :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-workspace-switcher [hidden]{display:none!important}
-.at-workspace-switcher input[type=checkbox],.at-workspace-switcher input[type=radio],.at-workspace-switcher input[type=range]{accent-color:#b93a26}
-.at-workspace-switcher .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-workspace-switcher .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-workspace-switcher .stack{display:grid;gap:6px}.at-workspace-switcher .grow{flex:1;min-width:0}
-.at-workspace-switcher .primary,.at-workspace-switcher [aria-pressed=true],.at-workspace-switcher [aria-current=true],.at-workspace-switcher [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-workspace-switcher .primary:hover,.at-workspace-switcher [aria-pressed=true]:hover,.at-workspace-switcher [aria-current=true]:hover,.at-workspace-switcher [aria-selected=true]:hover{background:#34312b}
-.at-workspace-switcher .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-workspace-switcher .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-workspace-switcher .accent{color:#b93a26}.at-workspace-switcher label{cursor:pointer}.at-workspace-switcher output{display:block;font-variant-numeric:tabular-nums}
-.at-workspace-switcher table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-workspace-switcher th,.at-workspace-switcher td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-workspace-switcher th{color:#625f55;font-weight:500}
-.at-workspace-switcher ul{margin:0;padding:0;list-style:none}.at-workspace-switcher li{margin:0}.at-workspace-switcher textarea{width:100%;resize:vertical}
+.at-workspace-switcher{--ink:#13251e;--ground:#d4eadf;--mark:#194432;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-workspace-switcher *{box-sizing:border-box;min-width:0}
+.at-workspace-switcher>*{flex-shrink:0}
+.at-workspace-switcher :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-workspace-switcher h3{font-size:16px;letter-spacing:-.04em}
+.at-workspace-switcher :is(.muted,small){font-size:11px;opacity:.8}
+.at-workspace-switcher :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-workspace-switcher :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-workspace-switcher :is(button,select,label){cursor:pointer}
+.at-workspace-switcher option{background:var(--ground);color:var(--ink)}
+.at-workspace-switcher button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-workspace-switcher button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-workspace-switcher button:enabled:active{transform:translateY(1px)}
+.at-workspace-switcher button:disabled{opacity:.45;cursor:default}
+.at-workspace-switcher :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-workspace-switcher [hidden]{display:none!important}
+.at-workspace-switcher :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-workspace-switcher .split{justify-content:space-between}
+.at-workspace-switcher .row{flex-wrap:wrap}
+.at-workspace-switcher :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-workspace-switcher .mono{font:12px ui-monospace,monospace}
+.at-workspace-switcher output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+
+.at-workspace-switcher h3,.at-workspace-switcher .name{display:none}
+.at-workspace-switcher select{font:650 clamp(24px,12cqw,46px) system-ui;letter-spacing:-.06em;border:none}
+.at-workspace-switcher .rule{display:grid;grid-template-columns:1fr auto;gap:10px}
+.at-workspace-switcher .note{grid-area:1/1}
+.at-workspace-switcher .row,.at-workspace-switcher .status{grid-column:1/-1}
+.at-workspace-switcher:has(option:nth-child(2):checked){--ink:#f9f9fa;--ground:#191a1b}
+.at-workspace-switcher:has(option:nth-child(3):checked){--ink:#28325b;--ground:#ffe59a}
 @media(prefers-reduced-motion:reduce){.at-workspace-switcher *,.at-workspace-switcher *::before,.at-workspace-switcher *::after{animation:none!important;transition:none!important}}
 </style>
 <section class="at-workspace-switcher" aria-label="Workspace switcher">

@@ -1,26 +1,40 @@
 <!-- Move tasks between real board columns and display live counts. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-kanban-board-transfer{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-kanban-board-transfer *,.at-kanban-board-transfer *::before,.at-kanban-board-transfer *::after{box-sizing:border-box}
-.at-kanban-board-transfer h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-kanban-board-transfer p{margin:5px 0}.at-kanban-board-transfer small,.at-kanban-board-transfer .muted{font-size:11px;color:#625f55}
-.at-kanban-board-transfer button,.at-kanban-board-transfer input,.at-kanban-board-transfer select,.at-kanban-board-transfer textarea{font:inherit;color:inherit}
-.at-kanban-board-transfer button,.at-kanban-board-transfer input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-kanban-board-transfer select,.at-kanban-board-transfer textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-kanban-board-transfer button{cursor:pointer}.at-kanban-board-transfer button:hover{border-color:#181714;background:#eae6da}.at-kanban-board-transfer button:disabled{opacity:.45;cursor:not-allowed}
-.at-kanban-board-transfer :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-kanban-board-transfer [hidden]{display:none!important}
-.at-kanban-board-transfer input[type=checkbox],.at-kanban-board-transfer input[type=radio],.at-kanban-board-transfer input[type=range]{accent-color:#b93a26}
-.at-kanban-board-transfer .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-kanban-board-transfer .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-kanban-board-transfer .stack{display:grid;gap:6px}.at-kanban-board-transfer .grow{flex:1;min-width:0}
-.at-kanban-board-transfer .primary,.at-kanban-board-transfer [aria-pressed=true],.at-kanban-board-transfer [aria-current=true],.at-kanban-board-transfer [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-kanban-board-transfer .primary:hover,.at-kanban-board-transfer [aria-pressed=true]:hover,.at-kanban-board-transfer [aria-current=true]:hover,.at-kanban-board-transfer [aria-selected=true]:hover{background:#34312b}
-.at-kanban-board-transfer .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-kanban-board-transfer .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-kanban-board-transfer .accent{color:#b93a26}.at-kanban-board-transfer label{cursor:pointer}.at-kanban-board-transfer output{display:block;font-variant-numeric:tabular-nums}
-.at-kanban-board-transfer table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-kanban-board-transfer th,.at-kanban-board-transfer td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-kanban-board-transfer th{color:#625f55;font-weight:500}
-.at-kanban-board-transfer ul{margin:0;padding:0;list-style:none}.at-kanban-board-transfer li{margin:0}.at-kanban-board-transfer textarea{width:100%;resize:vertical}
+.at-kanban-board-transfer{--ink:#282c33;--ground:#f8f9fb;--mark:#233990;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-kanban-board-transfer *{box-sizing:border-box;min-width:0}
+.at-kanban-board-transfer>*{flex-shrink:0}
+.at-kanban-board-transfer :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-kanban-board-transfer h3{font-size:16px;letter-spacing:-.04em}
+.at-kanban-board-transfer :is(.muted,small){font-size:11px;opacity:.8}
+.at-kanban-board-transfer :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-kanban-board-transfer :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-kanban-board-transfer :is(button,select,label){cursor:pointer}
+.at-kanban-board-transfer option{background:var(--ground);color:var(--ink)}
+.at-kanban-board-transfer button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-kanban-board-transfer button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-kanban-board-transfer button:enabled:active{transform:translateY(1px)}
+.at-kanban-board-transfer button:disabled{opacity:.45;cursor:default}
+.at-kanban-board-transfer :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-kanban-board-transfer [hidden]{display:none!important}
+.at-kanban-board-transfer :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-kanban-board-transfer .split{justify-content:space-between}
+.at-kanban-board-transfer :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-kanban-board-transfer output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-kanban-board-transfer .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.at-kanban-board-transfer .lane{min-height:112px;background:#eae5d9;padding:5px;min-width:0}
+.at-kanban-board-transfer .lane small{display:block;font:10px ui-monospace,monospace;margin-bottom:6px}
+.at-kanban-board-transfer .lane button{width:100%;text-align:left;margin-bottom:5px;font-size:11px;padding:4px;overflow-wrap:anywhere}
+
+.at-kanban-board-transfer .lane{background:transparent;padding:0;border-top:3px solid #6e7885}
+.at-kanban-board-transfer .lane:nth-child(2){border-color:#394eca}
+.at-kanban-board-transfer .lane:last-child{border-color:#168864}
+.at-kanban-board-transfer .lane small{margin:8px 0}
+.at-kanban-board-transfer .lane button{border:0;background:#e0e5ed;padding:8px 5px;font-size:12px}
+.at-kanban-board-transfer .lane:nth-child(2) button{background:#dfe3fe}
+.at-kanban-board-transfer .lane:last-child button{background:#ccefe0}
+.at-kanban-board-transfer h3{display:none}
 @media(prefers-reduced-motion:reduce){.at-kanban-board-transfer *,.at-kanban-board-transfer *::before,.at-kanban-board-transfer *::after{animation:none!important;transition:none!important}}
-.at-kanban-board-transfer .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.at-kanban-board-transfer .lane{min-height:112px;background:#eae5d9;padding:5px;min-width:0}.at-kanban-board-transfer .lane small{display:block;font:10px ui-monospace,monospace;margin-bottom:6px}.at-kanban-board-transfer .lane button{width:100%;text-align:left;margin-bottom:5px;font-size:11px;padding:4px;overflow-wrap:anywhere}</style>
+</style>
 <section class="at-kanban-board-transfer" aria-label="Kanban board transfer">
 <h3>Project board</h3><div class="board"><div class="lane" data-lane="0"><small>TO DO <b>2</b></small><button data-task="Brief">Brief →</button><button data-task="Assets">Assets →</button></div><div class="lane" data-lane="1"><small>DOING <b>1</b></small><button data-task="Preview">Preview →</button></div><div class="lane" data-lane="2"><small>DONE <b>0</b></small></div></div><p class="muted status" role="status">Click a task to move it to the next column.</p>
 </section>

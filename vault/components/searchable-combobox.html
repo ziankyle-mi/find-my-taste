@@ -1,26 +1,37 @@
 <!-- Filter options and choose an item with keyboard or pointer. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-searchable-combobox{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-searchable-combobox *,.at-searchable-combobox *::before,.at-searchable-combobox *::after{box-sizing:border-box}
-.at-searchable-combobox h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-searchable-combobox p{margin:5px 0}.at-searchable-combobox small,.at-searchable-combobox .muted{font-size:11px;color:#625f55}
-.at-searchable-combobox button,.at-searchable-combobox input,.at-searchable-combobox select,.at-searchable-combobox textarea{font:inherit;color:inherit}
-.at-searchable-combobox button,.at-searchable-combobox input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-searchable-combobox select,.at-searchable-combobox textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-searchable-combobox button{cursor:pointer}.at-searchable-combobox button:hover{border-color:#181714;background:#eae6da}.at-searchable-combobox button:disabled{opacity:.45;cursor:not-allowed}
-.at-searchable-combobox :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-searchable-combobox [hidden]{display:none!important}
-.at-searchable-combobox input[type=checkbox],.at-searchable-combobox input[type=radio],.at-searchable-combobox input[type=range]{accent-color:#b93a26}
-.at-searchable-combobox .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-searchable-combobox .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-searchable-combobox .stack{display:grid;gap:6px}.at-searchable-combobox .grow{flex:1;min-width:0}
-.at-searchable-combobox .primary,.at-searchable-combobox [aria-pressed=true],.at-searchable-combobox [aria-current=true],.at-searchable-combobox [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-searchable-combobox .primary:hover,.at-searchable-combobox [aria-pressed=true]:hover,.at-searchable-combobox [aria-current=true]:hover,.at-searchable-combobox [aria-selected=true]:hover{background:#34312b}
-.at-searchable-combobox .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-searchable-combobox .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-searchable-combobox .accent{color:#b93a26}.at-searchable-combobox label{cursor:pointer}.at-searchable-combobox output{display:block;font-variant-numeric:tabular-nums}
-.at-searchable-combobox table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-searchable-combobox th,.at-searchable-combobox td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-searchable-combobox th{color:#625f55;font-weight:500}
-.at-searchable-combobox ul{margin:0;padding:0;list-style:none}.at-searchable-combobox li{margin:0}.at-searchable-combobox textarea{width:100%;resize:vertical}
+.at-searchable-combobox{--ink:#131313;--ground:#f6f6f6;--mark:#404040;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-searchable-combobox *{box-sizing:border-box;min-width:0}
+.at-searchable-combobox>*{flex-shrink:0}
+.at-searchable-combobox :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-searchable-combobox h3{font-size:16px;letter-spacing:-.04em}
+.at-searchable-combobox :is(.muted,small){font-size:11px;opacity:.8}
+.at-searchable-combobox :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-searchable-combobox :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-searchable-combobox :is(button,select,label){cursor:pointer}
+.at-searchable-combobox option{background:var(--ground);color:var(--ink)}
+.at-searchable-combobox button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-searchable-combobox button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-searchable-combobox button:enabled:active{transform:translateY(1px)}
+.at-searchable-combobox button:disabled{opacity:.45;cursor:default}
+.at-searchable-combobox :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-searchable-combobox [hidden]{display:none!important}
+.at-searchable-combobox :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-searchable-combobox .split{justify-content:space-between}
+.at-searchable-combobox .row{flex-wrap:wrap}
+.at-searchable-combobox .stack{display:grid;gap:5px}
+.at-searchable-combobox :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-searchable-combobox output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-searchable-combobox .options{max-height:112px;overflow:auto;margin-top:5px}
+.at-searchable-combobox .options button{text-align:left}
+
+.at-searchable-combobox h3{display:none}
+.at-searchable-combobox .search{font-size:22px;letter-spacing:-.04em}
+.at-searchable-combobox .options{gap:0;max-height:135px}
+.at-searchable-combobox .options button{padding:5px 8px;font-size:16px}
+.at-searchable-combobox .options button[aria-selected=true]:after{content:'↵';float:right}
 @media(prefers-reduced-motion:reduce){.at-searchable-combobox *,.at-searchable-combobox *::before,.at-searchable-combobox *::after{animation:none!important;transition:none!important}}
-.at-searchable-combobox .options{max-height:112px;overflow:auto;margin-top:5px}.at-searchable-combobox .options button{text-align:left}</style>
+</style>
 <section class="at-searchable-combobox" aria-label="Searchable combobox">
 <h3>Choose a font</h3><input class="search" placeholder="Search typefaces" aria-label="Search typefaces" aria-expanded="true" style="width:100%"><div class="options stack" role="listbox" aria-label="Matching typefaces"></div><output class="muted rule" aria-live="polite">Nothing selected</output>
 </section>
@@ -30,8 +41,13 @@
   const q = selector => root.querySelector(selector)
   const qa = selector => [...root.querySelectorAll(selector)]
 const options=['Inter','DIN Condensed','Newsreader','IBM Plex Mono','Instrument Serif','Manrope'];let visible=options,active=0
-function render(){visible=options.filter(x=>x.toLowerCase().includes(q('.search').value.toLowerCase()));active=Math.min(active,visible.length-1);q('.options').replaceChildren(...visible.map((name,i)=>{const b=document.createElement('button');b.textContent=name;b.type='button';b.setAttribute('role','option');b.setAttribute('aria-selected',String(i===active));b.onclick=()=>choose(i);return b}));if(!visible.length)q('.options').textContent='No matches'}
+function render(){visible=options.filter(x=>x.toLowerCase().includes(q('.search').value.toLowerCase()));active=Math.max(0,Math.min(active,visible.length-1));q('.options').replaceChildren(...visible.map((name,i)=>{const b=document.createElement('button');b.textContent=name;b.type='button';b.setAttribute('role','option');b.setAttribute('aria-selected',String(i===active));b.onclick=()=>choose(i);return b}));if(!visible.length)q('.options').textContent='No matches'}
 function choose(i){if(!visible[i])return;q('output').textContent='Selected: '+visible[i];q('.search').value=visible[i];render()}
-q('.search').oninput=()=>{active=0;render()};q('.search').onkeydown=e=>{if(['ArrowDown','ArrowUp','Enter'].includes(e.key)){e.preventDefault();if(e.key==='Enter')choose(active);else if(visible.length){active=(Math.max(0,active)+(e.key==='ArrowDown'?1:visible.length-1))%visible.length;qa('.options button').forEach((b,i)=>b.setAttribute('aria-selected',String(i===active)))}}};render()
+q('.search').oninput=()=>{active=0;render()};q('.search').onkeydown=e=>{if(['ArrowDown','ArrowUp','Enter'].includes(e.key)){e.preventDefault();if(e.key==='Enter')choose(active);else if(visible.length){active=(Math.max(0,active)+(e.key==='ArrowDown'?1:visible.length-1))%visible.length;qa('.options button').forEach((b,i)=>b.setAttribute('aria-selected',String(i===active)))
+const items=qa('.options button')
+const box=q('.options')
+const delta=items[active].getBoundingClientRect().top-box.getBoundingClientRect().top
+if(delta<0)box.scrollTop+=delta
+else if(delta+items[active].offsetHeight>box.clientHeight)box.scrollTop+=delta+items[active].offsetHeight-box.clientHeight}}};render()
 })()
 </script>

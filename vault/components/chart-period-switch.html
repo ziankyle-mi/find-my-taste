@@ -1,28 +1,39 @@
 <!-- Compare a sample time series across periods with a real rendered bar chart. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-chart-period-switch{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-chart-period-switch *,.at-chart-period-switch *::before,.at-chart-period-switch *::after{box-sizing:border-box}
-.at-chart-period-switch h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-chart-period-switch p{margin:5px 0}.at-chart-period-switch small,.at-chart-period-switch .muted{font-size:11px;color:#625f55}
-.at-chart-period-switch button,.at-chart-period-switch input,.at-chart-period-switch select,.at-chart-period-switch textarea{font:inherit;color:inherit}
-.at-chart-period-switch button,.at-chart-period-switch input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-chart-period-switch select,.at-chart-period-switch textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-chart-period-switch button{cursor:pointer}.at-chart-period-switch button:hover{border-color:#181714;background:#eae6da}.at-chart-period-switch button:disabled{opacity:.45;cursor:not-allowed}
-.at-chart-period-switch :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-chart-period-switch [hidden]{display:none!important}
-.at-chart-period-switch input[type=checkbox],.at-chart-period-switch input[type=radio],.at-chart-period-switch input[type=range]{accent-color:#b93a26}
-.at-chart-period-switch .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-chart-period-switch .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-chart-period-switch .stack{display:grid;gap:6px}.at-chart-period-switch .grow{flex:1;min-width:0}
-.at-chart-period-switch .primary,.at-chart-period-switch [aria-pressed=true],.at-chart-period-switch [aria-current=true],.at-chart-period-switch [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-chart-period-switch .primary:hover,.at-chart-period-switch [aria-pressed=true]:hover,.at-chart-period-switch [aria-current=true]:hover,.at-chart-period-switch [aria-selected=true]:hover{background:#34312b}
-.at-chart-period-switch .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-chart-period-switch .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-chart-period-switch .accent{color:#b93a26}.at-chart-period-switch label{cursor:pointer}.at-chart-period-switch output{display:block;font-variant-numeric:tabular-nums}
-.at-chart-period-switch table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-chart-period-switch th,.at-chart-period-switch td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-chart-period-switch th{color:#625f55;font-weight:500}
-.at-chart-period-switch ul{margin:0;padding:0;list-style:none}.at-chart-period-switch li{margin:0}.at-chart-period-switch textarea{width:100%;resize:vertical}
+.at-chart-period-switch{--ink:#17392e;--ground:#e6f6ed;--mark:#007853;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-chart-period-switch *{box-sizing:border-box;min-width:0}
+.at-chart-period-switch>*{flex-shrink:0}
+.at-chart-period-switch :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-chart-period-switch h3{font-size:16px;letter-spacing:-.04em}
+.at-chart-period-switch :is(.muted,small){font-size:11px;opacity:.8}
+.at-chart-period-switch :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-chart-period-switch :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-chart-period-switch :is(button,select,label){cursor:pointer}
+.at-chart-period-switch option{background:var(--ground);color:var(--ink)}
+.at-chart-period-switch button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-chart-period-switch button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-chart-period-switch button:enabled:active{transform:translateY(1px)}
+.at-chart-period-switch button:disabled{opacity:.45;cursor:default}
+.at-chart-period-switch :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-chart-period-switch [hidden]{display:none!important}
+.at-chart-period-switch :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-chart-period-switch .split{justify-content:space-between}
+.at-chart-period-switch .row{flex-wrap:wrap}
+.at-chart-period-switch :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-chart-period-switch .mono{font:12px ui-monospace,monospace}
+.at-chart-period-switch output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-chart-period-switch .bars{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:5px;height:95px;border-bottom:1px solid #bcb7ab;margin-top:7px}
+.at-chart-period-switch .bars button{min-height:0;background:#b93a26;border:0;padding:0;border-radius:0}
+.at-chart-period-switch .bars button:hover{background:#25221e}
+
+.at-chart-period-switch .total{font:600 clamp(16px,6.5cqw,28px)/1 system-ui;letter-spacing:-.05em}
+.at-chart-period-switch .bars{background:repeating-linear-gradient(0deg,#2b553a25 0 1px,transparent 1px 24px);gap:3%}
+.at-chart-period-switch .bars button{background:var(--mark)}
+.at-chart-period-switch .bars button:hover{background:#133328}
 @media(prefers-reduced-motion:reduce){.at-chart-period-switch *,.at-chart-period-switch *::before,.at-chart-period-switch *::after{animation:none!important;transition:none!important}}
-.at-chart-period-switch .bars{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:5px;height:95px;border-bottom:1px solid #bcb7ab;margin-top:7px}.at-chart-period-switch .bars button{min-height:0;background:#b93a26;border:0;padding:0;border-radius:0}.at-chart-period-switch .bars button:hover{background:#25221e}</style>
+</style>
 <section class="at-chart-period-switch" aria-label="Chart period switch">
-<div class="split"><h3>Weekly activity</h3><div class="row"><button data-period="week" aria-pressed="true">7d</button><button data-period="month" aria-pressed="false">30d</button></div></div><div class="split"><output class="total mono">—</output><small>Sample events</small></div><div class="bars" role="group" aria-label="Activity chart"></div>
+<div class="split"><h3>Activity</h3><div class="row"><button data-period="week" aria-pressed="true">7d</button><button data-period="month" aria-pressed="false">30d</button></div></div><div class="split"><output class="total mono">—</output><small>Sample events</small></div><div class="bars" role="group" aria-label="Activity chart"></div>
 </section>
 <script>
 (() => {

@@ -1,26 +1,37 @@
 <!-- Drag a movable object onto grid cells or reposition it with arrow keys. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-snap-grid-position{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-snap-grid-position *,.at-snap-grid-position *::before,.at-snap-grid-position *::after{box-sizing:border-box}
-.at-snap-grid-position h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-snap-grid-position p{margin:5px 0}.at-snap-grid-position small,.at-snap-grid-position .muted{font-size:11px;color:#625f55}
-.at-snap-grid-position button,.at-snap-grid-position input,.at-snap-grid-position select,.at-snap-grid-position textarea{font:inherit;color:inherit}
-.at-snap-grid-position button,.at-snap-grid-position input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-snap-grid-position select,.at-snap-grid-position textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-snap-grid-position button{cursor:pointer}.at-snap-grid-position button:hover{border-color:#181714;background:#eae6da}.at-snap-grid-position button:disabled{opacity:.45;cursor:not-allowed}
-.at-snap-grid-position :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-snap-grid-position [hidden]{display:none!important}
-.at-snap-grid-position input[type=checkbox],.at-snap-grid-position input[type=radio],.at-snap-grid-position input[type=range]{accent-color:#b93a26}
-.at-snap-grid-position .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-snap-grid-position .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-snap-grid-position .stack{display:grid;gap:6px}.at-snap-grid-position .grow{flex:1;min-width:0}
-.at-snap-grid-position .primary,.at-snap-grid-position [aria-pressed=true],.at-snap-grid-position [aria-current=true],.at-snap-grid-position [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-snap-grid-position .primary:hover,.at-snap-grid-position [aria-pressed=true]:hover,.at-snap-grid-position [aria-current=true]:hover,.at-snap-grid-position [aria-selected=true]:hover{background:#34312b}
-.at-snap-grid-position .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-snap-grid-position .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-snap-grid-position .accent{color:#b93a26}.at-snap-grid-position label{cursor:pointer}.at-snap-grid-position output{display:block;font-variant-numeric:tabular-nums}
-.at-snap-grid-position table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-snap-grid-position th,.at-snap-grid-position td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-snap-grid-position th{color:#625f55;font-weight:500}
-.at-snap-grid-position ul{margin:0;padding:0;list-style:none}.at-snap-grid-position li{margin:0}.at-snap-grid-position textarea{width:100%;resize:vertical}
+.at-snap-grid-position{--ink:#ecf1ff;--ground:#1e3888;--mark:#ffd258;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-snap-grid-position *{box-sizing:border-box;min-width:0}
+.at-snap-grid-position>*{flex-shrink:0}
+.at-snap-grid-position :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-snap-grid-position h3{font-size:16px;letter-spacing:-.04em}
+.at-snap-grid-position :is(.muted,small){font-size:11px;opacity:.8}
+.at-snap-grid-position :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-snap-grid-position :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-snap-grid-position :is(button,select,label){cursor:pointer}
+.at-snap-grid-position option{background:var(--ground);color:var(--ink)}
+.at-snap-grid-position button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-snap-grid-position button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-snap-grid-position button:enabled:active{transform:translateY(1px)}
+.at-snap-grid-position button:disabled{opacity:.45;cursor:default}
+.at-snap-grid-position :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-snap-grid-position [hidden]{display:none!important}
+.at-snap-grid-position :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-snap-grid-position .split{justify-content:space-between}
+.at-snap-grid-position .row{flex-wrap:wrap}
+.at-snap-grid-position :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-snap-grid-position .mono{font:12px ui-monospace,monospace}
+.at-snap-grid-position output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-snap-grid-position .grid{position:relative;height:120px;overflow:hidden;background-color:#eae5d7;background-image:linear-gradient(#c8c2b4 1px,transparent 1px),linear-gradient(90deg,#c8c2b4 1px,transparent 1px);background-size:calc(100% / 6) 25%}
+.at-snap-grid-position .object{position:absolute;width:calc(100% / 6);height:25%;min-height:0;padding:0;background:#b93a26;color:white;border:0;touch-action:none;transform:none}
+.at-snap-grid-position .object:hover{background:#923321}
+
+.at-snap-grid-position .grid{background-color:transparent;background-image:linear-gradient(#ffffff4d 1px,transparent 1px),linear-gradient(90deg,#ffffff4d 1px,transparent 1px);outline:1px solid #ffffff40;height:138px}
+.at-snap-grid-position .object,.at-snap-grid-position .object:hover{background:var(--mark);color:var(--ink);font-size:0;cursor:grab;clip-path:polygon(50% 5%,95% 50%,50% 95%,5% 50%)}
+.at-snap-grid-position .grid:focus-within{outline:2px solid var(--mark)}
+.at-snap-grid-position output{color:var(--mark)}
 @media(prefers-reduced-motion:reduce){.at-snap-grid-position *,.at-snap-grid-position *::before,.at-snap-grid-position *::after{animation:none!important;transition:none!important}}
-.at-snap-grid-position .grid{position:relative;height:120px;overflow:hidden;background-color:#eae5d7;background-image:linear-gradient(#c8c2b4 1px,transparent 1px),linear-gradient(90deg,#c8c2b4 1px,transparent 1px);background-size:calc(100% / 6) 25%}.at-snap-grid-position .object{position:absolute;width:calc(100% / 6);height:25%;min-height:0;padding:0;background:#b93a26;color:white;border:0;touch-action:none;transform:none}.at-snap-grid-position .object:hover{background:#923321}</style>
+</style>
 <section class="at-snap-grid-position" aria-label="Snap grid position">
 <div class="split"><h3>Snap to grid</h3><output class="mono">2, 1</output></div><div class="grid"><button class="object" aria-label="Move object with arrow keys">■</button></div><p class="muted">Drag or focus the object and use arrow keys.</p>
 </section>

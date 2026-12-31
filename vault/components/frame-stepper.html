@@ -1,28 +1,36 @@
 <!-- Step through original motion frames or play/pause with real timing. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-frame-stepper{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-frame-stepper *,.at-frame-stepper *::before,.at-frame-stepper *::after{box-sizing:border-box}
-.at-frame-stepper h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-frame-stepper p{margin:5px 0}.at-frame-stepper small,.at-frame-stepper .muted{font-size:11px;color:#625f55}
-.at-frame-stepper button,.at-frame-stepper input,.at-frame-stepper select,.at-frame-stepper textarea{font:inherit;color:inherit}
-.at-frame-stepper button,.at-frame-stepper input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-frame-stepper select,.at-frame-stepper textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-frame-stepper button{cursor:pointer}.at-frame-stepper button:hover{border-color:#181714;background:#eae6da}.at-frame-stepper button:disabled{opacity:.45;cursor:not-allowed}
-.at-frame-stepper :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-frame-stepper [hidden]{display:none!important}
-.at-frame-stepper input[type=checkbox],.at-frame-stepper input[type=radio],.at-frame-stepper input[type=range]{accent-color:#b93a26}
-.at-frame-stepper .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-frame-stepper .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-frame-stepper .stack{display:grid;gap:6px}.at-frame-stepper .grow{flex:1;min-width:0}
-.at-frame-stepper .primary,.at-frame-stepper [aria-pressed=true],.at-frame-stepper [aria-current=true],.at-frame-stepper [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-frame-stepper .primary:hover,.at-frame-stepper [aria-pressed=true]:hover,.at-frame-stepper [aria-current=true]:hover,.at-frame-stepper [aria-selected=true]:hover{background:#34312b}
-.at-frame-stepper .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-frame-stepper .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-frame-stepper .accent{color:#b93a26}.at-frame-stepper label{cursor:pointer}.at-frame-stepper output{display:block;font-variant-numeric:tabular-nums}
-.at-frame-stepper table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-frame-stepper th,.at-frame-stepper td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-frame-stepper th{color:#625f55;font-weight:500}
-.at-frame-stepper ul{margin:0;padding:0;list-style:none}.at-frame-stepper li{margin:0}.at-frame-stepper textarea{width:100%;resize:vertical}
+.at-frame-stepper{--ink:#f2e9d7;--ground:#22201f;--mark:#f9a858;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-frame-stepper *{box-sizing:border-box;min-width:0}
+.at-frame-stepper>*{flex-shrink:0}
+.at-frame-stepper :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-frame-stepper h3{font-size:16px;letter-spacing:-.04em}
+.at-frame-stepper :is(.muted,small){font-size:11px;opacity:.8}
+.at-frame-stepper :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-frame-stepper :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-frame-stepper :is(button,select,label){cursor:pointer}
+.at-frame-stepper option{background:var(--ground);color:var(--ink)}
+.at-frame-stepper button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-frame-stepper button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-frame-stepper button:enabled:active{transform:translateY(1px)}
+.at-frame-stepper button:disabled{opacity:.45;cursor:default}
+.at-frame-stepper :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-frame-stepper [hidden]{display:none!important}
+.at-frame-stepper :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-frame-stepper .split{justify-content:space-between}
+.at-frame-stepper :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-frame-stepper .mono{font:12px ui-monospace,monospace}
+.at-frame-stepper output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-frame-stepper .stage{height:82px;background:#e8e2d3;position:relative;border-bottom:1px solid #bcb7ab}
+.at-frame-stepper .object{width:27px;height:27px;position:absolute;top:50%;background:#b93a26;outline:2px solid #fffdf7}
+
+.at-frame-stepper .stage{background:repeating-linear-gradient(90deg,#aaa 0 6px,transparent 6px 14px) top/100% 4px no-repeat,repeating-linear-gradient(90deg,#aaa 0 6px,transparent 6px 14px) bottom/100% 4px no-repeat,#0e0e0f;border:0;height:105px}
+.at-frame-stepper .object{outline:0;border-radius:50%;background:conic-gradient(var(--mark) 75%,transparent 75%);width:36px;height:36px}
+.at-frame-stepper .mono{color:var(--mark)}
 @media(prefers-reduced-motion:reduce){.at-frame-stepper *,.at-frame-stepper *::before,.at-frame-stepper *::after{animation:none!important;transition:none!important}}
-.at-frame-stepper .stage{height:82px;background:#e8e2d3;position:relative;border-bottom:1px solid #bcb7ab}.at-frame-stepper .object{width:27px;height:27px;position:absolute;top:50%;background:#b93a26;outline:2px solid #fffdf7}</style>
+</style>
 <section class="at-frame-stepper" aria-label="Frame stepper">
-<div class="split"><h3>Frame inspector</h3><output class="mono">01 / 24</output></div><div class="stage"><div class="object"></div></div><input type="range" min="0" max="23" value="0" aria-label="Frame index" style="width:100%"><div class="split"><button class="prev" aria-label="Previous frame">← Frame</button><button class="play primary">Play</button><button class="next" aria-label="Next frame">Frame →</button></div>
+<div class="split"><h3>Frame inspector</h3><output class="mono">01 / 24</output></div><div class="stage"><div class="object"></div></div><input type="range" min="0" max="23" value="0" aria-label="Frame index" style="width:100%;margin:0"><div class="split"><button class="prev" aria-label="Previous frame">← Frame</button><button class="play primary">Play</button><button class="next" aria-label="Next frame">Frame →</button></div>
 </section>
 <script>
 (() => {
@@ -30,7 +38,7 @@
   const q = selector => root.querySelector(selector)
   const qa = selector => [...root.querySelectorAll(selector)]
 let frame=0,timer=null
-function render(){q('.object').style.left=(8+76*frame/23)+'%';q('.object').style.transform='translate(-50%,-50%) rotate('+frame*15+'deg)';q('input').value=frame;q('output').textContent=String(frame+1).padStart(2,'0')+' / 24'}
+function render(){q('.object').style.left=(10+80*frame/23)+'%';q('.object').style.transform='translate(-50%,-50%) rotate('+frame*15+'deg)';q('input').value=frame;q('output').textContent=String(frame+1).padStart(2,'0')+' / 24'}
 function step(n){frame=(frame+n+24)%24;render()}function pause(){clearInterval(timer);timer=null;q('.play').textContent='Play'}
 q('.prev').onclick=()=>{pause();step(-1)};q('.next').onclick=()=>{pause();step(1)};q('input').oninput=()=>{pause();frame=Number(q('input').value);render()};q('.play').onclick=()=>{if(timer)pause();else{q('.play').textContent='Pause';timer=setInterval(()=>step(1),1000/24)}};render()
 })()

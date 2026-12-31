@@ -1,24 +1,36 @@
 <!-- Read a user-selected local file and report actual byte progress. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-file-read-progress{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-file-read-progress *,.at-file-read-progress *::before,.at-file-read-progress *::after{box-sizing:border-box}
-.at-file-read-progress h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-file-read-progress p{margin:5px 0}.at-file-read-progress small,.at-file-read-progress .muted{font-size:11px;color:#625f55}
-.at-file-read-progress button,.at-file-read-progress input,.at-file-read-progress select,.at-file-read-progress textarea{font:inherit;color:inherit}
-.at-file-read-progress button,.at-file-read-progress input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-file-read-progress select,.at-file-read-progress textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-file-read-progress button{cursor:pointer}.at-file-read-progress button:hover{border-color:#181714;background:#eae6da}.at-file-read-progress button:disabled{opacity:.45;cursor:not-allowed}
-.at-file-read-progress :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-file-read-progress [hidden]{display:none!important}
-.at-file-read-progress input[type=checkbox],.at-file-read-progress input[type=radio],.at-file-read-progress input[type=range]{accent-color:#b93a26}
-.at-file-read-progress .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-file-read-progress .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-file-read-progress .stack{display:grid;gap:6px}.at-file-read-progress .grow{flex:1;min-width:0}
-.at-file-read-progress .primary,.at-file-read-progress [aria-pressed=true],.at-file-read-progress [aria-current=true],.at-file-read-progress [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-file-read-progress .primary:hover,.at-file-read-progress [aria-pressed=true]:hover,.at-file-read-progress [aria-current=true]:hover,.at-file-read-progress [aria-selected=true]:hover{background:#34312b}
-.at-file-read-progress .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-file-read-progress .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-file-read-progress .accent{color:#b93a26}.at-file-read-progress label{cursor:pointer}.at-file-read-progress output{display:block;font-variant-numeric:tabular-nums}
-.at-file-read-progress table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-file-read-progress th,.at-file-read-progress td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-file-read-progress th{color:#625f55;font-weight:500}
-.at-file-read-progress ul{margin:0;padding:0;list-style:none}.at-file-read-progress li{margin:0}.at-file-read-progress textarea{width:100%;resize:vertical}
+.at-file-read-progress{--ink:#b3ffaf;--ground:#11211d;--mark:#99fbae;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-file-read-progress *{box-sizing:border-box;min-width:0}
+.at-file-read-progress>*{flex-shrink:0}
+.at-file-read-progress :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-file-read-progress h3{font-size:16px;letter-spacing:-.04em}
+.at-file-read-progress :is(.muted,small){font-size:11px;opacity:.8}
+.at-file-read-progress :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-file-read-progress :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-file-read-progress :is(button,select,label){cursor:pointer}
+.at-file-read-progress option{background:var(--ground);color:var(--ink)}
+.at-file-read-progress button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-file-read-progress button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-file-read-progress button:enabled:active{transform:translateY(1px)}
+.at-file-read-progress button:disabled{opacity:.45;cursor:default}
+.at-file-read-progress :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-file-read-progress [hidden]{display:none!important}
+.at-file-read-progress :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-file-read-progress .split{justify-content:space-between}
+.at-file-read-progress :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-file-read-progress .mono{font:12px ui-monospace,monospace}
+.at-file-read-progress output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-file-read-progress table{width:100%;border-collapse:collapse;text-align:left}
+.at-file-read-progress :is(td,th){padding:4px 0}
+
+
+.at-file-read-progress{font-family:monospace}
+.at-file-read-progress h3:before{content:'> '}
+.at-file-read-progress progress{appearance:none;height:25px;border:0;mask:repeating-linear-gradient(90deg,black 0 7px,transparent 7px 10px)}
+.at-file-read-progress progress::-webkit-progress-bar{background:#345846}
+.at-file-read-progress progress::-webkit-progress-value{background:var(--mark)}
+.at-file-read-progress button{align-self:start}
 @media(prefers-reduced-motion:reduce){.at-file-read-progress *,.at-file-read-progress *::before,.at-file-read-progress *::after{animation:none!important;transition:none!important}}
 </style>
 <section class="at-file-read-progress" aria-label="File read progress">

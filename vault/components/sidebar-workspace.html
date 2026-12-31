@@ -1,26 +1,43 @@
 <!-- Responsive project sidebar with selectable sections and collapse control. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-sidebar-workspace{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-sidebar-workspace *,.at-sidebar-workspace *::before,.at-sidebar-workspace *::after{box-sizing:border-box}
-.at-sidebar-workspace h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-sidebar-workspace p{margin:5px 0}.at-sidebar-workspace small,.at-sidebar-workspace .muted{font-size:11px;color:#625f55}
-.at-sidebar-workspace button,.at-sidebar-workspace input,.at-sidebar-workspace select,.at-sidebar-workspace textarea{font:inherit;color:inherit}
-.at-sidebar-workspace button,.at-sidebar-workspace input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-sidebar-workspace select,.at-sidebar-workspace textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-sidebar-workspace button{cursor:pointer}.at-sidebar-workspace button:hover{border-color:#181714;background:#eae6da}.at-sidebar-workspace button:disabled{opacity:.45;cursor:not-allowed}
-.at-sidebar-workspace :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-sidebar-workspace [hidden]{display:none!important}
-.at-sidebar-workspace input[type=checkbox],.at-sidebar-workspace input[type=radio],.at-sidebar-workspace input[type=range]{accent-color:#b93a26}
-.at-sidebar-workspace .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-sidebar-workspace .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-sidebar-workspace .stack{display:grid;gap:6px}.at-sidebar-workspace .grow{flex:1;min-width:0}
-.at-sidebar-workspace .primary,.at-sidebar-workspace [aria-pressed=true],.at-sidebar-workspace [aria-current=true],.at-sidebar-workspace [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-sidebar-workspace .primary:hover,.at-sidebar-workspace [aria-pressed=true]:hover,.at-sidebar-workspace [aria-current=true]:hover,.at-sidebar-workspace [aria-selected=true]:hover{background:#34312b}
-.at-sidebar-workspace .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-sidebar-workspace .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-sidebar-workspace .accent{color:#b93a26}.at-sidebar-workspace label{cursor:pointer}.at-sidebar-workspace output{display:block;font-variant-numeric:tabular-nums}
-.at-sidebar-workspace table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-sidebar-workspace th,.at-sidebar-workspace td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-sidebar-workspace th{color:#625f55;font-weight:500}
-.at-sidebar-workspace ul{margin:0;padding:0;list-style:none}.at-sidebar-workspace li{margin:0}.at-sidebar-workspace textarea{width:100%;resize:vertical}
+.at-sidebar-workspace{--ink:#1b2e4f;--ground:#e1edff;--mark:#284dad;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-sidebar-workspace *{box-sizing:border-box;min-width:0}
+.at-sidebar-workspace>*{flex-shrink:0}
+.at-sidebar-workspace :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-sidebar-workspace h3{font-size:16px;letter-spacing:-.04em}
+.at-sidebar-workspace :is(.muted,small){font-size:11px;opacity:.8}
+.at-sidebar-workspace :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-sidebar-workspace :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-sidebar-workspace :is(button,select,label){cursor:pointer}
+.at-sidebar-workspace option{background:var(--ground);color:var(--ink)}
+.at-sidebar-workspace button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-sidebar-workspace button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-sidebar-workspace button:enabled:active{transform:translateY(1px)}
+.at-sidebar-workspace button:disabled{opacity:.45;cursor:default}
+.at-sidebar-workspace :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-sidebar-workspace [hidden]{display:none!important}
+.at-sidebar-workspace :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-sidebar-workspace .split{justify-content:space-between}
+.at-sidebar-workspace .stack{display:grid;gap:5px}
+.at-sidebar-workspace :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-sidebar-workspace output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-sidebar-workspace .shell{display:grid;grid-template-columns:minmax(83px,35%) 1fr;gap:12px}
+.at-sidebar-workspace nav{border-right:1px solid #c9c4b9;padding-right:7px}
+.at-sidebar-workspace nav button{text-align:left;white-space:nowrap}
+.at-sidebar-workspace .view{padding-top:36px;overflow:hidden}
+.at-sidebar-workspace.collapsed .shell{grid-template-columns:38px 1fr}
+.at-sidebar-workspace.collapsed nav b{display:none}
+.at-sidebar-workspace nav b{font-weight:500}
+
+.at-sidebar-workspace nav{border-color:#95b2dc;align-content:center;min-height:174px}
+.at-sidebar-workspace nav button{font-size:12px}
+.at-sidebar-workspace nav span{font:10px monospace}
+.at-sidebar-workspace .view{align-self:center;padding:0}
+.at-sidebar-workspace h3{font-size:clamp(21px,9cqw,45px);letter-spacing:-.06em;overflow-wrap:anywhere}
+.at-sidebar-workspace .shell{gap:5%}
+.at-sidebar-workspace button[aria-current=true]{padding-inline:5px}
 @media(prefers-reduced-motion:reduce){.at-sidebar-workspace *,.at-sidebar-workspace *::before,.at-sidebar-workspace *::after{animation:none!important;transition:none!important}}
-.at-sidebar-workspace .shell{display:grid;grid-template-columns:minmax(83px,35%) 1fr;gap:12px}.at-sidebar-workspace nav{border-right:1px solid #c9c4b9;padding-right:7px}.at-sidebar-workspace nav button{text-align:left;white-space:nowrap}.at-sidebar-workspace .view{padding-top:36px;overflow:hidden}.at-sidebar-workspace.collapsed .shell{grid-template-columns:38px 1fr}.at-sidebar-workspace.collapsed nav b{display:none}.at-sidebar-workspace nav b{font-weight:500}</style>
+</style>
 <section class="at-sidebar-workspace" aria-label="Sidebar workspace">
 <div class="shell"><nav class="stack" aria-label="Project"><button class="collapse" aria-label="Collapse sidebar" aria-expanded="true">←</button><button data-section="Files" aria-label="Files" aria-current="true"><span>01</span> <b>Files</b></button><button data-section="Assets" aria-label="Assets"><span>02</span> <b>Assets</b></button><button data-section="Settings" aria-label="Settings"><span>03</span> <b>Settings</b></button></nav><div class="view"><small>PROJECT / 01</small><h3>Files</h3><p>3 documents</p></div></div>
 </section>

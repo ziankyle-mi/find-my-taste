@@ -1,34 +1,62 @@
 <!-- Model pending and complete states during a local asynchronous save. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-async-submit{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-async-submit *,.at-async-submit *::before,.at-async-submit *::after{box-sizing:border-box}
-.at-async-submit h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-async-submit p{margin:5px 0}.at-async-submit small,.at-async-submit .muted{font-size:11px;color:#625f55}
-.at-async-submit button,.at-async-submit input,.at-async-submit select,.at-async-submit textarea{font:inherit;color:inherit}
-.at-async-submit button,.at-async-submit input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-async-submit select,.at-async-submit textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-async-submit button{cursor:pointer}.at-async-submit button:hover{border-color:#181714;background:#eae6da}.at-async-submit button:disabled{opacity:.45;cursor:not-allowed}
-.at-async-submit :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-async-submit [hidden]{display:none!important}
-.at-async-submit input[type=checkbox],.at-async-submit input[type=radio],.at-async-submit input[type=range]{accent-color:#b93a26}
-.at-async-submit .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-async-submit .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-async-submit .stack{display:grid;gap:6px}.at-async-submit .grow{flex:1;min-width:0}
-.at-async-submit .primary,.at-async-submit [aria-pressed=true],.at-async-submit [aria-current=true],.at-async-submit [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-async-submit .primary:hover,.at-async-submit [aria-pressed=true]:hover,.at-async-submit [aria-current=true]:hover,.at-async-submit [aria-selected=true]:hover{background:#34312b}
-.at-async-submit .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-async-submit .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-async-submit .accent{color:#b93a26}.at-async-submit label{cursor:pointer}.at-async-submit output{display:block;font-variant-numeric:tabular-nums}
-.at-async-submit table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-async-submit th,.at-async-submit td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-async-submit th{color:#625f55;font-weight:500}
-.at-async-submit ul{margin:0;padding:0;list-style:none}.at-async-submit li{margin:0}.at-async-submit textarea{width:100%;resize:vertical}
+.at-async-submit{--ink:#182e23;--ground:#e3edcf;--mark:#245333;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-async-submit *{box-sizing:border-box;min-width:0}
+.at-async-submit>*{flex-shrink:0}
+.at-async-submit :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-async-submit h3{font-size:16px;letter-spacing:-.04em}
+.at-async-submit :is(.muted,small){font-size:11px;opacity:.8}
+.at-async-submit :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-async-submit :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-async-submit :is(button,select,label){cursor:pointer}
+.at-async-submit option{background:var(--ground);color:var(--ink)}
+.at-async-submit button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-async-submit button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-async-submit button:enabled:active{transform:translateY(1px)}
+.at-async-submit button:disabled{opacity:.45;cursor:default}
+.at-async-submit :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-async-submit [hidden]{display:none!important}
+.at-async-submit :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-async-submit .split{justify-content:space-between}
+.at-async-submit :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-async-submit output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+
+.at-async-submit span{font:12px monospace;text-transform:uppercase;letter-spacing:.12em}
+.at-async-submit .editor{display:flex;align-items:center;border-bottom:2px solid;gap:6px}
+.at-async-submit .value{font:italic clamp(30px,14cqw,60px)/1.2 Georgia,serif;letter-spacing:-.06em;flex:1;border:none}
+.at-async-submit .save{border-radius:50%;width:52px;height:52px;font-size:11px;padding:0}
+.at-async-submit .save:disabled{background:transparent;border:2px dotted var(--ink);color:var(--ink);animation:label-turn 1s linear infinite}
+@keyframes label-turn{to{rotate:360deg}}
+.at-async-submit .saved{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.at-async-submit *,.at-async-submit *::before,.at-async-submit *::after{animation:none!important;transition:none!important}}
 </style>
 <section class="at-async-submit" aria-label="Async submit">
-<h3>Save preferences</h3><label>Project label<input class="value" value="Studio" style="width:100%"></label><div class="split rule"><button class="primary save">Save changes</button><output class="mono state" aria-live="polite">Ready</output></div><p class="muted saved">Saved: Studio</p>
+<span>Project label</span>
+<div class="editor"><input class="value" aria-label="Project label" value="Studio" maxlength="48" required><button type="button" class="primary save">Save</button></div>
+<div class="split"><p class="saved muted">Saved: Studio</p><output class="state" role="status">Ready</output></div>
 </section>
 <script>
 (() => {
   const root = document.currentScript.previousElementSibling
   const q = selector => root.querySelector(selector)
-  const qa = selector => [...root.querySelectorAll(selector)]
-q('.save').onclick=async()=>{const value=q('.value').value.trim();if(!value){q('.state').textContent='Enter a label';return}q('.save').disabled=true;q('.value').disabled=true;q('.state').textContent='Saving…';q('.save').textContent='Saving…';await new Promise(r=>setTimeout(r,650));q('.saved').textContent='Saved: '+value;q('.state').textContent='Saved locally';q('.save').textContent='Save changes';q('.save').disabled=false;q('.value').disabled=false}
+  let saved=q('.value').value
+  q('.value').oninput=()=>q('.state').textContent=q('.value').value.trim()===saved?'Ready':'Unsaved'
+  q('.value').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)q('.save').click()}
+  q('.save').onclick=async event=>{
+    event.preventDefault()
+    const input=q('.value'), button=q('.save'), state=q('.state')
+    if(!input.value.trim()){state.textContent='Enter a label';input.focus();return}
+    button.disabled=input.disabled=true
+    button.textContent='···'
+    state.textContent='Saving…'
+    await new Promise(resolve=>setTimeout(resolve,650))
+    saved=input.value=input.value.trim()
+    q('.saved').textContent='Saved: '+saved
+    state.textContent='✓ Saved in demo'
+    button.disabled=input.disabled=false
+    button.textContent='Save'
+    input.focus()
+  }
 })()
 </script>

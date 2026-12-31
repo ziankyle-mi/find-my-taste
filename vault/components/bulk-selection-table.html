@@ -1,24 +1,37 @@
 <!-- Select rows individually or all at once, with accessible indeterminate state. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-bulk-selection-table{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-bulk-selection-table *,.at-bulk-selection-table *::before,.at-bulk-selection-table *::after{box-sizing:border-box}
-.at-bulk-selection-table h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-bulk-selection-table p{margin:5px 0}.at-bulk-selection-table small,.at-bulk-selection-table .muted{font-size:11px;color:#625f55}
-.at-bulk-selection-table button,.at-bulk-selection-table input,.at-bulk-selection-table select,.at-bulk-selection-table textarea{font:inherit;color:inherit}
-.at-bulk-selection-table button,.at-bulk-selection-table input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-bulk-selection-table select,.at-bulk-selection-table textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-bulk-selection-table button{cursor:pointer}.at-bulk-selection-table button:hover{border-color:#181714;background:#eae6da}.at-bulk-selection-table button:disabled{opacity:.45;cursor:not-allowed}
-.at-bulk-selection-table :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-bulk-selection-table [hidden]{display:none!important}
-.at-bulk-selection-table input[type=checkbox],.at-bulk-selection-table input[type=radio],.at-bulk-selection-table input[type=range]{accent-color:#b93a26}
-.at-bulk-selection-table .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-bulk-selection-table .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-bulk-selection-table .stack{display:grid;gap:6px}.at-bulk-selection-table .grow{flex:1;min-width:0}
-.at-bulk-selection-table .primary,.at-bulk-selection-table [aria-pressed=true],.at-bulk-selection-table [aria-current=true],.at-bulk-selection-table [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-bulk-selection-table .primary:hover,.at-bulk-selection-table [aria-pressed=true]:hover,.at-bulk-selection-table [aria-current=true]:hover,.at-bulk-selection-table [aria-selected=true]:hover{background:#34312b}
-.at-bulk-selection-table .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-bulk-selection-table .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-bulk-selection-table .accent{color:#b93a26}.at-bulk-selection-table label{cursor:pointer}.at-bulk-selection-table output{display:block;font-variant-numeric:tabular-nums}
-.at-bulk-selection-table table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-bulk-selection-table th,.at-bulk-selection-table td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-bulk-selection-table th{color:#625f55;font-weight:500}
-.at-bulk-selection-table ul{margin:0;padding:0;list-style:none}.at-bulk-selection-table li{margin:0}.at-bulk-selection-table textarea{width:100%;resize:vertical}
+.at-bulk-selection-table{--ink:#142a6a;--ground:#f4f7fe;--mark:#244bbf;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-bulk-selection-table *{box-sizing:border-box;min-width:0}
+.at-bulk-selection-table>*{flex-shrink:0}
+.at-bulk-selection-table :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-bulk-selection-table h3{font-size:16px;letter-spacing:-.04em}
+.at-bulk-selection-table :is(.muted,small){font-size:11px;opacity:.8}
+.at-bulk-selection-table :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-bulk-selection-table :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-bulk-selection-table :is(button,select,label){cursor:pointer}
+.at-bulk-selection-table option{background:var(--ground);color:var(--ink)}
+.at-bulk-selection-table button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-bulk-selection-table button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-bulk-selection-table button:enabled:active{transform:translateY(1px)}
+.at-bulk-selection-table button:disabled{opacity:.45;cursor:default}
+.at-bulk-selection-table :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-bulk-selection-table [hidden]{display:none!important}
+.at-bulk-selection-table :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-bulk-selection-table .split{justify-content:space-between}
+.at-bulk-selection-table .row{flex-wrap:wrap}
+.at-bulk-selection-table :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-bulk-selection-table .mono{font:12px ui-monospace,monospace}
+.at-bulk-selection-table output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-bulk-selection-table table{width:100%;border-collapse:collapse;text-align:left}
+.at-bulk-selection-table :is(td,th){padding:4px 0}
+
+
+.at-bulk-selection-table th{font:11px monospace;text-transform:uppercase}
+.at-bulk-selection-table td{border-top:1px solid #b5c3da;font-weight:600}
+.at-bulk-selection-table tr:has(td input:checked){background:#ccddff}
+.at-bulk-selection-table td:last-child{text-align:right;font:12px monospace}
+.at-bulk-selection-table th:last-child{text-align:right}
+.at-bulk-selection-table input{margin:0;width:16px;height:16px}
 @media(prefers-reduced-motion:reduce){.at-bulk-selection-table *,.at-bulk-selection-table *::before,.at-bulk-selection-table *::after{animation:none!important;transition:none!important}}
 </style>
 <section class="at-bulk-selection-table" aria-label="Bulk selection table">

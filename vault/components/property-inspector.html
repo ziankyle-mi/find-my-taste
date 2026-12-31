@@ -1,26 +1,38 @@
 <!-- Inspect and edit a visual object’s width and rotation using a side panel. Standalone HTML/CSS/JS; no external dependencies. -->
 <style>
-.at-property-inspector{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
-.at-property-inspector *,.at-property-inspector *::before,.at-property-inspector *::after{box-sizing:border-box}
-.at-property-inspector h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
-.at-property-inspector p{margin:5px 0}.at-property-inspector small,.at-property-inspector .muted{font-size:11px;color:#625f55}
-.at-property-inspector button,.at-property-inspector input,.at-property-inspector select,.at-property-inspector textarea{font:inherit;color:inherit}
-.at-property-inspector button,.at-property-inspector input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-property-inspector select,.at-property-inspector textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
-.at-property-inspector button{cursor:pointer}.at-property-inspector button:hover{border-color:#181714;background:#eae6da}.at-property-inspector button:disabled{opacity:.45;cursor:not-allowed}
-.at-property-inspector :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-property-inspector [hidden]{display:none!important}
-.at-property-inspector input[type=checkbox],.at-property-inspector input[type=radio],.at-property-inspector input[type=range]{accent-color:#b93a26}
-.at-property-inspector .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.at-property-inspector .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.at-property-inspector .stack{display:grid;gap:6px}.at-property-inspector .grow{flex:1;min-width:0}
-.at-property-inspector .primary,.at-property-inspector [aria-pressed=true],.at-property-inspector [aria-current=true],.at-property-inspector [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
-.at-property-inspector .primary:hover,.at-property-inspector [aria-pressed=true]:hover,.at-property-inspector [aria-current=true]:hover,.at-property-inspector [aria-selected=true]:hover{background:#34312b}
-.at-property-inspector .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
-.at-property-inspector .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
-.at-property-inspector .accent{color:#b93a26}.at-property-inspector label{cursor:pointer}.at-property-inspector output{display:block;font-variant-numeric:tabular-nums}
-.at-property-inspector table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-property-inspector th,.at-property-inspector td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-property-inspector th{color:#625f55;font-weight:500}
-.at-property-inspector ul{margin:0;padding:0;list-style:none}.at-property-inspector li{margin:0}.at-property-inspector textarea{width:100%;resize:vertical}
+.at-property-inspector{--ink:#242737;--ground:#e0e0ea;--mark:#4037a9;box-sizing:border-box;width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:9px;padding:15px 6%;background:var(--ground);color:var(--ink);font:13px/1.35 system-ui,sans-serif;container-type:inline-size}
+.at-property-inspector *{box-sizing:border-box;min-width:0}
+.at-property-inspector>*{flex-shrink:0}
+.at-property-inspector :is(h3,p,ul){margin:0;padding:0;list-style:none}
+.at-property-inspector h3{font-size:16px;letter-spacing:-.04em}
+.at-property-inspector :is(.muted,small){font-size:11px;opacity:.8}
+.at-property-inspector :is(button,input,textarea,select){font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:4px 0;accent-color:var(--mark)}
+.at-property-inspector :is(input,textarea,select){border-bottom:1px solid currentColor}
+.at-property-inspector :is(button,select,label){cursor:pointer}
+.at-property-inspector option{background:var(--ground);color:var(--ink)}
+.at-property-inspector button{min-height:28px;font-weight:550;transition:color .16s,background-color .16s,transform .16s}
+.at-property-inspector button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.at-property-inspector button:enabled:active{transform:translateY(1px)}
+.at-property-inspector button:disabled{opacity:.45;cursor:default}
+.at-property-inspector :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.at-property-inspector [hidden]{display:none!important}
+.at-property-inspector :is(.split,.row){display:flex;align-items:center;gap:9px}
+.at-property-inspector .split{justify-content:space-between}
+.at-property-inspector .stack{display:grid;gap:5px}
+.at-property-inspector :is(.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--ink);color:var(--ground);padding-inline:10px}
+.at-property-inspector output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.at-property-inspector .workspace{display:grid;grid-template-columns:1fr minmax(80px,40%);gap:7px}
+.at-property-inspector.inspector-closed .workspace{grid-template-columns:1fr}
+.at-property-inspector .canvas{min-height:120px;background:#e5dfd2;display:grid;place-items:center;overflow:hidden}
+.at-property-inspector .shape{aspect-ratio:1.4;background:#b93a26;box-shadow:5px 5px #292a25}
+.at-property-inspector .inspector input{width:100%;display:block}
+
+.at-property-inspector .canvas{background:radial-gradient(#9694ae 1px,transparent 1px) center/12px 12px;min-height:146px}
+.at-property-inspector .shape{background:repeating-linear-gradient(90deg,#423fb3 0 6px,#aeaeee 6px 10px);border-radius:50%;box-shadow:none;outline:1px dashed #373399;outline-offset:5px}
+.at-property-inspector .workspace{gap:16px}
+.at-property-inspector .inspector{align-content:center;font-size:12px}
 @media(prefers-reduced-motion:reduce){.at-property-inspector *,.at-property-inspector *::before,.at-property-inspector *::after{animation:none!important;transition:none!important}}
-.at-property-inspector .workspace{display:grid;grid-template-columns:1fr minmax(80px,40%);gap:7px}.at-property-inspector.inspector-closed .workspace{grid-template-columns:1fr}.at-property-inspector .canvas{min-height:120px;background:#e5dfd2;display:grid;place-items:center;overflow:hidden}.at-property-inspector .shape{aspect-ratio:1.4;background:#b93a26;box-shadow:5px 5px #292a25}.at-property-inspector .inspector input{width:100%;display:block}</style>
+</style>
 <section class="at-property-inspector" aria-label="Property inspector">
 <div class="split"><h3>Layers</h3><button class="toggle" aria-expanded="true">Inspector</button></div><div class="workspace"><div class="canvas"><div class="shape"></div></div><div class="inspector stack"><label>Width <input class="width" type="range" min="20" max="80" value="50"></label><label>Rotate <input class="angle" type="range" min="-90" max="90" value="0"></label><button class="reset">Reset</button></div></div>
 </section>
