@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates':59, 'SFX':10, 'Animations':21, 'Components':122})
+                         {'Templates':61, 'SFX':10, 'Animations':21, 'Components':122})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -203,7 +203,7 @@ class LibraryTests(unittest.TestCase):
                 image.verify()
 
         sites = {i['id'] for i in items if i['category'] == 'Templates/Website'}
-        self.assertEqual(len(sites), 46)
+        self.assertEqual(len(sites), 47)
         self.assertTrue({'spiral', 'storybook'} <= sites)
         for single_slug, count in (('spiral', 6), ('storybook', 6)):
             with ZipFile(io.BytesIO(c.get('/api/files/' + single_slug).content)) as site:
@@ -213,6 +213,7 @@ class LibraryTests(unittest.TestCase):
         self.assertNotIn('still', sites)
         for slug, art in {
             'yuno': ['crown'],
+            'last-train': ['line'],
             'sumeru': ['assets/dream','assets/spot4','assets/2','assets/spot5'],
             'kamera': [],
             'measure': [],
