@@ -1,0 +1,37 @@
+<!-- Start, cancel, and restart a sequential progress queue for local jobs. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-task-queue-progress{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-task-queue-progress *,.at-task-queue-progress *::before,.at-task-queue-progress *::after{box-sizing:border-box}
+.at-task-queue-progress h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-task-queue-progress p{margin:5px 0}.at-task-queue-progress small,.at-task-queue-progress .muted{font-size:11px;color:#625f55}
+.at-task-queue-progress button,.at-task-queue-progress input,.at-task-queue-progress select,.at-task-queue-progress textarea{font:inherit;color:inherit}
+.at-task-queue-progress button,.at-task-queue-progress input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-task-queue-progress select,.at-task-queue-progress textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-task-queue-progress button{cursor:pointer}.at-task-queue-progress button:hover{border-color:#181714;background:#eae6da}.at-task-queue-progress button:disabled{opacity:.45;cursor:not-allowed}
+.at-task-queue-progress :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-task-queue-progress [hidden]{display:none!important}
+.at-task-queue-progress input[type=checkbox],.at-task-queue-progress input[type=radio],.at-task-queue-progress input[type=range]{accent-color:#b93a26}
+.at-task-queue-progress .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-task-queue-progress .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-task-queue-progress .stack{display:grid;gap:6px}.at-task-queue-progress .grow{flex:1;min-width:0}
+.at-task-queue-progress .primary,.at-task-queue-progress [aria-pressed=true],.at-task-queue-progress [aria-current=true],.at-task-queue-progress [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-task-queue-progress .primary:hover,.at-task-queue-progress [aria-pressed=true]:hover,.at-task-queue-progress [aria-current=true]:hover,.at-task-queue-progress [aria-selected=true]:hover{background:#34312b}
+.at-task-queue-progress .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-task-queue-progress .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-task-queue-progress .accent{color:#b93a26}.at-task-queue-progress label{cursor:pointer}.at-task-queue-progress output{display:block;font-variant-numeric:tabular-nums}
+.at-task-queue-progress table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-task-queue-progress th,.at-task-queue-progress td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-task-queue-progress th{color:#625f55;font-weight:500}
+.at-task-queue-progress ul{margin:0;padding:0;list-style:none}.at-task-queue-progress li{margin:0}.at-task-queue-progress textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-task-queue-progress *,.at-task-queue-progress *::before,.at-task-queue-progress *::after{animation:none!important;transition:none!important}}
+</style>
+<section class="at-task-queue-progress" aria-label="Task queue progress">
+<div class="split"><h3>Processing</h3><output class="mono overall">0 / 3</output></div><div class="stack"><label class="split">Preview<progress max="100" value="0"></progress></label><label class="split">Optimize<progress max="100" value="0"></progress></label><label class="split">Package<progress max="100" value="0"></progress></label></div><div class="split rule"><button class="primary start">Run demo</button><button class="cancel" disabled>Cancel</button></div><p class="muted status" aria-live="polite">Idle · simulated jobs</p>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+let timer=null,tick=0
+function stop(){clearInterval(timer);timer=null;q('.start').disabled=false;q('.cancel').disabled=true}
+q('.start').onclick=()=>{stop();tick=0;qa('progress').forEach(p=>p.value=0);q('.overall').textContent='0 / 3';q('.start').disabled=true;q('.cancel').disabled=false;q('.status').textContent='Processing demo';timer=setInterval(()=>{tick++;qa('progress').forEach((p,i)=>p.value=Math.min(100,Math.max(0,tick*10-i*100)));q('.overall').textContent=Math.min(3,Math.floor(tick/10))+' / 3';if(tick>=30){stop();q('.status').textContent='Complete'}},65)}
+q('.cancel').onclick=()=>{stop();q('.status').textContent='Cancelled'}
+})()
+</script>

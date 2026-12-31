@@ -185,6 +185,30 @@
       <a id="preview-download" download>Download</a>
     </div>
   </dialog>
+  <dialog id="video-brief" aria-labelledby="video-brief-title">
+    <div class="video-brief-toolbar">
+      <button id="video-brief-close" type="button" autofocus>← Back to references</button>
+      <button id="video-brief-copy" type="button">Copy prompt</button>
+    </div>
+    <div class="video-brief-layout">
+      <aside class="video-brief-source">
+        <p id="video-brief-meta"></p>
+        <h2 id="video-brief-title"></h2>
+        <div id="video-brief-cover" class="video-cover"></div>
+        <div class="video-brief-watch">
+          <a id="video-brief-watch" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          <button id="video-brief-link" type="button">Copy link</button>
+        </div>
+        <div id="video-brief-stills" class="video-strip" aria-label="YouTube snapshot previews"></div>
+      </aside>
+      <section class="video-brief-sheet" aria-label="Editing prompt">
+        <h2>Editing brief</h2>
+        <label for="video-project">Your project <span>optional</span></label>
+        <input id="video-project" type="text" maxlength="160" placeholder="App, website, film or product">
+        <div id="video-brief-content"></div>
+      </section>
+    </div>
+  </dialog>
   <dialog id="import" aria-labelledby="add-title">
     <form>
       <div><h2 id="add-title">Add files</h2><button id="cancel" type="button" aria-label="Cancel"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>

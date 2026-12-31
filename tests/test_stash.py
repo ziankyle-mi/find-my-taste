@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates':60, 'SFX':10, 'Animations':21, 'Components':122})
+                         {'Templates':59, 'SFX':10, 'Animations':21, 'Components':169})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -203,7 +203,8 @@ class LibraryTests(unittest.TestCase):
                 image.verify()
 
         sites = {i['id'] for i in items if i['category'] == 'Templates/Website'}
-        self.assertEqual(len(sites), 46)
+        self.assertEqual(len(sites), 45)
+        self.assertNotIn("liyue", sites)
         self.assertTrue({'spiral', 'storybook'} <= sites)
         for single_slug, count in (('spiral', 6), ('storybook', 6)):
             with ZipFile(io.BytesIO(c.get('/api/files/' + single_slug).content)) as site:
@@ -216,7 +217,6 @@ class LibraryTests(unittest.TestCase):
             'sumeru': ['assets/dream','assets/spot4','assets/2','assets/spot5'],
             'kamera': [],
             'measure': [],
-            'liyue': [],
             'offcut': ['0', '1', '2'],
             'itadakimasu': ['bowl', 'toppings', 'paper'],
             'habitat': ['all', '0', '1', '2', '3', 'view0', 'view1', 'view2'],
@@ -253,11 +253,8 @@ class LibraryTests(unittest.TestCase):
                 if slug == 'kamera':
                     self.assertTrue({'scenery.js', 'assets/mech-click.wav', 'fonts/newsreader.woff2', 'fonts/ibmplexmono.woff2'} <= names)
                     self.assertEqual(site.read('scenery.js').count(b'data:image/webp;base64,'), 9)
-                if slug in ('measure', 'liyue'):
-                    count = 31 if slug == 'measure' else 12
-                    self.assertEqual(sum(n.startswith('assets/') and n.endswith('.webp') for n in names), count)
-                    if slug == 'liyue':
-                        self.assertTrue({'assets/open.wav', 'assets/stop.wav', 'assets/paper.wav'} <= names)
+                if slug == 'measure':
+                    self.assertEqual(sum(n.startswith('assets/') and n.endswith('.webp') for n in names), 31)
                 if slug == 'tattler':
                     self.assertFalse(any(name.startswith('press/') for name in names))
                     self.assertEqual(c.get('/stash/websites/tattler/press/g0.webp').status_code, 200)
@@ -298,9 +295,11 @@ class LibraryTests(unittest.TestCase):
         c.post('/api/unlock', json={'pin':'0042'})
         components = [i for i in c.get('/api/files').json() if i['category'].startswith('Components/')]
         self.assertEqual(Counter(i['category'].split('/')[1] for i in components),
-                         {'Logos':6, 'SVG icons':54, 'Navigation':6, 'Type effects':4, 'Galleries':4,
-                          'Sliders':5, 'Loading':5, 'Buttons':7, 'Cursors':3, 'Inputs':9, 'Overlays':8,
-                          'Data & Lists':7, 'Media':4})
+                         {group:len(slugs) for group,slugs in server.library.COMPONENTS.items()})
+        self.assertEqual(len(components), 169)
+        self.assertEqual(len(server.library.COMPONENT_NOTES), 47)
+        self.assertTrue(all(i['description'] for i in components
+                            if i['id'].removeprefix('component-') in server.library.COMPONENT_NOTES))
         for item in components:
             with self.subTest(name=item['name']):
                 data = c.get('/api/files/' + item['id'])

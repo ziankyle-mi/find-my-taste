@@ -1,0 +1,34 @@
+<!-- Control actual layer opacity while comparing foreground and background. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-opacity-layer{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-opacity-layer *,.at-opacity-layer *::before,.at-opacity-layer *::after{box-sizing:border-box}
+.at-opacity-layer h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-opacity-layer p{margin:5px 0}.at-opacity-layer small,.at-opacity-layer .muted{font-size:11px;color:#625f55}
+.at-opacity-layer button,.at-opacity-layer input,.at-opacity-layer select,.at-opacity-layer textarea{font:inherit;color:inherit}
+.at-opacity-layer button,.at-opacity-layer input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-opacity-layer select,.at-opacity-layer textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-opacity-layer button{cursor:pointer}.at-opacity-layer button:hover{border-color:#181714;background:#eae6da}.at-opacity-layer button:disabled{opacity:.45;cursor:not-allowed}
+.at-opacity-layer :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-opacity-layer [hidden]{display:none!important}
+.at-opacity-layer input[type=checkbox],.at-opacity-layer input[type=radio],.at-opacity-layer input[type=range]{accent-color:#b93a26}
+.at-opacity-layer .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-opacity-layer .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-opacity-layer .stack{display:grid;gap:6px}.at-opacity-layer .grow{flex:1;min-width:0}
+.at-opacity-layer .primary,.at-opacity-layer [aria-pressed=true],.at-opacity-layer [aria-current=true],.at-opacity-layer [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-opacity-layer .primary:hover,.at-opacity-layer [aria-pressed=true]:hover,.at-opacity-layer [aria-current=true]:hover,.at-opacity-layer [aria-selected=true]:hover{background:#34312b}
+.at-opacity-layer .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-opacity-layer .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-opacity-layer .accent{color:#b93a26}.at-opacity-layer label{cursor:pointer}.at-opacity-layer output{display:block;font-variant-numeric:tabular-nums}
+.at-opacity-layer table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-opacity-layer th,.at-opacity-layer td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-opacity-layer th{color:#625f55;font-weight:500}
+.at-opacity-layer ul{margin:0;padding:0;list-style:none}.at-opacity-layer li{margin:0}.at-opacity-layer textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-opacity-layer *,.at-opacity-layer *::before,.at-opacity-layer *::after{animation:none!important;transition:none!important}}
+.at-opacity-layer .stage{height:100px;background:repeating-linear-gradient(45deg,#dfdcd0 0 10px,#f9f7ef 10px 20px);display:grid;place-items:center}.at-opacity-layer .layer{height:72px;width:68%;background:#263349;opacity:.64;clip-path:polygon(0 20%,68% 0,100% 45%,30% 100%)}</style>
+<section class="at-opacity-layer" aria-label="Opacity layer">
+<div class="split"><h3>Layer opacity</h3><output class="mono">64%</output></div><div class="stage"><div class="layer"></div></div><input type="range" min="0" max="100" value="64" aria-label="Layer opacity" style="width:100%">
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+q('input').oninput=()=>{const value=q('input').value;q('.layer').style.opacity=value/100;q('output').textContent=value+'%'}
+})()
+</script>

@@ -1,0 +1,39 @@
+<!-- Capture a keyboard shortcut, reject modifier-only keys and reset the binding. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-shortcut-recorder{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-shortcut-recorder *,.at-shortcut-recorder *::before,.at-shortcut-recorder *::after{box-sizing:border-box}
+.at-shortcut-recorder h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-shortcut-recorder p{margin:5px 0}.at-shortcut-recorder small,.at-shortcut-recorder .muted{font-size:11px;color:#625f55}
+.at-shortcut-recorder button,.at-shortcut-recorder input,.at-shortcut-recorder select,.at-shortcut-recorder textarea{font:inherit;color:inherit}
+.at-shortcut-recorder button,.at-shortcut-recorder input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-shortcut-recorder select,.at-shortcut-recorder textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-shortcut-recorder button{cursor:pointer}.at-shortcut-recorder button:hover{border-color:#181714;background:#eae6da}.at-shortcut-recorder button:disabled{opacity:.45;cursor:not-allowed}
+.at-shortcut-recorder :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-shortcut-recorder [hidden]{display:none!important}
+.at-shortcut-recorder input[type=checkbox],.at-shortcut-recorder input[type=radio],.at-shortcut-recorder input[type=range]{accent-color:#b93a26}
+.at-shortcut-recorder .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-shortcut-recorder .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-shortcut-recorder .stack{display:grid;gap:6px}.at-shortcut-recorder .grow{flex:1;min-width:0}
+.at-shortcut-recorder .primary,.at-shortcut-recorder [aria-pressed=true],.at-shortcut-recorder [aria-current=true],.at-shortcut-recorder [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-shortcut-recorder .primary:hover,.at-shortcut-recorder [aria-pressed=true]:hover,.at-shortcut-recorder [aria-current=true]:hover,.at-shortcut-recorder [aria-selected=true]:hover{background:#34312b}
+.at-shortcut-recorder .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-shortcut-recorder .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-shortcut-recorder .accent{color:#b93a26}.at-shortcut-recorder label{cursor:pointer}.at-shortcut-recorder output{display:block;font-variant-numeric:tabular-nums}
+.at-shortcut-recorder table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-shortcut-recorder th,.at-shortcut-recorder td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-shortcut-recorder th{color:#625f55;font-weight:500}
+.at-shortcut-recorder ul{margin:0;padding:0;list-style:none}.at-shortcut-recorder li{margin:0}.at-shortcut-recorder textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-shortcut-recorder *,.at-shortcut-recorder *::before,.at-shortcut-recorder *::after{animation:none!important;transition:none!important}}
+.at-shortcut-recorder .key{border:1px solid #bcb7ab;padding:6px;background:#fffdf7}</style>
+<section class="at-shortcut-recorder" aria-label="Shortcut recorder">
+<h3>Keyboard shortcut</h3><div class="split"><span>Quick search</span><output class="key mono">Ctrl + K</output></div><div class="row rule"><button class="primary record">Record shortcut</button><button class="reset">Reset</button></div><p class="muted status" aria-live="polite">Select Record, then press a key combination.</p>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const record=q('.record')
+let recording=false
+function stop(){recording=false;record.textContent='Record shortcut';record.setAttribute('aria-pressed','false')}
+record.onclick=()=>{recording=!recording;record.setAttribute('aria-pressed',String(recording));record.textContent=recording?'Listening…':'Record shortcut';q('.status').textContent=recording?'Use a key or Escape to cancel.':'Capture cancelled'}
+record.onkeydown=e=>{if(!recording)return;e.preventDefault();if(e.key==='Escape'){stop();q('.status').textContent='Cancelled';return}if(['Control','Shift','Alt','Meta'].includes(e.key))return;const keys=[e.ctrlKey&&'Ctrl',e.metaKey&&'Cmd',e.altKey&&'Alt',e.shiftKey&&'Shift',e.key===' '?'Space':e.key.length===1?e.key.toUpperCase():e.key].filter(Boolean);q('.key').textContent=keys.join(' + ');stop();q('.status').textContent='Shortcut recorded locally'}
+q('.reset').onclick=()=>{stop();q('.key').textContent='Ctrl + K';q('.status').textContent='Default restored'}
+})()
+</script>

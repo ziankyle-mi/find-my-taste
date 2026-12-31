@@ -1,0 +1,36 @@
+<!-- Select multiple local design assets with a live selection count. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-asset-picker{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-asset-picker *,.at-asset-picker *::before,.at-asset-picker *::after{box-sizing:border-box}
+.at-asset-picker h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-asset-picker p{margin:5px 0}.at-asset-picker small,.at-asset-picker .muted{font-size:11px;color:#625f55}
+.at-asset-picker button,.at-asset-picker input,.at-asset-picker select,.at-asset-picker textarea{font:inherit;color:inherit}
+.at-asset-picker button,.at-asset-picker input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-asset-picker select,.at-asset-picker textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-asset-picker button{cursor:pointer}.at-asset-picker button:hover{border-color:#181714;background:#eae6da}.at-asset-picker button:disabled{opacity:.45;cursor:not-allowed}
+.at-asset-picker :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-asset-picker [hidden]{display:none!important}
+.at-asset-picker input[type=checkbox],.at-asset-picker input[type=radio],.at-asset-picker input[type=range]{accent-color:#b93a26}
+.at-asset-picker .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-asset-picker .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-asset-picker .stack{display:grid;gap:6px}.at-asset-picker .grow{flex:1;min-width:0}
+.at-asset-picker .primary,.at-asset-picker [aria-pressed=true],.at-asset-picker [aria-current=true],.at-asset-picker [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-asset-picker .primary:hover,.at-asset-picker [aria-pressed=true]:hover,.at-asset-picker [aria-current=true]:hover,.at-asset-picker [aria-selected=true]:hover{background:#34312b}
+.at-asset-picker .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-asset-picker .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-asset-picker .accent{color:#b93a26}.at-asset-picker label{cursor:pointer}.at-asset-picker output{display:block;font-variant-numeric:tabular-nums}
+.at-asset-picker table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-asset-picker th,.at-asset-picker td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-asset-picker th{color:#625f55;font-weight:500}
+.at-asset-picker ul{margin:0;padding:0;list-style:none}.at-asset-picker li{margin:0}.at-asset-picker textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-asset-picker *,.at-asset-picker *::before,.at-asset-picker *::after{animation:none!important;transition:none!important}}
+.at-asset-picker .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.at-asset-picker .tiles button{display:grid;padding:3px;gap:4px;text-align:left;font-size:11px}.at-asset-picker i{display:block;aspect-ratio:1;background:repeating-linear-gradient(135deg,var(--art) 0 8px,#f2efe5 8px 11px)}</style>
+<section class="at-asset-picker" aria-label="Asset picker">
+<div class="split"><h3>Choose assets</h3><button class="clear">Clear</button></div><div class="tiles"><button data-item="Grid" aria-pressed="false"><i style="--art:#b93a26"></i>Grid</button><button data-item="Paper" aria-pressed="false"><i style="--art:#b9aa88"></i>Paper</button><button data-item="Ink" aria-pressed="false"><i style="--art:#333e53"></i>Ink</button><button data-item="Frame" aria-pressed="false"><i style="--art:#788c70"></i>Frame</button></div><output class="rule muted" aria-live="polite">0 selected</output>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+function render(){const selected=qa('[data-item][aria-pressed=true]').map(b=>b.dataset.item);q('output').textContent=selected.length+' selected'+(selected.length?' · '+selected.join(', '):'')}
+qa('[data-item]').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));render()})
+q('.clear').onclick=()=>{qa('[data-item]').forEach(b=>b.setAttribute('aria-pressed','false'));render()}
+})()
+</script>

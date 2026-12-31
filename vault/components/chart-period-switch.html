@@ -1,0 +1,36 @@
+<!-- Compare a sample time series across periods with a real rendered bar chart. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-chart-period-switch{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-chart-period-switch *,.at-chart-period-switch *::before,.at-chart-period-switch *::after{box-sizing:border-box}
+.at-chart-period-switch h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-chart-period-switch p{margin:5px 0}.at-chart-period-switch small,.at-chart-period-switch .muted{font-size:11px;color:#625f55}
+.at-chart-period-switch button,.at-chart-period-switch input,.at-chart-period-switch select,.at-chart-period-switch textarea{font:inherit;color:inherit}
+.at-chart-period-switch button,.at-chart-period-switch input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-chart-period-switch select,.at-chart-period-switch textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-chart-period-switch button{cursor:pointer}.at-chart-period-switch button:hover{border-color:#181714;background:#eae6da}.at-chart-period-switch button:disabled{opacity:.45;cursor:not-allowed}
+.at-chart-period-switch :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-chart-period-switch [hidden]{display:none!important}
+.at-chart-period-switch input[type=checkbox],.at-chart-period-switch input[type=radio],.at-chart-period-switch input[type=range]{accent-color:#b93a26}
+.at-chart-period-switch .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-chart-period-switch .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-chart-period-switch .stack{display:grid;gap:6px}.at-chart-period-switch .grow{flex:1;min-width:0}
+.at-chart-period-switch .primary,.at-chart-period-switch [aria-pressed=true],.at-chart-period-switch [aria-current=true],.at-chart-period-switch [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-chart-period-switch .primary:hover,.at-chart-period-switch [aria-pressed=true]:hover,.at-chart-period-switch [aria-current=true]:hover,.at-chart-period-switch [aria-selected=true]:hover{background:#34312b}
+.at-chart-period-switch .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-chart-period-switch .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-chart-period-switch .accent{color:#b93a26}.at-chart-period-switch label{cursor:pointer}.at-chart-period-switch output{display:block;font-variant-numeric:tabular-nums}
+.at-chart-period-switch table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-chart-period-switch th,.at-chart-period-switch td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-chart-period-switch th{color:#625f55;font-weight:500}
+.at-chart-period-switch ul{margin:0;padding:0;list-style:none}.at-chart-period-switch li{margin:0}.at-chart-period-switch textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-chart-period-switch *,.at-chart-period-switch *::before,.at-chart-period-switch *::after{animation:none!important;transition:none!important}}
+.at-chart-period-switch .bars{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:5px;height:95px;border-bottom:1px solid #bcb7ab;margin-top:7px}.at-chart-period-switch .bars button{min-height:0;background:#b93a26;border:0;padding:0;border-radius:0}.at-chart-period-switch .bars button:hover{background:#25221e}</style>
+<section class="at-chart-period-switch" aria-label="Chart period switch">
+<div class="split"><h3>Weekly activity</h3><div class="row"><button data-period="week" aria-pressed="true">7d</button><button data-period="month" aria-pressed="false">30d</button></div></div><div class="split"><output class="total mono">—</output><small>Sample events</small></div><div class="bars" role="group" aria-label="Activity chart"></div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const values={week:[9,14,6,20,13,5,16],month:[38,25,47,32,29,51,42]}
+function render(period){const data=values[period];const max=Math.max(...data);q('.total').textContent=data.reduce((a,b)=>a+b,0)+' events';q('.bars').replaceChildren(...data.map((v,i)=>{const b=document.createElement('button');b.style.height=(v/max*100)+'%';b.title=v+' events';b.setAttribute('aria-label','Interval '+(i+1)+': '+v+' events');b.onclick=()=>q('.total').textContent='Interval '+(i+1)+' · '+v+' events';return b}))}
+qa('[data-period]').forEach(b=>b.onclick=()=>{qa('[data-period]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render(b.dataset.period)});render('week')
+})()
+</script>

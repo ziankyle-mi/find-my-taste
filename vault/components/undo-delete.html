@@ -1,0 +1,35 @@
+<!-- Delete a local item, restore it with undo, and reset the demo. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-undo-delete{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-undo-delete *,.at-undo-delete *::before,.at-undo-delete *::after{box-sizing:border-box}
+.at-undo-delete h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-undo-delete p{margin:5px 0}.at-undo-delete small,.at-undo-delete .muted{font-size:11px;color:#625f55}
+.at-undo-delete button,.at-undo-delete input,.at-undo-delete select,.at-undo-delete textarea{font:inherit;color:inherit}
+.at-undo-delete button,.at-undo-delete input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-undo-delete select,.at-undo-delete textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-undo-delete button{cursor:pointer}.at-undo-delete button:hover{border-color:#181714;background:#eae6da}.at-undo-delete button:disabled{opacity:.45;cursor:not-allowed}
+.at-undo-delete :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-undo-delete [hidden]{display:none!important}
+.at-undo-delete input[type=checkbox],.at-undo-delete input[type=radio],.at-undo-delete input[type=range]{accent-color:#b93a26}
+.at-undo-delete .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-undo-delete .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-undo-delete .stack{display:grid;gap:6px}.at-undo-delete .grow{flex:1;min-width:0}
+.at-undo-delete .primary,.at-undo-delete [aria-pressed=true],.at-undo-delete [aria-current=true],.at-undo-delete [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-undo-delete .primary:hover,.at-undo-delete [aria-pressed=true]:hover,.at-undo-delete [aria-current=true]:hover,.at-undo-delete [aria-selected=true]:hover{background:#34312b}
+.at-undo-delete .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-undo-delete .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-undo-delete .accent{color:#b93a26}.at-undo-delete label{cursor:pointer}.at-undo-delete output{display:block;font-variant-numeric:tabular-nums}
+.at-undo-delete table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-undo-delete th,.at-undo-delete td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-undo-delete th{color:#625f55;font-weight:500}
+.at-undo-delete ul{margin:0;padding:0;list-style:none}.at-undo-delete li{margin:0}.at-undo-delete textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-undo-delete *,.at-undo-delete *::before,.at-undo-delete *::after{animation:none!important;transition:none!important}}
+</style>
+<section class="at-undo-delete" aria-label="Undo delete">
+<div class="split"><h3>Saved draft</h3><button class="reset">Reset</button></div><div class="item split rule"><span>Field-notes.txt</span><button class="remove">Delete</button></div><div class="removed" hidden><p class="muted">No drafts remaining.</p><button class="undo primary">Undo deletion</button></div><p class="muted status" role="status"></p>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+function set(removed){q('.item').hidden=removed;q('.removed').hidden=!removed;q('.status').textContent=removed?'Draft removed.':'Draft restored.'}
+q('.remove').onclick=()=>{set(true);q('.undo').focus()};q('.undo').onclick=()=>{set(false);q('.remove').focus()};q('.reset').onclick=()=>set(false)
+})()
+</script>

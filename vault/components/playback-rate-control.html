@@ -1,0 +1,35 @@
+<!-- Change the real playback speed and pause an original motion sample. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-playback-rate-control{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-playback-rate-control *,.at-playback-rate-control *::before,.at-playback-rate-control *::after{box-sizing:border-box}
+.at-playback-rate-control h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-playback-rate-control p{margin:5px 0}.at-playback-rate-control small,.at-playback-rate-control .muted{font-size:11px;color:#625f55}
+.at-playback-rate-control button,.at-playback-rate-control input,.at-playback-rate-control select,.at-playback-rate-control textarea{font:inherit;color:inherit}
+.at-playback-rate-control button,.at-playback-rate-control input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-playback-rate-control select,.at-playback-rate-control textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-playback-rate-control button{cursor:pointer}.at-playback-rate-control button:hover{border-color:#181714;background:#eae6da}.at-playback-rate-control button:disabled{opacity:.45;cursor:not-allowed}
+.at-playback-rate-control :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-playback-rate-control [hidden]{display:none!important}
+.at-playback-rate-control input[type=checkbox],.at-playback-rate-control input[type=radio],.at-playback-rate-control input[type=range]{accent-color:#b93a26}
+.at-playback-rate-control .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-playback-rate-control .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-playback-rate-control .stack{display:grid;gap:6px}.at-playback-rate-control .grow{flex:1;min-width:0}
+.at-playback-rate-control .primary,.at-playback-rate-control [aria-pressed=true],.at-playback-rate-control [aria-current=true],.at-playback-rate-control [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-playback-rate-control .primary:hover,.at-playback-rate-control [aria-pressed=true]:hover,.at-playback-rate-control [aria-current=true]:hover,.at-playback-rate-control [aria-selected=true]:hover{background:#34312b}
+.at-playback-rate-control .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-playback-rate-control .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-playback-rate-control .accent{color:#b93a26}.at-playback-rate-control label{cursor:pointer}.at-playback-rate-control output{display:block;font-variant-numeric:tabular-nums}
+.at-playback-rate-control table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-playback-rate-control th,.at-playback-rate-control td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-playback-rate-control th{color:#625f55;font-weight:500}
+.at-playback-rate-control ul{margin:0;padding:0;list-style:none}.at-playback-rate-control li{margin:0}.at-playback-rate-control textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-playback-rate-control *,.at-playback-rate-control *::before,.at-playback-rate-control *::after{animation:none!important;transition:none!important}}
+.at-playback-rate-control .stage{height:80px;position:relative;background:repeating-linear-gradient(90deg,#e5dfd2 0 19px,#c9c4b9 19px 20px)}.at-playback-rate-control .cursor{position:absolute;top:0;bottom:0;width:3px;background:#b93a26;left:5%}</style>
+<section class="at-playback-rate-control" aria-label="Playback rate control">
+<div class="split"><h3>Playback rate</h3><output class="mono">1×</output></div><div class="stage"><div class="cursor"></div></div><div class="row rule"><button class="toggle primary">Play</button><label class="row">Speed<select><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const cursor=q('.cursor');const anim=cursor.animate([{left:'5%'},{left:'95%'},{left:'5%'}],{duration:2400,iterations:Infinity,easing:'ease-in-out'});anim.pause()
+q('.toggle').onclick=()=>{if(anim.playState==='running'){anim.pause();q('.toggle').textContent='Play'}else{anim.play();q('.toggle').textContent='Pause'}};q('select').onchange=()=>{anim.playbackRate=Number(q('select').value);q('output').textContent=q('select').selectedOptions[0].textContent}
+})()
+</script>

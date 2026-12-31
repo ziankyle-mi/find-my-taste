@@ -1,0 +1,38 @@
+<!-- Draw with pointer or touch on a canvas, change ink, and clear the result. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-drawing-pad{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-drawing-pad *,.at-drawing-pad *::before,.at-drawing-pad *::after{box-sizing:border-box}
+.at-drawing-pad h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-drawing-pad p{margin:5px 0}.at-drawing-pad small,.at-drawing-pad .muted{font-size:11px;color:#625f55}
+.at-drawing-pad button,.at-drawing-pad input,.at-drawing-pad select,.at-drawing-pad textarea{font:inherit;color:inherit}
+.at-drawing-pad button,.at-drawing-pad input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-drawing-pad select,.at-drawing-pad textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-drawing-pad button{cursor:pointer}.at-drawing-pad button:hover{border-color:#181714;background:#eae6da}.at-drawing-pad button:disabled{opacity:.45;cursor:not-allowed}
+.at-drawing-pad :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-drawing-pad [hidden]{display:none!important}
+.at-drawing-pad input[type=checkbox],.at-drawing-pad input[type=radio],.at-drawing-pad input[type=range]{accent-color:#b93a26}
+.at-drawing-pad .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-drawing-pad .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-drawing-pad .stack{display:grid;gap:6px}.at-drawing-pad .grow{flex:1;min-width:0}
+.at-drawing-pad .primary,.at-drawing-pad [aria-pressed=true],.at-drawing-pad [aria-current=true],.at-drawing-pad [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-drawing-pad .primary:hover,.at-drawing-pad [aria-pressed=true]:hover,.at-drawing-pad [aria-current=true]:hover,.at-drawing-pad [aria-selected=true]:hover{background:#34312b}
+.at-drawing-pad .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-drawing-pad .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-drawing-pad .accent{color:#b93a26}.at-drawing-pad label{cursor:pointer}.at-drawing-pad output{display:block;font-variant-numeric:tabular-nums}
+.at-drawing-pad table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-drawing-pad th,.at-drawing-pad td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-drawing-pad th{color:#625f55;font-weight:500}
+.at-drawing-pad ul{margin:0;padding:0;list-style:none}.at-drawing-pad li{margin:0}.at-drawing-pad textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-drawing-pad *,.at-drawing-pad *::before,.at-drawing-pad *::after{animation:none!important;transition:none!important}}
+.at-drawing-pad canvas{display:block;width:100%;height:auto;background:#fffdf7;border:1px solid #c9c4b9;touch-action:none;cursor:crosshair}.at-drawing-pad input[type=color]{width:27px;height:27px;padding:2px;border:1px solid #bcb7ab}</style>
+<section class="at-drawing-pad" aria-label="Drawing pad">
+<div class="split"><h3>Ink canvas</h3><div class="row"><input type="color" value="#b93a26" aria-label="Ink color"><button class="clear">Clear</button></div></div><canvas width="320" height="140" aria-label="Drawing canvas" tabindex="0"></canvas><p class="muted">Draw with pointer or touch. Arrow keys draw from the center.</p>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const canvas=q('canvas'),ctx=canvas.getContext('2d');ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=3;let drawing=false,x=160,y=70
+function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]}
+function line(nx,ny){ctx.strokeStyle=q('input').value;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(nx,ny);ctx.stroke();x=nx;y=ny}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);[x,y]=point(e);drawing=true;line(x+.1,y)};canvas.onpointermove=e=>{if(drawing)line(...point(e))};canvas.onpointerup=canvas.onpointercancel=()=>drawing=false
+canvas.onkeydown=e=>{const d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(d){e.preventDefault();line(Math.max(0,Math.min(canvas.width,x+d[0])),Math.max(0,Math.min(canvas.height,y+d[1])))}};q('.clear').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);x=160;y=70}
+})()
+</script>

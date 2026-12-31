@@ -1,0 +1,34 @@
+<!-- Enforce a text limit, count characters live and offer a clear action. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-character-limit-field{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-character-limit-field *,.at-character-limit-field *::before,.at-character-limit-field *::after{box-sizing:border-box}
+.at-character-limit-field h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-character-limit-field p{margin:5px 0}.at-character-limit-field small,.at-character-limit-field .muted{font-size:11px;color:#625f55}
+.at-character-limit-field button,.at-character-limit-field input,.at-character-limit-field select,.at-character-limit-field textarea{font:inherit;color:inherit}
+.at-character-limit-field button,.at-character-limit-field input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-character-limit-field select,.at-character-limit-field textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-character-limit-field button{cursor:pointer}.at-character-limit-field button:hover{border-color:#181714;background:#eae6da}.at-character-limit-field button:disabled{opacity:.45;cursor:not-allowed}
+.at-character-limit-field :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-character-limit-field [hidden]{display:none!important}
+.at-character-limit-field input[type=checkbox],.at-character-limit-field input[type=radio],.at-character-limit-field input[type=range]{accent-color:#b93a26}
+.at-character-limit-field .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-character-limit-field .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-character-limit-field .stack{display:grid;gap:6px}.at-character-limit-field .grow{flex:1;min-width:0}
+.at-character-limit-field .primary,.at-character-limit-field [aria-pressed=true],.at-character-limit-field [aria-current=true],.at-character-limit-field [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-character-limit-field .primary:hover,.at-character-limit-field [aria-pressed=true]:hover,.at-character-limit-field [aria-current=true]:hover,.at-character-limit-field [aria-selected=true]:hover{background:#34312b}
+.at-character-limit-field .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-character-limit-field .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-character-limit-field .accent{color:#b93a26}.at-character-limit-field label{cursor:pointer}.at-character-limit-field output{display:block;font-variant-numeric:tabular-nums}
+.at-character-limit-field table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-character-limit-field th,.at-character-limit-field td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-character-limit-field th{color:#625f55;font-weight:500}
+.at-character-limit-field ul{margin:0;padding:0;list-style:none}.at-character-limit-field li{margin:0}.at-character-limit-field textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-character-limit-field *,.at-character-limit-field *::before,.at-character-limit-field *::after{animation:none!important;transition:none!important}}
+</style>
+<section class="at-character-limit-field" aria-label="Character limit field">
+<div class="split"><h3>Short description</h3><button class="clear">Clear</button></div><textarea rows="3" maxlength="120" aria-label="Short description">A quiet workspace for creative references.</textarea><div class="split"><span class="muted">Maximum 120 characters</span><output class="mono" aria-live="polite"></output></div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const input=q('textarea');function render(){q('output').textContent=input.value.length+' / 120';q('output').classList.toggle('accent',input.value.length===120)}input.oninput=render;q('.clear').onclick=()=>{input.value='';render();input.focus()};render()
+})()
+</script>

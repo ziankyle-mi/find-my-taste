@@ -75,6 +75,7 @@ async function loadCatalog() {
   liveSites = websites
   const category = 'Templates/Design'
   const catalog = files.filter(f => {
+    if(f.id==='liyue' && f.category==='Templates/Website') return false
     if(designs && f.category===category && f.preview==='image/svg+xml') return false
     // A live template can be renamed or revised while the server still has its old ZIP.
     if(f.category==='Templates/Website' && Object.hasOwn(websites, f.id)){
@@ -1017,7 +1018,9 @@ function componentTile(item, link) {
   link.setAttribute('aria-label',link.title)
   link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
   actions.append(copy, link)
-  tile.append(element('h3',item.title), actions)
+  tile.append(element('h3',item.title))
+  if(item.description) tile.append(element('p',item.description))
+  tile.append(actions)
   return tile
 }
 
@@ -1081,12 +1084,13 @@ function render() {
       continue
     }
     if (item.component) {
-      const group = item.name.endsWith('.svg') ? parts[1] : 'Interactive'
+      const group = parts[1]
       if (!groups.has(group)) {
         const section = document.createElement('section')
         section.className = 'component-group'
         section.dataset.group = group
-        section.append(element('h2', group === 'Interactive' && collection && filter ? filter : group))
+        section.classList.toggle('component-interactive', !item.name.endsWith('.svg'))
+        section.append(element('h2', group))
         list.append(section)
         groups.set(group, section)
       }
@@ -1347,7 +1351,7 @@ get('lock').onclick = async () => {
   catch {browse('');statusLine.textContent='Could not lock. Try again.'}
 }
 document.addEventListener('keydown',e=>{
-  if(drawer.open || lightbox.open || e.ctrlKey || e.altKey || e.metaKey)return
+  if(drawer.open || lightbox.open || get('video-brief').open || e.ctrlKey || e.altKey || e.metaKey)return
   if(e.key==='Escape' && !get('library').hidden)home()
   if(e.key==='/' && !e.target.matches('input,textarea')){e.preventDefault(); get('search').click()}
 })

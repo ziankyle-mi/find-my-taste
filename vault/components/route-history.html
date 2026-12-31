@@ -1,0 +1,38 @@
+<!-- Forward/back history for local view navigation, with disabled end states. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-route-history{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-route-history *,.at-route-history *::before,.at-route-history *::after{box-sizing:border-box}
+.at-route-history h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-route-history p{margin:5px 0}.at-route-history small,.at-route-history .muted{font-size:11px;color:#625f55}
+.at-route-history button,.at-route-history input,.at-route-history select,.at-route-history textarea{font:inherit;color:inherit}
+.at-route-history button,.at-route-history input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-route-history select,.at-route-history textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-route-history button{cursor:pointer}.at-route-history button:hover{border-color:#181714;background:#eae6da}.at-route-history button:disabled{opacity:.45;cursor:not-allowed}
+.at-route-history :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-route-history [hidden]{display:none!important}
+.at-route-history input[type=checkbox],.at-route-history input[type=radio],.at-route-history input[type=range]{accent-color:#b93a26}
+.at-route-history .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-route-history .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-route-history .stack{display:grid;gap:6px}.at-route-history .grow{flex:1;min-width:0}
+.at-route-history .primary,.at-route-history [aria-pressed=true],.at-route-history [aria-current=true],.at-route-history [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-route-history .primary:hover,.at-route-history [aria-pressed=true]:hover,.at-route-history [aria-current=true]:hover,.at-route-history [aria-selected=true]:hover{background:#34312b}
+.at-route-history .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-route-history .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-route-history .accent{color:#b93a26}.at-route-history label{cursor:pointer}.at-route-history output{display:block;font-variant-numeric:tabular-nums}
+.at-route-history table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-route-history th,.at-route-history td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-route-history th{color:#625f55;font-weight:500}
+.at-route-history ul{margin:0;padding:0;list-style:none}.at-route-history li{margin:0}.at-route-history textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-route-history *,.at-route-history *::before,.at-route-history *::after{animation:none!important;transition:none!important}}
+</style>
+<section class="at-route-history" aria-label="Route history">
+<div class="split"><h3>Archive browser</h3><span class="mono position">1 / 1</span></div><div class="row"><button class="back" aria-label="Go back" disabled>←</button><button class="forward" aria-label="Go forward" disabled>→</button><b class="grow path">Library</b></div><div class="rule stack"><button data-view="References">References →</button><button data-view="Downloads">Downloads →</button><button data-view="Library">Library →</button></div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+let history=['Library'],i=0
+function render(){q('.path').textContent=history[i];q('.position').textContent=(i+1)+' / '+history.length;q('.back').disabled=i===0;q('.forward').disabled=i===history.length-1}
+qa('[data-view]').forEach(b=>b.onclick=()=>{if(history[i]!==b.dataset.view){history=history.slice(0,i+1);history.push(b.dataset.view);i++;render()}})
+q('.back').onclick=()=>{if(i>0)i--;render()}
+q('.forward').onclick=()=>{if(i<history.length-1)i++;render()}
+})()
+</script>

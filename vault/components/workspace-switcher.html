@@ -1,0 +1,38 @@
+<!-- Switch projects and retain independent selected states. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-workspace-switcher{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-workspace-switcher *,.at-workspace-switcher *::before,.at-workspace-switcher *::after{box-sizing:border-box}
+.at-workspace-switcher h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-workspace-switcher p{margin:5px 0}.at-workspace-switcher small,.at-workspace-switcher .muted{font-size:11px;color:#625f55}
+.at-workspace-switcher button,.at-workspace-switcher input,.at-workspace-switcher select,.at-workspace-switcher textarea{font:inherit;color:inherit}
+.at-workspace-switcher button,.at-workspace-switcher input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-workspace-switcher select,.at-workspace-switcher textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-workspace-switcher button{cursor:pointer}.at-workspace-switcher button:hover{border-color:#181714;background:#eae6da}.at-workspace-switcher button:disabled{opacity:.45;cursor:not-allowed}
+.at-workspace-switcher :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-workspace-switcher [hidden]{display:none!important}
+.at-workspace-switcher input[type=checkbox],.at-workspace-switcher input[type=radio],.at-workspace-switcher input[type=range]{accent-color:#b93a26}
+.at-workspace-switcher .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-workspace-switcher .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-workspace-switcher .stack{display:grid;gap:6px}.at-workspace-switcher .grow{flex:1;min-width:0}
+.at-workspace-switcher .primary,.at-workspace-switcher [aria-pressed=true],.at-workspace-switcher [aria-current=true],.at-workspace-switcher [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-workspace-switcher .primary:hover,.at-workspace-switcher [aria-pressed=true]:hover,.at-workspace-switcher [aria-current=true]:hover,.at-workspace-switcher [aria-selected=true]:hover{background:#34312b}
+.at-workspace-switcher .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-workspace-switcher .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-workspace-switcher .accent{color:#b93a26}.at-workspace-switcher label{cursor:pointer}.at-workspace-switcher output{display:block;font-variant-numeric:tabular-nums}
+.at-workspace-switcher table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-workspace-switcher th,.at-workspace-switcher td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-workspace-switcher th{color:#625f55;font-weight:500}
+.at-workspace-switcher ul{margin:0;padding:0;list-style:none}.at-workspace-switcher li{margin:0}.at-workspace-switcher textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-workspace-switcher *,.at-workspace-switcher *::before,.at-workspace-switcher *::after{animation:none!important;transition:none!important}}
+</style>
+<section class="at-workspace-switcher" aria-label="Workspace switcher">
+<h3>Workspace</h3><select aria-label="Workspace" style="width:100%"><option>Aftertaste</option><option>Still</option><option>Scribble</option></select><div class="rule"><div class="split"><strong class="name">Aftertaste</strong><span class="mono count">12 files</span></div><p class="muted note">Design resource library</p><div class="row"><button data-tab="Overview" aria-current="true">Overview</button><button data-tab="Files">Files</button><button data-tab="Settings">Settings</button></div><p class="mono status" aria-live="polite">Overview</p></div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const data = {'Aftertaste':['12 files','Design resource library'],'Still':['4 files','Android launcher'],'Scribble':['7 files','Handwritten notes']}
+const states = {}
+function render(){const n=q('select').value; q('.name').textContent=n;q('.count').textContent=data[n][0];q('.note').textContent=data[n][1];const tab=states[n]||'Overview';qa('[data-tab]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===tab)));q('.status').textContent=n+' / '+tab}
+q('select').onchange=render
+qa('[data-tab]').forEach(b=>b.onclick=()=>{states[q('select').value]=b.dataset.tab;render()})
+})()
+</script>

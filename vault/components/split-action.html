@@ -1,0 +1,36 @@
+<!-- Primary action plus alternate modes with keyboard-friendly native controls. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-split-action{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-split-action *,.at-split-action *::before,.at-split-action *::after{box-sizing:border-box}
+.at-split-action h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-split-action p{margin:5px 0}.at-split-action small,.at-split-action .muted{font-size:11px;color:#625f55}
+.at-split-action button,.at-split-action input,.at-split-action select,.at-split-action textarea{font:inherit;color:inherit}
+.at-split-action button,.at-split-action input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-split-action select,.at-split-action textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-split-action button{cursor:pointer}.at-split-action button:hover{border-color:#181714;background:#eae6da}.at-split-action button:disabled{opacity:.45;cursor:not-allowed}
+.at-split-action :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-split-action [hidden]{display:none!important}
+.at-split-action input[type=checkbox],.at-split-action input[type=radio],.at-split-action input[type=range]{accent-color:#b93a26}
+.at-split-action .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-split-action .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-split-action .stack{display:grid;gap:6px}.at-split-action .grow{flex:1;min-width:0}
+.at-split-action .primary,.at-split-action [aria-pressed=true],.at-split-action [aria-current=true],.at-split-action [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-split-action .primary:hover,.at-split-action [aria-pressed=true]:hover,.at-split-action [aria-current=true]:hover,.at-split-action [aria-selected=true]:hover{background:#34312b}
+.at-split-action .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-split-action .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-split-action .accent{color:#b93a26}.at-split-action label{cursor:pointer}.at-split-action output{display:block;font-variant-numeric:tabular-nums}
+.at-split-action table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-split-action th,.at-split-action td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-split-action th{color:#625f55;font-weight:500}
+.at-split-action ul{margin:0;padding:0;list-style:none}.at-split-action li{margin:0}.at-split-action textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-split-action *,.at-split-action *::before,.at-split-action *::after{animation:none!important;transition:none!important}}
+</style>
+<section class="at-split-action" aria-label="Split action">
+<h3>Export settings</h3><div class="row"><button class="primary grow apply">Prepare PNG</button><select aria-label="Export format"><option>PNG</option><option>SVG</option><option>WebP</option></select></div><label class="split rule">Resolution <select class="size"><option>1×</option><option>2×</option><option>3×</option></select></label><output class="muted rule" aria-live="polite">Choose an output format.</output>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const format=q('select')
+format.onchange=()=>q('.apply').textContent='Prepare '+format.value
+q('.apply').onclick=()=>{const scale=parseInt(q('.size').value);q('output').textContent=format.value+' · '+(1024*scale)+' × '+(768*scale)+' px · settings prepared'}
+})()
+</script>

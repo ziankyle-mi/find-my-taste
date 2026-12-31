@@ -727,44 +727,52 @@ const videoReferences = [
   }
 ]
 
-const promptTemplates = {
-  "Cartoon & playful motion": "Focus on expressive poses, hand-made linework, elastic timing, and purposeful Foley. Use an original mascot and graphic forms.",
-  "Stylized animation & worlds": "Focus on visual worldbuilding, silhouette readability, material and light, character staging, and a motivated scene transition.",
-  "Stop-motion & tactile": "Focus on pose-to-pose timing, real materials, contact shadows, frame-matched object substitutions and physical sound.",
-  "Nature documentary": "Focus on environmental context, intimate behavior, patient camera holds, natural sound, and a factual story with a clear payoff.",
-  "Ocean & underwater": "Focus on depth landmarks, underwater lighting, restrained identification labels, gradual color changes and visible scale.",
-  "Space & science visualization": "Focus on scientifically accurate scale, orientation, labels, consistent lighting, and legible comparisons between bodies.",
-  "Macro & time-lapse": "Focus on stable framing, real surface texture, deliberate time compression and natural movement rather than digital effects.",
-  "Editorial & title design": "Focus on typographic rhythm, repeatable visual motifs, graphic match cuts, and clear visual payoff.",
-  "Craft & architecture": "Focus on human-scale process, material texture, spatial continuity, restrained diagrams and accurate details.",
-  "Experimental film & rhythm": "Focus on an original visual experiment, precise causal action, rhythmic contrast and motivated cuts.",
-  'Websites & scroll': 'Focus on scroll-driven pacing, crisp viewport framing, and responsive hover states.',
-  'Mobile app flows': 'Focus on one-thumb reach, native gesture physics, and clear screen-to-screen transitions.',
-  'Design systems & typography': 'Focus on consistent tokens, scale hierarchy, kinetic type, and shared motion curves.',
-  'Onboarding & micro-interactions': 'Focus on first-run clarity, fast inline feedback, and quiet state changes.',
-  'App showcase reels': 'Focus on locked focal framing, tight beat cuts, and live interactive UI states.',
-  'UI walkthroughs': 'Focus on clean cursor pacing, readable zooms, and zero dead air between clicks.',
-  'Launch ads': 'Focus on a sharp hook, restrained copy, and one memorable product reveal.',
-  'Product mockups': 'Focus on lighting, tactile surface detail, and real-world scale cues.',
-  'Short-form & Reels': 'Focus on rhythmic cuts, match-cuts between shots, and bold central composition.',
-  'Explainers': 'Focus on one visual idea per beat, clear comparisons, and readable pacing.',
-  'Brand films': 'Focus on atmosphere, human detail, and an unhurried emotional payoff.',
-  'Cinematic storytelling': 'Focus on sound-led cuts, deliberate framing, and revealing details over time.',
-  'Game trailers': 'Focus on escalating tempo, readable action silhouettes, and audio-synced hits.'
+// Timelines are original, adaptable recipes, not reconstructions of the references.
+const briefRecipes = {
+  "Cartoon & playful motion": [18, "16:9", "0–3s: establish one simple character goal. 3–8s: stage the attempt with clear anticipation. 8–14s: exaggerate one change, then settle. 14–18s: hold the payoff.", "Use original shapes and poses. Test the silhouette at thumbnail size; use drawings on twos (12 poses/s in a 24fps scene) when a handmade feel fits.", "Record or design a small set of original taps, stretches and impacts. Leave a short pause before the payoff."],
+  "Stylized animation & worlds": [30, "16:9", "0–5s: establish the world and a readable silhouette. 5–15s: follow one action through foreground, midground and background. 15–25s: transition to a contrasting space using a shared shape. 25–30s: settle on the consequence.", "Create an original scene, not the reference characters or locations. Lock light direction; move background layers at different speeds only when depth calls for it.", "Separate room tone, character sounds and the transition cue. Keep ambience continuous across the cut."],
+  "Stop-motion & tactile": [20, "16:9", "0–3s: show the starting object and work surface. 3–12s: perform three physical transformations. 12–17s: reveal the combined result. 17–20s: hold.", "Lock exposure, white balance and tripod. Shoot original objects at 12 poses/s on a 24fps timeline; align each substitution to the prior silhouette.", "Record one distinct texture or contact sound per material. Sync the accent to the first changed frame."],
+  "Nature documentary": [35, "16:9", "0–6s: establish the habitat. 6–18s: follow one real behavior or process from wide to close. 18–29s: reveal a meaningful detail. 29–35s: return to context.", "Work with authorized footage. Maintain geographic and temporal continuity; use verified species/location labels only when helpful. Never invent a wildlife event.", "Carry real location ambience between shots; make narration intelligible and avoid overpowering the habitat sound."],
+  "Ocean & underwater": [30, "16:9", "0–4s: establish surface or initial depth. 4–14s: descend past two clear landmarks. 14–25s: isolate one subject or zone. 25–30s: hold the discovery with scale context.", "Use authorized footage or original visualization. Keep depth and scale labels factual; reduce color and light with depth without crushing the subject into black.", "Fade surface sound into a restrained underwater bed. Use no unnecessary impact or riser."],
+  "Space & science visualization": [30, "16:9", "0–5s: establish a familiar scale or orientation. 5–15s: move toward the subject. 15–25s: demonstrate the relationship using one aligned comparison. 25–30s: hold the conclusion.", "Use verified units and datasets; label schematic/not-to-scale elements honestly. Maintain camera orientation and consistent illumination.", "Use subtle original ambience and one cue at the comparison. Give the explanation priority over effects."],
+  "Macro & time-lapse": [20, "16:9", "0–3s: establish the surface with a stable frame. 3–12s: compress the change in time, with one visible anchor. 12–17s: reveal the final detail. 17–20s: hold before returning to context.", "Lock focus, exposure and framing unless a deliberate focus pull is essential. Use real footage or clearly labeled simulation. Avoid interpolation that invents detail.", "Use quiet diegetic texture or silence; introduce a subtle original accent at the decisive visible change."],
+  "Editorial & title design": [18, "16:9", "0–3s: introduce the visual motif. 3–8s: reveal the first meaningful phrase. 8–14s: build two related visual transformations. 14–18s: hold one final, readable composition.", "Use original copy, a single type family or intentional pair, a fixed grid and at most two accent colors. Align matching letterforms across cuts. Give each readable title at least 1s.", "Use precise original sound accents at actual typographic landings, not every letter."],
+  "Craft & architecture": [30, "16:9", "0–5s: wide shot of the object or space. 5–15s: two close-ups showing how it is made. 15–24s: demonstrate a change or structural relationship. 24–30s: wide reveal of the finished result.", "Keep camera direction, material and scale consistent. Use side lighting and authentic textures; annotate one meaningful detail instead of decorating every surface.", "Record real handling, tool and room sounds. Carry sound from the next shot slightly before the cut."],
+  "Experimental film & rhythm": [20, "16:9", "0–4s: establish a repeated visual rule. 4–11s: repeat the rule with two variations. 11–17s: break the rule in a meaningful way. 17–20s: hold or loop back to the beginning.", "Design your own motif and film it or animate it from original assets. Match screen position, direction and scale between adjacent frames; avoid arbitrary glitch transitions.", "Build an original rhythmic bed from Foley or licensed sound. Alternate dense and quiet beats to emphasize the reveal."],
+  "Cinematic storytelling": [35, "16:9", "0–5s: establish a place or person without explanation. 5–16s: introduce two details that imply a question. 16–29s: resolve it through one motivated action or change of viewpoint. 29–35s: hold the aftermath.", "Use an original situation and a restrained shot list. Maintain screen direction, eyelines and consistent lighting. Let production design tell the story instead of captions.", "Use J-cuts/L-cuts for ambience or dialogue, one memorable practical sound and a quieter final beat. Avoid a reference soundtrack."],
+  "Launch ads": [30, "16:9", "0–3s: demonstrate a real problem or intriguing product detail. 3–7s: reveal the actual product. 7–22s: show two concrete actions and their results. 22–27s: prove the main benefit. 27–30s: hold product name and relevant next action.", "Use current, real product footage, own typography and brand colors. Make the benefit visible before naming it. Show one feature at a time; no made-up metrics, filler copy or generic icon montage.", "Use original or licensed music only if needed; let precise clicks and material Foley carry product actions. Leave a clean final audio tail."],
+  "UI walkthroughs": [35, "16:9", "0–4s: show the completed result. 4–9s: establish how to begin. 9–25s: follow one real workflow in two or three actions. 25–31s: prove the outcome. 31–35s: show where to repeat it.", "Record a real working interface at native resolution. Lock the viewport and crop around the active control; keep the same control in the same screen position across cuts. Hold results for at least 1s; no invented UI.", "Use quiet click or swipe sounds only on visible interactions. Remove idle recording time without clipping voice or action."],
+  "Explainers": [40, "16:9", "0–5s: pose one specific question. 5–15s: establish a familiar baseline. 15–30s: demonstrate the mechanism in two visual steps. 30–36s: resolve the question with a comparison. 36–40s: hold the takeaway.", "Use one visual idea per sentence, short labels, verified facts and a consistent scale. Show the mechanism rather than illustrating every spoken word.", "If narration is needed, write concise original lines and align each to the visible change. Duck ambience under speech."],
+  "Brand films": [35, "16:9", "0–5s: introduce a real person, object or place. 5–16s: show an authentic detail that reveals a need. 16–28s: show the consequence of an action. 28–35s: end on one honest image and optional brand name.", "Build around an original story or authorized footage. Show rather than claim values; avoid stock montage, fake testimonials and sales-heavy text.", "Prioritize location sound and a natural voice if needed. Use a restrained original/licensed bed and leave silence for emotional beats."],
+  "App showcase reels": [25, "16:9", "0–3s: show the actual app in its strongest state. 3–8s: demonstrate the first real interaction. 8–15s: match-cut to a second workflow using the same focal position. 15–21s: show the result or a satisfying micro-interaction. 21–25s: settle on the app name.", "Capture real screens at native resolution. Preserve the UI, align navigation anchors across transitions, and show gestures at believable speed. Use no fake screens, random text animation or bezel that hides the interface.", "Design restrained clicks, swipes and soft mechanical accents from original or licensed sounds. Sync them to visible actions; no impact on every cut."],
+  "Short-form & Reels": [20, "9:16", "0–2s: open with the most arresting real action. 2–7s: establish one idea. 7–14s: show two related variations or states. 14–18s: deliver a visual payoff. 18–20s: hold or create a clean loop.", "Frame for portrait from the start. Keep essential text and UI in the middle 80% of width and away from the top/bottom 15%. Match position or motion across cuts; do not crop key information.", "Build a tight rhythm from original or licensed audio and practical sounds. Leave enough quiet between accents so they remain meaningful."],
+  "Product mockups": [25, "16:9", "0–4s: introduce a surface or detail. 4–10s: reveal the full object with a motivated camera move. 10–18s: demonstrate the real use or control. 18–22s: show the outcome. 22–25s: hold the original product silhouette/name.", "Use accurate product proportions and assets. For hardware, keep material, light and contact shadows consistent; for software, composite real UI into a correctly tracked frame without distortion.", "Use material Foley and subtle atmosphere; keep the sound tied to demonstrated use, not fake mechanical effects."],
+  "Game trailers": [35, "16:9", "0–5s: establish your original game's world. 5–12s: show an actual core mechanic without a cut hiding it. 12–25s: escalate through two distinct gameplay situations. 25–31s: show a memorable moment. 31–35s: hold title and real release/platform info if supplied.", "Use authorized footage from the actual build. Keep the action readable at gameplay speed; avoid presenting cinematics as gameplay or copying shots, characters, maps, or music from the reference.", "Keep game audio or authorized original sound in sync with actions. Build tension with contrast instead of a constant wall of hits."],
+  "Websites & scroll": [24, "16:9", "0–4s: establish the live page at its natural viewport. 4–10s: demonstrate one meaningful scroll section. 10–17s: show an interactive control or hover state. 17–21s: reveal the result or responsive state. 21–24s: settle on a clean overview.", "Record the live site, not a fake design. Capture at a fixed viewport/DPR; ease scroll speed with the actual page, align anchors between views, and avoid accelerated footage that hides jank.", "Use a small number of tactile accents on actual actions. Keep quiet during clean scrolls."],
+  "Mobile app flows": [25, "9:16", "0–3s: establish the actual home or first screen. 3–8s: show one clear thumb-sized action. 8–16s: follow the resulting screen through a second action. 16–22s: show success or completion. 22–25s: hold.", "Use native device recording and true aspect ratio. Keep taps visible without oversized fake cursors; preserve gesture direction, screen alignment and readable labels. Do not invent UI.", "Use subtle original tap/confirmation sounds at action onset. Preserve a quiet background."],
+  "Design systems & typography": [24, "16:9", "0–4s: establish one real token or type rule. 4–10s: compare two component states on the same baseline. 10–18s: apply the rule to two different components. 18–24s: reveal the system together.", "Use actual design tokens and components. Keep type size, baselines and scale consistent within comparisons; label only properties that change. Never claim a token exists if it does not.", "Use a repeatable, quiet original cue for state changes. Hold comparison frames long enough to read."],
+  "Onboarding & micro-interactions": [24, "16:9", "0–4s: show the user's initial goal. 4–9s: perform the first action. 9–17s: show immediate feedback and a meaningful state change. 17–21s: demonstrate completion. 21–24s: hold the useful final state.", "Capture the real flow using realistic input and actual empty/success/error states. Keep positions and gesture direction stable, avoid forced cursor loops and never fabricate AI output.", "Give tactile feedback only when UI responds. Use a restrained original confirmation sound; avoid exaggerated swooshes."]
 }
 
 function videoUrl(video){
   return 'https://www.youtube.com/watch?v='+video.id
 }
 
-function videoPrompt(video){
-  if(video.prompt) return video.prompt
-  const focus = promptTemplates[video.style] || 'Focus on clear visual hierarchy, deliberate pacing, and cohesive motion.'
-  return 'Build a [duration, e.g. 20–45s] design/motion reference for [YOUR APP OR WEBSITE] inspired by "'
-    +video.title+'" ('+video.channel+').\n'
-    +'Direction: '+video.idea+'\n'
-    +focus+'\n'
-    +'Reference link: '+videoUrl(video)
+function videoBrief(video, project=''){
+  const [duration,ratio,timeline,visual,sound] = briefRecipes[video.style]
+  const dimensions = ratio==='9:16' ? '1080×1920' : '1920×1080'
+  return [
+    ['Goal', 'Create and deliver an original '+duration+'-second '+video.style.toLowerCase()+' video for '+(project.trim() || 'the project and materials I supply in this conversation or workspace')+'. Use the actual subject, assets and identity of my project. Respect any duration or format I explicitly requested.'],
+    ['Reference & adaptation', video.title+' — '+video.channel+'\n'+videoUrl(video)+'\nApply this creative technique to my own subject: '+video.idea+' Review the reference if accessible; if not, use the written technique without pretending you watched it. Do not reproduce its exact shots, assets, branding or music.'],
+    ['Shot plan', timeline+' Incorporate the reference-specific technique in at least one of these beats. Adjust the timings only to suit the actual material, maintaining a clear beginning, development and payoff.'],
+    ['Visual direction', visual+' Match my existing visual identity. Use sharp framing, restrained motion and deliberate negative space. No generic gradient overlays, unnecessary captions or effects that hide the subject.'],
+    ['Sound & edit', sound+' Use my provided or licensed audio, or create original sound. Keep voice (if present) intelligible; remove clipping, abrupt cuts and unwanted silence.'],
+    ['Execution & delivery', 'Inspect my files and footage first; use the existing editing workflow or renderer. Make a concise asset/shot list, then create the edit using the available tools—not only a concept. Ask only if essential source material is missing; otherwise make and disclose reasonable assumptions. Default export: '+dimensions+' ('+ratio+'), 30fps (24fps for stop-motion), H.264 MP4 with AAC audio. Review the rendered video for readable UI/text, smooth continuity, sharp assets and audio sync. Fix failures before delivering the final file and mention any missing footage or unverified facts. If rendering is unavailable, give the timed shot list, exact asset requirements and implementation instructions without claiming a video was made.']
+  ]
+}
+
+function videoPrompt(video, project=''){
+  return videoBrief(video,project).map(([title,body])=>title.toUpperCase()+'\n'+body).join('\n\n')
 }
 
 function copyControl(button,idle,getText){
@@ -815,35 +823,48 @@ function videoCard(video){
 
   const actions = element('div','')
   actions.className = 'video-actions'
-  const copyLink = element('button','Copy link')
-  copyLink.setAttribute('aria-label','Copy YouTube link for '+video.title)
-  copyControl(copyLink,'Copy link',()=>url)
+  const open = element('button','Open editing brief ↗')
+  open.className = 'video-open'
+  open.type = 'button'
+  open.setAttribute('aria-label','Open editing brief for '+video.title)
+  open.onclick = () => openVideoBrief(video)
   const copyPrompt = element('button','Copy prompt')
   copyPrompt.setAttribute('aria-label','Copy prompt for '+video.title)
   copyControl(copyPrompt,'Copy prompt',()=>promptText)
-  actions.append(copyLink,copyPrompt)
-
-  const promptBox = element('details','')
-  promptBox.className = 'video-prompt'
-  const promptToggle = element('summary','Prompt')
-  promptToggle.setAttribute('aria-label','Prompt for '+video.title)
-  const promptBody = element('p',promptText)
-  promptBody.className = 'video-prompt-text'
-  promptBox.append(promptToggle,promptBody)
-
-  const frames = element('details','')
-  const toggle = element('summary','Snapshots')
-  toggle.setAttribute('aria-label','Snapshots for '+video.title)
-  frames.append(toggle)
-  frames.ontoggle = () => {
-    if(!frames.open || frames.childElementCount>1) return
-    const strip = element('div','')
-    strip.className = 'video-strip'
-    for(const n of [1,2,3]) strip.append(videoStill(video.id,n))
-    frames.append(strip)
-  }
-  card.append(link,tip,actions,promptBox,frames)
+  actions.append(open,copyPrompt)
+  card.append(link,tip,actions)
   return card
+}
+
+function openVideoBrief(video){
+  const el = id => document.getElementById(id)
+  const dialog = el('video-brief')
+  const project = el('video-project')
+  const content = el('video-brief-content')
+  const copy = el('video-brief-copy')
+  const link = el('video-brief-watch')
+  el('video-brief-title').textContent = video.title
+  el('video-brief-meta').textContent = video.style+' / '+video.channel
+  el('video-brief-cover').replaceChildren(videoStill(video.id,'hqdefault'))
+  el('video-brief-stills').replaceChildren(...[1,2,3].map(n=>videoStill(video.id,n)))
+  link.href = videoUrl(video)
+  project.value = ''
+  function update(){
+    content.replaceChildren(...videoBrief(video,project.value).map(([title,body])=>{
+      const section = element('section','')
+      section.append(element('h3',title),element('p',body))
+      return section
+    }))
+    copy.textContent = 'Copy prompt'
+  }
+  project.oninput = update
+  copyControl(copy,'Copy prompt',()=>videoPrompt(video,project.value))
+  copyControl(el('video-brief-link'),'Copy link',()=>videoUrl(video))
+  el('video-brief-link').textContent = 'Copy link'
+  el('video-brief-close').onclick = () => dialog.close()
+  update()
+  dialog.showModal()
+  dialog.scrollTop = 0
 }
 
 function renderVideos(list,term,videoTab){

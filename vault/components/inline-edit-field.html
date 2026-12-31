@@ -1,0 +1,37 @@
+<!-- Edit text in place with Enter to save and Escape to cancel. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-inline-edit-field{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-inline-edit-field *,.at-inline-edit-field *::before,.at-inline-edit-field *::after{box-sizing:border-box}
+.at-inline-edit-field h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-inline-edit-field p{margin:5px 0}.at-inline-edit-field small,.at-inline-edit-field .muted{font-size:11px;color:#625f55}
+.at-inline-edit-field button,.at-inline-edit-field input,.at-inline-edit-field select,.at-inline-edit-field textarea{font:inherit;color:inherit}
+.at-inline-edit-field button,.at-inline-edit-field input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-inline-edit-field select,.at-inline-edit-field textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-inline-edit-field button{cursor:pointer}.at-inline-edit-field button:hover{border-color:#181714;background:#eae6da}.at-inline-edit-field button:disabled{opacity:.45;cursor:not-allowed}
+.at-inline-edit-field :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-inline-edit-field [hidden]{display:none!important}
+.at-inline-edit-field input[type=checkbox],.at-inline-edit-field input[type=radio],.at-inline-edit-field input[type=range]{accent-color:#b93a26}
+.at-inline-edit-field .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-inline-edit-field .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-inline-edit-field .stack{display:grid;gap:6px}.at-inline-edit-field .grow{flex:1;min-width:0}
+.at-inline-edit-field .primary,.at-inline-edit-field [aria-pressed=true],.at-inline-edit-field [aria-current=true],.at-inline-edit-field [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-inline-edit-field .primary:hover,.at-inline-edit-field [aria-pressed=true]:hover,.at-inline-edit-field [aria-current=true]:hover,.at-inline-edit-field [aria-selected=true]:hover{background:#34312b}
+.at-inline-edit-field .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-inline-edit-field .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-inline-edit-field .accent{color:#b93a26}.at-inline-edit-field label{cursor:pointer}.at-inline-edit-field output{display:block;font-variant-numeric:tabular-nums}
+.at-inline-edit-field table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-inline-edit-field th,.at-inline-edit-field td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-inline-edit-field th{color:#625f55;font-weight:500}
+.at-inline-edit-field ul{margin:0;padding:0;list-style:none}.at-inline-edit-field li{margin:0}.at-inline-edit-field textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-inline-edit-field *,.at-inline-edit-field *::before,.at-inline-edit-field *::after{animation:none!important;transition:none!important}}
+</style>
+<section class="at-inline-edit-field" aria-label="Inline edit field">
+<h3>Project title</h3><div class="split view"><strong>Aftertaste</strong><button class="edit">Edit</button></div><div class="row editor" hidden><input aria-label="Project title" class="grow"><button class="save primary">Save</button><button class="cancel">Cancel</button></div><output class="rule muted" aria-live="polite">Local changes only</output>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+let old='Aftertaste'
+function edit(){q('.view').hidden=true;q('.editor').hidden=false;q('input').value=old;q('input').focus();q('input').select()}
+function close(save){if(save){const name=q('input').value.trim();if(!name){q('output').textContent='Title cannot be empty';return}old=name;q('strong').textContent=old}q('.editor').hidden=true;q('.view').hidden=false;q('output').textContent=save?'Title updated':'Edit cancelled';q('.edit').focus()}
+q('.edit').onclick=edit;q('.save').onclick=()=>close(true);q('.cancel').onclick=()=>close(false);q('input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();close(true)}if(e.key==='Escape'){e.preventDefault();close(false)}}
+})()
+</script>

@@ -1,0 +1,35 @@
+<!-- Set an X/Y transform with two linked controls and a live position preview. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-dual-axis-position{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-dual-axis-position *,.at-dual-axis-position *::before,.at-dual-axis-position *::after{box-sizing:border-box}
+.at-dual-axis-position h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-dual-axis-position p{margin:5px 0}.at-dual-axis-position small,.at-dual-axis-position .muted{font-size:11px;color:#625f55}
+.at-dual-axis-position button,.at-dual-axis-position input,.at-dual-axis-position select,.at-dual-axis-position textarea{font:inherit;color:inherit}
+.at-dual-axis-position button,.at-dual-axis-position input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-dual-axis-position select,.at-dual-axis-position textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-dual-axis-position button{cursor:pointer}.at-dual-axis-position button:hover{border-color:#181714;background:#eae6da}.at-dual-axis-position button:disabled{opacity:.45;cursor:not-allowed}
+.at-dual-axis-position :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-dual-axis-position [hidden]{display:none!important}
+.at-dual-axis-position input[type=checkbox],.at-dual-axis-position input[type=radio],.at-dual-axis-position input[type=range]{accent-color:#b93a26}
+.at-dual-axis-position .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-dual-axis-position .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-dual-axis-position .stack{display:grid;gap:6px}.at-dual-axis-position .grow{flex:1;min-width:0}
+.at-dual-axis-position .primary,.at-dual-axis-position [aria-pressed=true],.at-dual-axis-position [aria-current=true],.at-dual-axis-position [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-dual-axis-position .primary:hover,.at-dual-axis-position [aria-pressed=true]:hover,.at-dual-axis-position [aria-current=true]:hover,.at-dual-axis-position [aria-selected=true]:hover{background:#34312b}
+.at-dual-axis-position .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-dual-axis-position .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-dual-axis-position .accent{color:#b93a26}.at-dual-axis-position label{cursor:pointer}.at-dual-axis-position output{display:block;font-variant-numeric:tabular-nums}
+.at-dual-axis-position table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-dual-axis-position th,.at-dual-axis-position td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-dual-axis-position th{color:#625f55;font-weight:500}
+.at-dual-axis-position ul{margin:0;padding:0;list-style:none}.at-dual-axis-position li{margin:0}.at-dual-axis-position textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-dual-axis-position *,.at-dual-axis-position *::before,.at-dual-axis-position *::after{animation:none!important;transition:none!important}}
+.at-dual-axis-position .stage{height:85px;position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 19px,#c9c4b9 19px 20px),repeating-linear-gradient(90deg,#eee9dc 0 19px,#c9c4b9 19px 20px)}.at-dual-axis-position .dot{position:absolute;left:var(--x,50%);top:var(--y,50%);background:#b93a26;width:16px;height:16px;transform:translate(-50%,-50%);outline:3px solid #fffdf7}.at-dual-axis-position input{flex:1}</style>
+<section class="at-dual-axis-position" aria-label="Dual axis position">
+<div class="split"><h3>Object position</h3><button class="reset">Center</button></div><div class="stage"><div class="dot"></div></div><div class="stack"><label class="split">X <input data-axis="x" type="range" min="0" max="100" value="50"><output>50%</output></label><label class="split">Y <input data-axis="y" type="range" min="0" max="100" value="50"><output>50%</output></label></div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+function render(){qa('input').forEach(i=>{root.style.setProperty('--'+i.dataset.axis,i.value+'%');i.nextElementSibling.textContent=i.value+'%'})}
+qa('input').forEach(i=>i.oninput=render);q('.reset').onclick=()=>{qa('input').forEach(i=>i.value=50);render()};render()
+})()
+</script>

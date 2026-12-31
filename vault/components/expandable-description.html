@@ -1,0 +1,34 @@
+<!-- Expandable long text with an accessible expanded state and no layout hacks. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-expandable-description{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-expandable-description *,.at-expandable-description *::before,.at-expandable-description *::after{box-sizing:border-box}
+.at-expandable-description h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-expandable-description p{margin:5px 0}.at-expandable-description small,.at-expandable-description .muted{font-size:11px;color:#625f55}
+.at-expandable-description button,.at-expandable-description input,.at-expandable-description select,.at-expandable-description textarea{font:inherit;color:inherit}
+.at-expandable-description button,.at-expandable-description input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-expandable-description select,.at-expandable-description textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-expandable-description button{cursor:pointer}.at-expandable-description button:hover{border-color:#181714;background:#eae6da}.at-expandable-description button:disabled{opacity:.45;cursor:not-allowed}
+.at-expandable-description :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-expandable-description [hidden]{display:none!important}
+.at-expandable-description input[type=checkbox],.at-expandable-description input[type=radio],.at-expandable-description input[type=range]{accent-color:#b93a26}
+.at-expandable-description .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-expandable-description .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-expandable-description .stack{display:grid;gap:6px}.at-expandable-description .grow{flex:1;min-width:0}
+.at-expandable-description .primary,.at-expandable-description [aria-pressed=true],.at-expandable-description [aria-current=true],.at-expandable-description [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-expandable-description .primary:hover,.at-expandable-description [aria-pressed=true]:hover,.at-expandable-description [aria-current=true]:hover,.at-expandable-description [aria-selected=true]:hover{background:#34312b}
+.at-expandable-description .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-expandable-description .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-expandable-description .accent{color:#b93a26}.at-expandable-description label{cursor:pointer}.at-expandable-description output{display:block;font-variant-numeric:tabular-nums}
+.at-expandable-description table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-expandable-description th,.at-expandable-description td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-expandable-description th{color:#625f55;font-weight:500}
+.at-expandable-description ul{margin:0;padding:0;list-style:none}.at-expandable-description li{margin:0}.at-expandable-description textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-expandable-description *,.at-expandable-description *::before,.at-expandable-description *::after{animation:none!important;transition:none!important}}
+</style>
+<section class="at-expandable-description" aria-label="Expandable description">
+<h3>Field notes</h3><p class="description">A small study of negative space, proportional type, and quiet transitions. <span class="extra" hidden>Each frame uses a restrained palette and aligns the same focal element across cuts. The aim is to make the work clearer, not make the interface louder.</span></p><button class="more" aria-expanded="false">Read more ↓</button>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+q('.more').onclick=()=>{const open=q('.extra').hidden;q('.extra').hidden=!open;q('.more').setAttribute('aria-expanded',String(open));q('.more').textContent=open?'Read less ↑':'Read more ↓'}
+})()
+</script>

@@ -1,0 +1,34 @@
+<!-- Choose a crop frame, adjust image position, and preview the actual clipping. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-crop-preview-tool{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-crop-preview-tool *,.at-crop-preview-tool *::before,.at-crop-preview-tool *::after{box-sizing:border-box}
+.at-crop-preview-tool h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-crop-preview-tool p{margin:5px 0}.at-crop-preview-tool small,.at-crop-preview-tool .muted{font-size:11px;color:#625f55}
+.at-crop-preview-tool button,.at-crop-preview-tool input,.at-crop-preview-tool select,.at-crop-preview-tool textarea{font:inherit;color:inherit}
+.at-crop-preview-tool button,.at-crop-preview-tool input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-crop-preview-tool select,.at-crop-preview-tool textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-crop-preview-tool button{cursor:pointer}.at-crop-preview-tool button:hover{border-color:#181714;background:#eae6da}.at-crop-preview-tool button:disabled{opacity:.45;cursor:not-allowed}
+.at-crop-preview-tool :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-crop-preview-tool [hidden]{display:none!important}
+.at-crop-preview-tool input[type=checkbox],.at-crop-preview-tool input[type=radio],.at-crop-preview-tool input[type=range]{accent-color:#b93a26}
+.at-crop-preview-tool .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-crop-preview-tool .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-crop-preview-tool .stack{display:grid;gap:6px}.at-crop-preview-tool .grow{flex:1;min-width:0}
+.at-crop-preview-tool .primary,.at-crop-preview-tool [aria-pressed=true],.at-crop-preview-tool [aria-current=true],.at-crop-preview-tool [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-crop-preview-tool .primary:hover,.at-crop-preview-tool [aria-pressed=true]:hover,.at-crop-preview-tool [aria-current=true]:hover,.at-crop-preview-tool [aria-selected=true]:hover{background:#34312b}
+.at-crop-preview-tool .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-crop-preview-tool .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-crop-preview-tool .accent{color:#b93a26}.at-crop-preview-tool label{cursor:pointer}.at-crop-preview-tool output{display:block;font-variant-numeric:tabular-nums}
+.at-crop-preview-tool table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-crop-preview-tool th,.at-crop-preview-tool td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-crop-preview-tool th{color:#625f55;font-weight:500}
+.at-crop-preview-tool ul{margin:0;padding:0;list-style:none}.at-crop-preview-tool li{margin:0}.at-crop-preview-tool textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-crop-preview-tool *,.at-crop-preview-tool *::before,.at-crop-preview-tool *::after{animation:none!important;transition:none!important}}
+.at-crop-preview-tool .stage{height:110px;background:#ded8cb;display:grid;place-items:center;margin:6px 0}.at-crop-preview-tool .crop{height:100px;aspect-ratio:1;max-width:100%;overflow:hidden;outline:1px solid #202020}.at-crop-preview-tool img{width:100%;height:100%;display:block;object-fit:cover}.at-crop-preview-tool input[type=range]{width:65%}</style>
+<section class="at-crop-preview-tool" aria-label="Crop preview tool">
+<div class="split"><h3>Crop preview</h3><select aria-label="Crop ratio"><option value="1/1">Square</option><option value="4/3">4:3</option><option value="9/16">Portrait</option></select></div><div class="stage"><div class="crop"><img alt="Original abstract artwork" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' fill='%23e6d5ad'/%3E%3Cpath d='M0 120L110 0 220 120Z' fill='%232a353e'/%3E%3Ccircle cx='186' cy='55' r='30' fill='%23b93a26'/%3E%3C/svg%3E"></div></div><label class="split">Position <input type="range" min="0" max="100" value="50" aria-label="Horizontal crop position"></label>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const image=q('img');function render(){q('.crop').style.aspectRatio=q('select').value;image.style.objectPosition=q('input').value+'% center'}q('select').onchange=render;q('input').oninput=render;render()
+})()
+</script>

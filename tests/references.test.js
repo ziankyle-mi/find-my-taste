@@ -10,6 +10,8 @@ function element(tag, textContent=''){
     removeAttribute(name){delete this.attrs[name]},
     get childElementCount(){ return this.children.length },
     append(...nodes){ this.children.push(...nodes) },
+    replaceChildren(...nodes){this.children = nodes},
+    showModal(){this.open=true}, close(){this.open=false},
     setAttribute(name,value){ this.attrs[name]=String(value) },
     querySelectorAll(name){ return this.children.filter(child=>child.tag===name) }
   }
@@ -24,15 +26,21 @@ function board(term=''){
   return list.children[0]?.children
 }
 
-test('all references link to YouTube with copyable link, prompt, matching thumbnails and lazy stills',async ()=>{
+test('all references have unique actionable briefs, copy controls and lazy snapshot detail',async ()=>{
   let copied
   context.navigator = {clipboard:{async writeText(text){copied = text}}}
   context.clearTimeout = ()=>{}
   context.setTimeout = ()=>{}
+  const nodes = new Map()
+  context.document.getElementById = id=>{
+    if(!nodes.has(id)) nodes.set(id,element('div'))
+    return nodes.get(id)
+  }
   const [,grid] = board()
-  const ids = new Set()
+  const ids = new Set(), prompts = new Set()
   for(const card of grid.children){
-    const [link,tip,actions,promptBox,frames] = card.children
+    const [link,tip,actions] = card.children
+    assert.equal(card.childElementCount,3)
     const id = new URL(link.href).searchParams.get('v')
     ids.add(id)
     assert.equal(link.href,'https://www.youtube.com/watch?v='+id)
@@ -41,24 +49,41 @@ test('all references link to YouTube with copyable link, prompt, matching thumbn
     const base = 'https://i.ytimg.com/vi/'+id+'/'
     assert.equal(link.children[0].children[0].src,base+'hqdefault.jpg')
     assert.ok(tip.children[1].length>20)
-    const [copyLink,copyPrompt] = actions.children
-    await copyLink.onclick()
-    assert.equal(copied,link.href)
-    assert.equal(copyLink.textContent,'Copied')
+    const [open,copyPrompt] = actions.children
     await copyPrompt.onclick()
     assert.ok(copied.includes(link.href))
-    assert.ok(copied.includes('[YOUR APP OR WEBSITE]'))
+    assert.ok(copied.includes(tip.children[1]))
+    assert.match(copied,/SHOT PLAN\n0[–-]/)
+    assert.match(copied,/VISUAL DIRECTION/)
+    assert.match(copied,/SOUND & EDIT/)
+    assert.match(copied,/EXECUTION & DELIVERY/)
+    assert.match(copied,/H\.264 MP4/)
+    assert.ok(!copied.includes('[YOUR APP OR WEBSITE]'))
+    assert.ok(copied.length>=800)
+    prompts.add(copied)
+    const original = copied
     assert.equal(copyPrompt.textContent,'Copied')
-    assert.equal(promptBox.children[1].textContent,copied)
-    assert.equal(frames.childElementCount,1)
-    frames.open = true
-    frames.ontoggle()
-    frames.ontoggle()
-    assert.equal(frames.childElementCount,2)
-    assert.deepEqual(frames.children[1].children.map(i=>i.src),[1,2,3].map(n=>base+n+'.jpg'))
+    open.onclick()
+    assert.equal(nodes.get('video-brief').open,true)
+    assert.equal(nodes.get('video-brief-watch').href,link.href)
+    assert.equal(nodes.get('video-brief-cover').children[0].src,base+'hqdefault.jpg')
+    assert.deepEqual(nodes.get('video-brief-stills').children.map(i=>i.src),[1,2,3].map(n=>base+n+'.jpg'))
+    const sections=nodes.get('video-brief-content').children
+    assert.equal(sections.length,6)
+    assert.equal(sections.map(section=>section.children[0].textContent.toUpperCase()+'\n'+section.children[1].textContent).join('\n\n'),original)
+    const project=nodes.get('video-project')
+    project.value='Still Android launcher';project.oninput()
+    await nodes.get('video-brief-copy').onclick()
+    assert.ok(copied.includes('Still Android launcher'))
+    assert.ok(copied.includes(link.href))
+    await nodes.get('video-brief-link').onclick()
+    assert.equal(copied,link.href)
+    nodes.get('video-brief-close').onclick()
+    assert.equal(nodes.get('video-brief').open,false)
   }
   assert.equal(grid.childElementCount,145)
   assert.equal(ids.size,grid.childElementCount)
+  assert.equal(prompts.size,grid.childElementCount)
   for(const id of ids) assert.match(id,/^[\w-]{11}$/)
   const originals = 'ISYIEmQxs2M bg3iEHHTGtQ 4SCjXcBeW1E SgmuplXU2iY wwIt5ZvROrs mtPqxJBMXCQ KNAGNQeu5J8 oh8AyMFU5S8 k1Y_dohjajA RRj07Hc3ikU fUFePz0A2bs oYTDHC3gqug'
   for(const id of originals.split(' ')) assert.ok(ids.has(id))

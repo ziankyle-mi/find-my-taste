@@ -1,0 +1,34 @@
+<!-- Inspect the name, MIME type and size of a selected local file. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-file-inspector{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-file-inspector *,.at-file-inspector *::before,.at-file-inspector *::after{box-sizing:border-box}
+.at-file-inspector h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-file-inspector p{margin:5px 0}.at-file-inspector small,.at-file-inspector .muted{font-size:11px;color:#625f55}
+.at-file-inspector button,.at-file-inspector input,.at-file-inspector select,.at-file-inspector textarea{font:inherit;color:inherit}
+.at-file-inspector button,.at-file-inspector input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-file-inspector select,.at-file-inspector textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-file-inspector button{cursor:pointer}.at-file-inspector button:hover{border-color:#181714;background:#eae6da}.at-file-inspector button:disabled{opacity:.45;cursor:not-allowed}
+.at-file-inspector :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-file-inspector [hidden]{display:none!important}
+.at-file-inspector input[type=checkbox],.at-file-inspector input[type=radio],.at-file-inspector input[type=range]{accent-color:#b93a26}
+.at-file-inspector .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-file-inspector .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-file-inspector .stack{display:grid;gap:6px}.at-file-inspector .grow{flex:1;min-width:0}
+.at-file-inspector .primary,.at-file-inspector [aria-pressed=true],.at-file-inspector [aria-current=true],.at-file-inspector [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-file-inspector .primary:hover,.at-file-inspector [aria-pressed=true]:hover,.at-file-inspector [aria-current=true]:hover,.at-file-inspector [aria-selected=true]:hover{background:#34312b}
+.at-file-inspector .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-file-inspector .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-file-inspector .accent{color:#b93a26}.at-file-inspector label{cursor:pointer}.at-file-inspector output{display:block;font-variant-numeric:tabular-nums}
+.at-file-inspector table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-file-inspector th,.at-file-inspector td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-file-inspector th{color:#625f55;font-weight:500}
+.at-file-inspector ul{margin:0;padding:0;list-style:none}.at-file-inspector li{margin:0}.at-file-inspector textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-file-inspector *,.at-file-inspector *::before,.at-file-inspector *::after{animation:none!important;transition:none!important}}
+.at-file-inspector dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:8px 0}.at-file-inspector dt{color:#625f55}.at-file-inspector dd{margin:0;overflow-wrap:anywhere;font-size:12px}</style>
+<section class="at-file-inspector" aria-label="File inspector">
+<h3>File inspector</h3><input type="file" aria-label="Choose a file" style="width:100%"><dl class="rule"><dt>Name</dt><dd>—</dd><dt>Type</dt><dd>—</dd><dt>Size</dt><dd>—</dd></dl><button class="clear">Clear file</button>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const details=qa('dd');function render(){const f=q('input').files[0];const values=f?[f.name,f.type||'Unknown',f.size.toLocaleString()+' bytes']:['—','—','—'];details.forEach((node,i)=>node.textContent=values[i])}q('input').onchange=render;q('.clear').onclick=()=>{q('input').value='';render()}
+})()
+</script>

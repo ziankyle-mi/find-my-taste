@@ -1,0 +1,34 @@
+<!-- Mark individual notifications read or clear the local inbox. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-notification-center{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-notification-center *,.at-notification-center *::before,.at-notification-center *::after{box-sizing:border-box}
+.at-notification-center h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-notification-center p{margin:5px 0}.at-notification-center small,.at-notification-center .muted{font-size:11px;color:#625f55}
+.at-notification-center button,.at-notification-center input,.at-notification-center select,.at-notification-center textarea{font:inherit;color:inherit}
+.at-notification-center button,.at-notification-center input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-notification-center select,.at-notification-center textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-notification-center button{cursor:pointer}.at-notification-center button:hover{border-color:#181714;background:#eae6da}.at-notification-center button:disabled{opacity:.45;cursor:not-allowed}
+.at-notification-center :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-notification-center [hidden]{display:none!important}
+.at-notification-center input[type=checkbox],.at-notification-center input[type=radio],.at-notification-center input[type=range]{accent-color:#b93a26}
+.at-notification-center .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-notification-center .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-notification-center .stack{display:grid;gap:6px}.at-notification-center .grow{flex:1;min-width:0}
+.at-notification-center .primary,.at-notification-center [aria-pressed=true],.at-notification-center [aria-current=true],.at-notification-center [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-notification-center .primary:hover,.at-notification-center [aria-pressed=true]:hover,.at-notification-center [aria-current=true]:hover,.at-notification-center [aria-selected=true]:hover{background:#34312b}
+.at-notification-center .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-notification-center .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-notification-center .accent{color:#b93a26}.at-notification-center label{cursor:pointer}.at-notification-center output{display:block;font-variant-numeric:tabular-nums}
+.at-notification-center table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-notification-center th,.at-notification-center td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-notification-center th{color:#625f55;font-weight:500}
+.at-notification-center ul{margin:0;padding:0;list-style:none}.at-notification-center li{margin:0}.at-notification-center textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-notification-center *,.at-notification-center *::before,.at-notification-center *::after{animation:none!important;transition:none!important}}
+.at-notification-center li button{display:flex;justify-content:space-between;width:100%;text-align:left;border-left:3px solid #b93a26}.at-notification-center li button[aria-pressed=true]{background:#eee9dc;color:#625f55;border-left-color:#c9c4b9}</style>
+<section class="at-notification-center" aria-label="Notification center">
+<div class="split"><h3>Notifications <span class="accent count">3</span></h3><button class="all">Mark all read</button></div><ul class="stack"><li><button aria-pressed="false">Template ready <small>Now</small></button></li><li><button aria-pressed="false">Preview rebuilt <small>2m</small></button></li><li><button aria-pressed="false">Export complete <small>8m</small></button></li></ul><output class="muted rule" aria-live="polite">3 unread</output>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const buttons=qa('li button');function render(){const n=buttons.filter(b=>b.getAttribute('aria-pressed')==='false').length;q('.count').textContent=n;q('output').textContent=n+' unread'}buttons.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed','true');render()});q('.all').onclick=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed','true'));render()}
+})()
+</script>

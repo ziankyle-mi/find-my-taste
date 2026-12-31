@@ -1,0 +1,34 @@
+<!-- Move tasks between real board columns and display live counts. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-kanban-board-transfer{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-kanban-board-transfer *,.at-kanban-board-transfer *::before,.at-kanban-board-transfer *::after{box-sizing:border-box}
+.at-kanban-board-transfer h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-kanban-board-transfer p{margin:5px 0}.at-kanban-board-transfer small,.at-kanban-board-transfer .muted{font-size:11px;color:#625f55}
+.at-kanban-board-transfer button,.at-kanban-board-transfer input,.at-kanban-board-transfer select,.at-kanban-board-transfer textarea{font:inherit;color:inherit}
+.at-kanban-board-transfer button,.at-kanban-board-transfer input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-kanban-board-transfer select,.at-kanban-board-transfer textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-kanban-board-transfer button{cursor:pointer}.at-kanban-board-transfer button:hover{border-color:#181714;background:#eae6da}.at-kanban-board-transfer button:disabled{opacity:.45;cursor:not-allowed}
+.at-kanban-board-transfer :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-kanban-board-transfer [hidden]{display:none!important}
+.at-kanban-board-transfer input[type=checkbox],.at-kanban-board-transfer input[type=radio],.at-kanban-board-transfer input[type=range]{accent-color:#b93a26}
+.at-kanban-board-transfer .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-kanban-board-transfer .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-kanban-board-transfer .stack{display:grid;gap:6px}.at-kanban-board-transfer .grow{flex:1;min-width:0}
+.at-kanban-board-transfer .primary,.at-kanban-board-transfer [aria-pressed=true],.at-kanban-board-transfer [aria-current=true],.at-kanban-board-transfer [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-kanban-board-transfer .primary:hover,.at-kanban-board-transfer [aria-pressed=true]:hover,.at-kanban-board-transfer [aria-current=true]:hover,.at-kanban-board-transfer [aria-selected=true]:hover{background:#34312b}
+.at-kanban-board-transfer .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-kanban-board-transfer .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-kanban-board-transfer .accent{color:#b93a26}.at-kanban-board-transfer label{cursor:pointer}.at-kanban-board-transfer output{display:block;font-variant-numeric:tabular-nums}
+.at-kanban-board-transfer table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-kanban-board-transfer th,.at-kanban-board-transfer td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-kanban-board-transfer th{color:#625f55;font-weight:500}
+.at-kanban-board-transfer ul{margin:0;padding:0;list-style:none}.at-kanban-board-transfer li{margin:0}.at-kanban-board-transfer textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-kanban-board-transfer *,.at-kanban-board-transfer *::before,.at-kanban-board-transfer *::after{animation:none!important;transition:none!important}}
+.at-kanban-board-transfer .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.at-kanban-board-transfer .lane{min-height:112px;background:#eae5d9;padding:5px;min-width:0}.at-kanban-board-transfer .lane small{display:block;font:10px ui-monospace,monospace;margin-bottom:6px}.at-kanban-board-transfer .lane button{width:100%;text-align:left;margin-bottom:5px;font-size:11px;padding:4px;overflow-wrap:anywhere}</style>
+<section class="at-kanban-board-transfer" aria-label="Kanban board transfer">
+<h3>Project board</h3><div class="board"><div class="lane" data-lane="0"><small>TO DO <b>2</b></small><button data-task="Brief">Brief →</button><button data-task="Assets">Assets →</button></div><div class="lane" data-lane="1"><small>DOING <b>1</b></small><button data-task="Preview">Preview →</button></div><div class="lane" data-lane="2"><small>DONE <b>0</b></small></div></div><p class="muted status" role="status">Click a task to move it to the next column.</p>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+const lanes=qa('.lane');function render(){lanes.forEach((l,i)=>{l.querySelector('b').textContent=l.querySelectorAll('button').length;l.querySelectorAll('button').forEach(b=>{b.textContent=b.dataset.task+(i===2?' ↺':' →');b.setAttribute('aria-label','Move '+b.dataset.task+' to '+['Doing','Done','To do'][i])})})}qa('[data-task]').forEach(b=>b.onclick=()=>{const i=Number(b.parentElement.dataset.lane);lanes[(i+1)%3].append(b);render();b.focus();q('.status').textContent=b.dataset.task+' moved to '+['Doing','Done','To do'][i]});render()
+})()
+</script>

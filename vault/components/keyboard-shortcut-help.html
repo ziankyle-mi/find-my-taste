@@ -1,0 +1,35 @@
+<!-- Search an indexed shortcut reference and collapse the help panel. Standalone HTML/CSS/JS; no external dependencies. -->
+<style>
+.at-keyboard-shortcut-help{box-sizing:border-box;width:min(calc(100% - 22px),360px);max-height:calc(100% - 12px);overflow:auto;color:#181714;background:#f7f5ee;border:1px solid #c9c4b9;padding:12px;font:13px/1.4 system-ui,sans-serif;container-type:inline-size}
+.at-keyboard-shortcut-help *,.at-keyboard-shortcut-help *::before,.at-keyboard-shortcut-help *::after{box-sizing:border-box}
+.at-keyboard-shortcut-help h3{font-size:15px;line-height:1.2;letter-spacing:-.035em;margin:0 0 9px}
+.at-keyboard-shortcut-help p{margin:5px 0}.at-keyboard-shortcut-help small,.at-keyboard-shortcut-help .muted{font-size:11px;color:#625f55}
+.at-keyboard-shortcut-help button,.at-keyboard-shortcut-help input,.at-keyboard-shortcut-help select,.at-keyboard-shortcut-help textarea{font:inherit;color:inherit}
+.at-keyboard-shortcut-help button,.at-keyboard-shortcut-help input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),.at-keyboard-shortcut-help select,.at-keyboard-shortcut-help textarea{min-height:30px;border:1px solid #bcb7ab;border-radius:2px;background:#fffdf7;padding:5px 8px;min-width:0}
+.at-keyboard-shortcut-help button{cursor:pointer}.at-keyboard-shortcut-help button:hover{border-color:#181714;background:#eae6da}.at-keyboard-shortcut-help button:disabled{opacity:.45;cursor:not-allowed}
+.at-keyboard-shortcut-help :focus-visible{outline:2px solid #b93a26;outline-offset:2px}.at-keyboard-shortcut-help [hidden]{display:none!important}
+.at-keyboard-shortcut-help input[type=checkbox],.at-keyboard-shortcut-help input[type=radio],.at-keyboard-shortcut-help input[type=range]{accent-color:#b93a26}
+.at-keyboard-shortcut-help .row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.at-keyboard-shortcut-help .split{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.at-keyboard-shortcut-help .stack{display:grid;gap:6px}.at-keyboard-shortcut-help .grow{flex:1;min-width:0}
+.at-keyboard-shortcut-help .primary,.at-keyboard-shortcut-help [aria-pressed=true],.at-keyboard-shortcut-help [aria-current=true],.at-keyboard-shortcut-help [aria-selected=true]{background:#181714;color:#fffdf7;border-color:#181714}
+.at-keyboard-shortcut-help .primary:hover,.at-keyboard-shortcut-help [aria-pressed=true]:hover,.at-keyboard-shortcut-help [aria-current=true]:hover,.at-keyboard-shortcut-help [aria-selected=true]:hover{background:#34312b}
+.at-keyboard-shortcut-help .rule{border-top:1px solid #d9d4c8;padding-top:7px;margin-top:7px}
+.at-keyboard-shortcut-help .mono{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.at-keyboard-shortcut-help .accent{color:#b93a26}.at-keyboard-shortcut-help label{cursor:pointer}.at-keyboard-shortcut-help output{display:block;font-variant-numeric:tabular-nums}
+.at-keyboard-shortcut-help table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.at-keyboard-shortcut-help th,.at-keyboard-shortcut-help td{padding:5px 4px;border-bottom:1px solid #dfdbd0}.at-keyboard-shortcut-help th{color:#625f55;font-weight:500}
+.at-keyboard-shortcut-help ul{margin:0;padding:0;list-style:none}.at-keyboard-shortcut-help li{margin:0}.at-keyboard-shortcut-help textarea{width:100%;resize:vertical}
+@media(prefers-reduced-motion:reduce){.at-keyboard-shortcut-help *,.at-keyboard-shortcut-help *::before,.at-keyboard-shortcut-help *::after{animation:none!important;transition:none!important}}
+.at-keyboard-shortcut-help kbd{font:11px ui-monospace,monospace;background:#eae5d9;padding:4px;border:1px solid #c9c4b9}.at-keyboard-shortcut-help li{padding:2px}</style>
+<section class="at-keyboard-shortcut-help" aria-label="Keyboard shortcut help">
+<div class="split"><h3>Keyboard shortcuts</h3><button class="toggle" aria-expanded="true">Hide</button></div><div class="panel"><input placeholder="Find shortcut" aria-label="Find shortcut" style="width:100%"><ul class="stack rule"><li class="split">Search <kbd>Ctrl K</kbd></li><li class="split">New file <kbd>Ctrl N</kbd></li><li class="split">Export <kbd>Ctrl E</kbd></li><li class="split">Cancel <kbd>Esc</kbd></li></ul><p class="muted empty" hidden>No matching shortcut</p></div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const q = selector => root.querySelector(selector)
+  const qa = selector => [...root.querySelectorAll(selector)]
+q('.toggle').onclick=()=>{q('.panel').hidden=!q('.panel').hidden;q('.toggle').textContent=q('.panel').hidden?'Show':'Hide';q('.toggle').setAttribute('aria-expanded',String(!q('.panel').hidden))}
+q('input').oninput=()=>{const term=q('input').value.toLowerCase();let count=0;qa('li').forEach(li=>{li.hidden=!li.textContent.toLowerCase().includes(term);if(!li.hidden)count++});q('.empty').hidden=count>0}
+})()
+</script>
