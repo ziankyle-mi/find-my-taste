@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates':57, 'SFX':10, 'Animations':21, 'Components':122})
+                         {'Templates':58, 'SFX':10, 'Animations':21, 'Components':122})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -203,7 +203,7 @@ class LibraryTests(unittest.TestCase):
                 image.verify()
 
         sites = {i['id'] for i in items if i['category'] == 'Templates/Website'}
-        self.assertEqual(len(sites), 43)
+        self.assertEqual(len(sites), 44)
         self.assertTrue({'spiral', 'storybook'} <= sites)
         for single_slug, count in (('spiral', 6), ('storybook', 6)):
             with ZipFile(io.BytesIO(c.get('/api/files/' + single_slug).content)) as site:
@@ -212,6 +212,7 @@ class LibraryTests(unittest.TestCase):
                 self.assertEqual(sum(name.startswith('assets/') for name in names), count)
         self.assertNotIn('still', sites)
         for slug, art in {
+            'kamera': [],
             'measure': [],
             'liyue': [],
             'offcut': ['0', '1', '2'],
@@ -247,6 +248,9 @@ class LibraryTests(unittest.TestCase):
                 names = set(site.namelist())
                 self.assertTrue({'index.html', 'style.css', slug + '.js'} <= names)
                 self.assertTrue({name + '.webp' for name in art} <= names)
+                if slug == 'kamera':
+                    self.assertTrue({'scenery.js', 'assets/mech-click.wav', 'fonts/newsreader.woff2', 'fonts/ibmplexmono.woff2'} <= names)
+                    self.assertEqual(site.read('scenery.js').count(b'data:image/webp;base64,'), 9)
                 if slug in ('measure', 'liyue'):
                     count = 31 if slug == 'measure' else 12
                     self.assertEqual(sum(n.startswith('assets/') and n.endswith('.webp') for n in names), count)
