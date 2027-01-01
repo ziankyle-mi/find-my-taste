@@ -86,7 +86,11 @@ MOTION = {
 }
 COMPONENTS = {
     'Logos': ('afterimage', 'press', 'meridian', 'pinwheel', 'folio', 'overpass',
-              'tideline', 'seedbank', 'quoin', 'selvedge', 'umbra', 'reedbed'),
+              'tideline', 'seedbank', 'quoin', 'umbra', 'reedbed',
+              'caldera', 'broadsheet', 'pipfruit', 'turnstile', 'lockpool', 'sundial', 'starling',
+              'keycut', 'cairn', 'ligature', 'spillway', 'spindle', 'flint', 'bellfoundry',
+              'fieldgate', 'anemone', 'plummet', 'saltpan', 'porthole', 'kickturn', 'grainmill',
+              'cartridge', 'tessera', 'blackcap', 'windlass'),
     'SVG icons': ('crop-frame', 'focus-point', 'bezier', 'split-view', 'type-scale', 'layers',
                   'film-strip', 'waveform', 'eyedropper', 'grid-snap', 'keyframe', 'export-frame',
                   'search', 'close', 'copy', 'check', 'download', 'external-link',
