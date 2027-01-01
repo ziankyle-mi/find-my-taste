@@ -91,14 +91,12 @@ function preload(src) {
 
 function warmAround(i) {
   clearTimeout(idleTimer)
-  preload(srcFor(i, !mobile))
+  if (navigator.connection?.saveData) return
   preload(srcFor(i + 1, mobile))
   preload(srcFor(i - 1, mobile))
   idleTimer = setTimeout(() => {
     preload(srcFor(i + 2, mobile))
     preload(srcFor(i - 2, mobile))
-    preload(srcFor(i + 1, !mobile))
-    preload(srcFor(i - 1, !mobile))
   }, 140)
 }
 
@@ -250,6 +248,8 @@ works.forEach(([id,title,,,,,artist],i)=>{
     const button = document.createElement('button')
     button.setAttribute('aria-label',title)
     const img = new Image()
+    img.loading = 'lazy'
+    img.decoding = 'async'
     img.src = 'thumbs/'+id+'.webp'+ASSET_V
     img.alt = ''
     button.append(img)

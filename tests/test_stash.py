@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates': 60, 'SFX':10, 'Animations':21, 'Components':169})
+                         {'Templates': 60, 'SFX':10, 'Animations':21, 'Components':175})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -304,7 +304,7 @@ class LibraryTests(unittest.TestCase):
         components = [i for i in c.get('/api/files').json() if i['category'].startswith('Components/')]
         self.assertEqual(Counter(i['category'].split('/')[1] for i in components),
                          {group:len(slugs) for group,slugs in server.library.COMPONENTS.items()})
-        self.assertEqual(len(components), 169)
+        self.assertEqual(len(components), 175)
         self.assertEqual(len(server.library.COMPONENT_NOTES), 47)
         self.assertTrue(all(i['description'] for i in components
                             if i['id'].removeprefix('component-') in server.library.COMPONENT_NOTES))

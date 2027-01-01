@@ -965,6 +965,16 @@ function demo(item, title, info) {
 }
 reducedMotion.addEventListener('change', () => stopPreview())
 
+const pendingComponents = new WeakMap()
+const componentObserver = window.IntersectionObserver && new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting || !entry.target.isConnected) continue
+    componentObserver.unobserve(entry.target)
+    pendingComponents.get(entry.target)()
+    pendingComponents.delete(entry.target)
+  }
+}, {rootMargin: '400px'})
+
 function componentTile(item, link) {
   const tile = document.createElement('div')
   tile.className = 'component'
@@ -978,14 +988,23 @@ function componentTile(item, link) {
     stage.append(image)
     tile.append(stage)
   } else {
-    const preview = document.createElement('iframe')
-    preview.setAttribute('sandbox','allow-scripts')
-    preview.title = 'Try ' + item.title
-    preview.loading = 'lazy'
-    preview.srcdoc = `<!doctype html><html lang="en"><meta charset="utf-8">
-      <style>body{display:flex;align-items:center;justify-content:center;margin:0;height:100vh;color:#171612}</style>
-      <body>${item.component}</body></html>`
-    tile.append(preview)
+    const slot = element('div', '')
+    slot.className = 'component-preview'
+    tile.append(slot)
+    const mount = () => {
+      const preview = document.createElement('iframe')
+      preview.setAttribute('sandbox','allow-scripts')
+      preview.title = 'Try ' + item.title
+      preview.loading = 'lazy'
+      preview.srcdoc = `<!doctype html><html lang="en"><meta charset="utf-8">
+        <style>body{display:flex;align-items:center;justify-content:center;margin:0;height:100vh;color:#171612}</style>
+        <body>${item.component}</body></html>`
+      slot.replaceWith(preview)
+    }
+    if (componentObserver) {
+      pendingComponents.set(slot, mount)
+      componentObserver.observe(slot)
+    } else mount()
   }
   const actions = document.createElement('div')
   actions.className = 'component-actions'
@@ -1029,6 +1048,7 @@ function render() {
   const groups = new Map()
   stopPreview()
   const list = get('files')
+  componentObserver?.disconnect()
   list.replaceChildren()
   const term = query.value.trim().toLowerCase()
   const sfxSections = new Map()
@@ -1064,8 +1084,10 @@ function render() {
     if(collection && parts[0]!==collection) continue
     if(filter && !parts.includes(filter)) continue
     const isSuite = suiteZip(item)
-    const words=[item.name,item.title,item.sound,item.motion,item.description,...parts.map(label)]
-    if(!words.join(' ').toLowerCase().includes(term)) continue
+    if(term){
+      const words=[item.name,item.title,item.sound,item.motion,item.description,...parts.map(label)]
+      if(!words.join(' ').toLowerCase().includes(term)) continue
+    }
     const size = item.size == null ? '' : item.size<1048576 ? Math.ceil(item.size/1024)+' KB' : (item.size/1048576).toFixed(1)+' MB'
     const link = element('a',item.name)
     link.href = item.assetFile || '/api/files/'+item.id
@@ -1135,8 +1157,9 @@ function render() {
       const cover = document.createElement('button')
       cover.className = 'cover'
       const image = new Image()
+      image.loading = 'lazy'
+      image.decoding = 'async'
       if(item.category==='Templates/Posters'){
-        image.loading = 'lazy'
         image.className = 'poster'
       }
       image.src = item.coverFile || item.assetFile || link.href+'/preview'
@@ -1240,6 +1263,7 @@ function home() {
   changeView(()=>{
     get('desk').hidden = false
     get('library').hidden = true
+    componentObserver?.disconnect()
     get('files').replaceChildren()
     window.scrollTo(0,deskScroll)
     returnButton.focus({preventScroll:true})
@@ -1385,5 +1409,5 @@ window.onpageshow = async () => {
   }
   catch {loading=false;browse('');statusLine.textContent='Could not load files. Refresh to try again.'}
 }
-window.onpagehide = () => {window.vaultBgm?.stop();stopPreview();loading=true;items=[];get('files').replaceChildren();query.value=''}
+window.onpagehide = () => {window.vaultBgm?.stop();stopPreview();loading=true;items=[];componentObserver?.disconnect();get('files').replaceChildren();query.value=''}
 drawWave()

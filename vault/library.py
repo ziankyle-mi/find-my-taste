@@ -85,7 +85,8 @@ MOTION = {
     'pulse': ('Loops', 'Mark an active drop target.'),
 }
 COMPONENTS = {
-    'Logos': ('afterimage', 'press', 'meridian', 'pinwheel', 'folio', 'overpass'),
+    'Logos': ('afterimage', 'press', 'meridian', 'pinwheel', 'folio', 'overpass',
+              'tideline', 'seedbank', 'quoin', 'selvedge', 'umbra', 'reedbed'),
     'SVG icons': ('crop-frame', 'focus-point', 'bezier', 'split-view', 'type-scale', 'layers',
                   'film-strip', 'waveform', 'eyedropper', 'grid-snap', 'keyframe', 'export-frame',
                   'search', 'close', 'copy', 'check', 'download', 'external-link',
