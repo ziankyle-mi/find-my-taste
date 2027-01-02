@@ -43,6 +43,8 @@ DESIGNS = json.loads((DESIGN_DIR/'index.json').read_text(encoding='utf-8'))
 PRINT_DIR = ROOT/'ui'/'posters'/'prints'
 PRINTS = json.loads((PRINT_DIR/'index.json').read_text(encoding='utf-8'))
 POSTERS = {
+    'gta-iv': ('GTA IV', 'A 2008 Liberty City print ad pairing gritty warm-toned Niko Bellic against overcast Hudson silver-slate fog and Broker Bridge.'),
+    'gta-san-andreas': ('GTA San Andreas', 'A minimalist Swiss editorial print ad over Grove Street sunset with a sharp matte black footer and three PS2 stills.'),
     'shuto-stage-4': ('Shuto Stage 4', 'A 1999 Tokyo expressway racing guidebook cover with a 3D GT driver and arcade stills.'),
     'one-punch-man': ('One Punch Man', 'Halftone ink punch breaking forward on warm aged manga newsprint.'),
     'switch-off': ('Switch Off', 'A yellow streetlight cone cuts across a quiet firefly night.'),

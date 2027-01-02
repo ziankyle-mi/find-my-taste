@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates': 64, 'SFX':10, 'Animations':21, 'Components':199})
+                         {'Templates': 66, 'SFX':10, 'Animations':21, 'Components':199})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -190,6 +190,7 @@ class LibraryTests(unittest.TestCase):
         posters = [i for i in items if i['category'] == 'Templates/Posters' and i['preview']=='image/png']
         self.assertEqual([i['title'] for i in posters], [
             'No Answer', 'High Water',
+            'GTA IV', 'GTA San Andreas',
             'Shuto Stage 4', 'One Punch Man', 'Switch Off', 'Whale Waters',
             'Who Gets Shade?', 'Huling Biyahe', 'Dagat', 'Sipa',
         ])
