@@ -77,7 +77,7 @@ class LibraryTests(unittest.TestCase):
         items = c.get('/api/files').json()
         optional = [i for i in items if i['id'].startswith('poster-') and i.get('preview')=='image/webp']
         self.assertEqual(Counter(i['category'].split('/')[0] for i in items if i not in optional),
-                         {'Templates': 60, 'SFX':10, 'Animations':21, 'Components':199})
+                         {'Templates': 64, 'SFX':10, 'Animations':21, 'Components':199})
         self.assertEqual(sum(i.get('sound') == 'Custom mix' for i in items), 3)
         self.assertEqual(sum(i.get('motion') == 'Original' for i in items), 3)
         for item in items:
@@ -189,7 +189,9 @@ class LibraryTests(unittest.TestCase):
 
         posters = [i for i in items if i['category'] == 'Templates/Posters' and i['preview']=='image/png']
         self.assertEqual([i['title'] for i in posters], [
-            'No Answer', 'High Water', 'Who Gets Shade?', 'Huling Biyahe', 'Dagat', 'Sipa',
+            'No Answer', 'High Water',
+            'Shuto Stage 4', 'One Punch Man', 'Switch Off', 'Whale Waters',
+            'Who Gets Shade?', 'Huling Biyahe', 'Dagat', 'Sipa',
         ])
         for entry in c.get(prints + 'index.json').json():
             source = c.get(prints + entry['name']).content
@@ -199,7 +201,7 @@ class LibraryTests(unittest.TestCase):
             url = '/api/files/' + poster['id']
             self.assertEqual(c.get(url + '/preview').headers['content-type'], 'image/png')
             with server.Image.open(io.BytesIO(c.get(url).content)) as image:
-                self.assertEqual(image.size, (1024, 1536))
+                self.assertIn(image.size, {(1024, 1536), (2000, 2500)})
                 image.verify()
 
         sites = {i['id'] for i in items if i['category'] == 'Templates/Website'}

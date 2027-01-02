@@ -43,6 +43,10 @@ DESIGNS = json.loads((DESIGN_DIR/'index.json').read_text(encoding='utf-8'))
 PRINT_DIR = ROOT/'ui'/'posters'/'prints'
 PRINTS = json.loads((PRINT_DIR/'index.json').read_text(encoding='utf-8'))
 POSTERS = {
+    'shuto-stage-4': ('Shuto Stage 4', 'A 1999 Tokyo expressway racing guidebook cover with a 3D GT driver and arcade stills.'),
+    'one-punch-man': ('One Punch Man', 'Halftone ink punch breaking forward on warm aged manga newsprint.'),
+    'switch-off': ('Switch Off', 'A yellow streetlight cone cuts across a quiet firefly night.'),
+    'whale-waters': ('Whale Waters', 'A humpback whale glides beneath the hull of a cargo ship.'),
     'who-gets-shade': ('Who Gets Shade?', 'Commuters share a sliver of shade in the midday heat.'),
     'huling-biyahe': ('Huling Biyahe', 'A rainy ride home in the last jeepney.'),
     'dagat': ('Dagat', 'One red fish swims against a school of silver sardines.'),
